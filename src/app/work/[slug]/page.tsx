@@ -108,7 +108,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-2 h-12 px-7 rounded-md bg-navy text-white text-sm font-semibold hover:bg-navy-dark transition-colors duration-200"
               >
-                Visit Website <ArrowUpRight size={15} aria-hidden="true" />
+                {p.visitLabel ?? 'Visit Website'} <ArrowUpRight size={15} aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}

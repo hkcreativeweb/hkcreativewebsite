@@ -151,6 +151,7 @@ interface SecondaryProject {
   technologies?: string[]
   caseStudy?: string
   caseLabel?: string
+  visitLabel?: string
 }
 
 const sterling = getProject('sterling-transfers')!
@@ -161,6 +162,7 @@ const sultanAndGrove = getProject('sultan-and-grove')!
 const pakora = getProject('pakora-restaurant')!
 const addiesdive = getProject('addiesdive-catalogue')!
 const renovation = getProject('renovation-resolution')!
+const ramadan2027 = getProject('ramadan-2027')!
 const setYourWatch = getProject('set-your-watch')!
 
 function ProjectShot({ p }: { p: { title: string; url?: string; image?: string; alt?: string } }) {
@@ -180,6 +182,7 @@ function ProjectShot({ p }: { p: { title: string; url?: string; image?: string; 
 
 const secondaryProjects: SecondaryProject[] = [
   ...[
+    { p: ramadan2027, meta: 'Live website', badge: null },
     { p: setYourWatch, meta: 'Live website', badge: null },
     { p: renovation, meta: 'Live project', badge: null },
     { p: eidProject, meta: 'Live project', badge: null },
@@ -198,6 +201,7 @@ const secondaryProjects: SecondaryProject[] = [
     meta,
     badge,
     liveUrl: p.url,
+    visitLabel: 'visitLabel' in p ? p.visitLabel : undefined,
     description: p.description,
     technologies: p.technologies,
     caseStudy: 'slug' in p ? p.slug : undefined,
@@ -401,7 +405,7 @@ export function Portfolio() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 mt-3 py-1 text-xs font-semibold text-teal-dark hover:text-teal transition-colors duration-200"
                   >
-                    Visit Website <ArrowUpRight size={13} aria-hidden="true" />
+                    {p.visitLabel ?? 'Visit Website'} <ArrowUpRight size={13} aria-hidden="true" />
                     <span className="sr-only"> {p.title} (opens in a new tab)</span>
                   </a>
                 )}

@@ -27,6 +27,8 @@ export interface WebsiteProject {
   results?: ResultGroup[]
   resultsNote?: string
   url?: string
+  /** Wording of the button to the live site; "Visit Website" when absent */
+  visitLabel?: string
   image?: string
   alt?: string
   /** Supporting screenshots shown on the case-study page */
@@ -73,6 +75,39 @@ const setYourWatch: WebsiteProject = {
   metaDescription: 'Set Your Watch UK: an independent, live website with a UK clock synced to the National Physical Laboratory’s time service, interactive watch-setting tools and guides for watch owners.',
   services: ['Website design', 'Web development'],
   technologies: ['Next.js', 'React', 'TypeScript'],
+}
+
+const ramadan2027: WebsiteProject = {
+  slug: 'ramadan-2027',
+  title: 'Ramadan 2027',
+  type: 'Website design & development',
+  description: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families.',
+  overview: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families. It is free to use, with no login and no advertising trackers.',
+  built: 'The full website: a UK countdown to Ramadan 2027 with clear moon-sighting notes, a prayer dashboard with Hanafi settings, an Islamic calendar, Quran and dua libraries with references, learning areas for adults, families and children, a mosque finder and photography gallery, a Qibla direction tool and site-wide search.',
+  features: [
+    'Premium UX/UI design with light and dark themes',
+    'Responsive web development for phones, tablets and desktops',
+    'Interactive prayer dashboard with local times, Hanafi settings and Qibla direction',
+    'UK Ramadan countdown and Islamic calendar',
+    'Educational content for adults and families, with sources listed',
+    'Kids Zone with interactive games',
+    'Mosque discovery gallery and local mosque finder',
+    'Ramadan traditions from around the world',
+    'Site-wide search and accessible navigation',
+  ],
+  url: 'https://ramadan2027.co.uk/',
+  visitLabel: 'View Live Website',
+  image: '/images/portfolio/ramadan-2027-desktop-1600.webp',
+  alt: 'Ramadan 2027 website homepage',
+  gallery: [
+    { src: '/images/portfolio/ramadan-2027-phones-1440.webp', alt: 'Ramadan 2027 on three phone screens: the homepage, the prayer dashboard and the Kids Zone' },
+    { src: '/images/portfolio/ramadan-2027-prayer-1440.webp', alt: 'Ramadan 2027 prayer dashboard showing prayer times for London' },
+    { src: '/images/portfolio/ramadan-2027-kids-1440.webp', alt: 'Ramadan 2027 Kids Zone with games and activities' },
+    { src: '/images/portfolio/ramadan-2027-mosques-1440.webp', alt: 'Ramadan 2027 gallery of mosques from around the world' },
+  ],
+  metaDescription: 'Ramadan 2027: a premium Islamic educational website with UK prayer times, a Ramadan countdown, an Islamic calendar, Sunni Hanafi resources and kids’ games.',
+  services: ['Website design', 'Web development'],
+  technologies: ['React', 'TypeScript', 'Vite'],
 }
 
 const sterlingTransfers: WebsiteProject = {
@@ -293,7 +328,7 @@ export const tiktokCampaign: WebsiteProject = {
 }
 
 /** Every project that has a /work/[slug] case study page. */
-export const allProjects: WebsiteProject[] = [featuredProject, ...supportingProjects, setYourWatch, hotFoodHouse, noorAndCo, rizqShop, sultanAndGrove, addiesdiveCatalogue, pakoraRestaurant, tiktokCampaign]
+export const allProjects: WebsiteProject[] = [featuredProject, ...supportingProjects, ramadan2027, setYourWatch, hotFoodHouse, noorAndCo, rizqShop, sultanAndGrove, addiesdiveCatalogue, pakoraRestaurant, tiktokCampaign]
 
 export const getProject = (slug: string) => allProjects.find((p) => p.slug === slug)
 

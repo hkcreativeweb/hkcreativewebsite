@@ -16,6 +16,7 @@ import sharp from "sharp";
 
 export const SITES = {
   "fuel-crisis-england": "https://www.fuelcrisisengland.co.uk/",
+  "ramadan-2027": "https://ramadan2027.co.uk/",
   "set-your-watch": "https://setyourwatch.co.uk/",
   "sterling-transfers": "https://sterling-transfers.vercel.app/",
   "renovation-resolution": "https://renovation-resolution1.vercel.app/",
