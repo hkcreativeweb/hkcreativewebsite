@@ -26,6 +26,8 @@ export interface WebsiteProject {
   results?: ResultGroup[]
   resultsNote?: string
   url?: string
+  /** Wording of the button to the live site; "Visit Website" when absent */
+  visitLabel?: string
   image?: string
   alt?: string
   /** Supporting screenshots shown on the case-study page */
@@ -69,26 +71,38 @@ export const featuredProject: WebsiteProject = {
 const ramadan2027: WebsiteProject = {
   slug: 'ramadan-2027',
   title: 'Ramadan 2027',
-  type: 'Free Islamic learning website and web app',
+  type: 'Website design & development',
   categories: ['Web Design', 'Branding'],
   kind: 'Live website',
-  description: 'A free Ramadan companion for families: prayer times, Quran, duas, learning, games and a 3D mosque, with no sign-up and no adverts.',
-  overview: 'A free Islamic learning website for children, families and adults, created and maintained by HK Creative Web. It brings prayer times, Quran, duas, learning and family activities together, and can be installed as a web app.',
+  description: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families.',
+  overview: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families. It is free to use, with no login and no advertising trackers.',
   challenge: 'Families preparing for Ramadan often need several different apps and websites for dates, prayer times, learning and children’s activities, many with adverts or sign-ups.',
   approach: 'One calm, welcoming companion with no accounts or adverts: a live countdown and daily content up front, with tools and activities for every age a tap away.',
-  built: 'The full website and installable web app: a UK Ramadan countdown, prayer times and timetables for your town, Quran reading with translations, duas, a map of famous mosques, a 3D mosque to walk around, planners, a tasbih counter and games for children and adults, with an English and Urdu option.',
+  built: 'The full website: a UK countdown to Ramadan 2027 with clear moon-sighting notes, a prayer dashboard with Hanafi settings, an Islamic calendar, Quran and dua libraries with references, learning areas for adults, families and children, a mosque finder and photography gallery, a Qibla direction tool and site-wide search.',
   features: [
-    'Countdown, prayer times and Ramadan timetable for your town',
-    'Daily Quran verse, dua, reflection and good deed',
-    'A 3D mosque to explore and a world map of mosques and customs',
-    'Kids zone, adult quizzes and printable planners',
-    'Installable web app with no sign-up and no adverts',
+    'Premium UX/UI design with light and dark themes',
+    'Responsive web development for phones, tablets and desktops',
+    'Interactive prayer dashboard with local times, Hanafi settings and Qibla direction',
+    'UK Ramadan countdown and Islamic calendar',
+    'Educational content for adults and families, with sources listed',
+    'Kids Zone with interactive games',
+    'Mosque discovery gallery and local mosque finder',
+    'Ramadan traditions from around the world',
+    'Site-wide search and accessible navigation',
   ],
   url: 'https://ramadan2027.co.uk/',
   image: '/images/portfolio/ramadan-2027-desktop-1600.webp',
-  alt: 'Ramadan 2027 website homepage with a UK countdown',
-  services: ['Website design', 'Web development', 'Brand identity'],
+  alt: 'Ramadan 2027 website homepage',
+  services: ['Website design', 'Web development'],
   technologies: ['React', 'TypeScript', 'Vite'],
+  visitLabel: 'View Live Website',
+  gallery: [
+    { src: '/images/portfolio/ramadan-2027-phones-1440.webp', alt: 'Ramadan 2027 on three phone screens: the homepage, the prayer dashboard and the Kids Zone' },
+    { src: '/images/portfolio/ramadan-2027-prayer-1440.webp', alt: 'Ramadan 2027 prayer dashboard showing prayer times for London' },
+    { src: '/images/portfolio/ramadan-2027-kids-1440.webp', alt: 'Ramadan 2027 Kids Zone with games and activities' },
+    { src: '/images/portfolio/ramadan-2027-mosques-1440.webp', alt: 'Ramadan 2027 gallery of mosques from around the world' },
+  ],
+  metaDescription: 'Ramadan 2027: a premium Islamic educational website with UK prayer times, a Ramadan countdown, an Islamic calendar, Sunni Hanafi resources and kids’ games.',
 }
 
 const setYourWatch: WebsiteProject = {

@@ -53,7 +53,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               <p className="lead mt-5">{p.overview}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href={start} className="btn btn-primary">Start a Project Like This <ArrowRight size={16} aria-hidden="true" /></Link>
-                {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Visit website <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}
+                {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{p.visitLabel ?? 'Visit website'} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}
               </div>
             </div>
             <div className="group overflow-hidden rounded-3xl shadow-2xl shadow-violet/20"><ProjectCover p={p} sizes="(min-width: 1024px) 480px, 80vw" priority /></div>
