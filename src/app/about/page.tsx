@@ -11,8 +11,8 @@ import { phone } from '@/data/contact'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Hamza Khalid and HKCreative | Web Design, Surrey',
-  description: 'Meet Hamza Khalid, founder of HKCreative: business management, customer service and financial services experience, now building websites, brands and social media content.',
+  title: 'About Hamza Khalid, Founder of HKCreative | Surrey',
+  description: 'Meet Hamza Khalid, founder of HKCreative in Surrey, bringing business management and customer service experience to websites, branding and social media.',
   path: '/about',
 })
 

@@ -4,13 +4,13 @@ import './globals.css'
 import { email, phone } from '@/data/contact'
 import { instagram } from '@/data/instagram'
 import { JsonLd } from '@/components/JsonLd'
-import { BUSINESS_ID, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo'
+import { BUSINESS_ID, OG_CARD, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo'
 
 const body = Inter({ variable: '--font-body', subsets: ['latin'], display: 'swap' })
 const heading = Bricolage_Grotesque({ variable: '--font-heading', subsets: ['latin'], display: 'swap' })
 
-const title = 'HKCreative | Web Development & Social Media Marketing Agency, Surrey'
-const description = 'HKCreative builds high-performance websites, distinctive branding and social media marketing that help ambitious businesses grow. Surrey, UK and worldwide.'
+const title = 'Web Design, Shopify, WordPress & Social Media | HKCreative'
+const description = 'Web design, Shopify and WordPress websites, branding and social media marketing for small businesses. Founder-led in Surrey, working across the UK.'
 
 export const viewport: Viewport = { themeColor: '#13142b' }
 
@@ -18,8 +18,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
+  // Google Search Console: set GOOGLE_SITE_VERIFICATION in Vercel to the value Google gives you, then redeploy.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
     ],
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: 'HK Creative Web',
     locale: 'en_GB',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'HK Creative Web' }],
+    images: [OG_CARD],
   },
   twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
 }
@@ -43,13 +46,13 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'ProfessionalService',
+      '@type': 'Organization',
       '@id': BUSINESS_ID,
       name: 'HK Creative Web',
       alternateName: 'HKCreative',
       description,
       url: SITE_URL,
-      logo: `${SITE_URL}/apple-touch-icon.png`,
+      logo: `${SITE_URL}/android-chrome-512x512.png`,
       image: `${SITE_URL}/og-image.png`,
       sameAs: [instagram.profileUrl],
       email,
@@ -57,7 +60,7 @@ const jsonLd = {
       address: { '@type': 'PostalAddress', addressRegion: 'Surrey', addressCountry: 'GB' },
       areaServed: ['United Kingdom', 'Worldwide'],
       founder: { '@id': PERSON_ID },
-      serviceType: ['Web Development', 'Website Design', 'Website Redesign', 'E-commerce', 'Social Media Marketing', 'Branding'],
+      knowsAbout: ['Web design', 'Web development', 'Shopify websites', 'WordPress websites', 'Social media marketing', 'Social media management', 'Branding', 'Digital content creation'],
     },
     {
       '@type': 'Person',

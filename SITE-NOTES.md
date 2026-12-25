@@ -23,6 +23,12 @@ Before launch:
 2. In the Formspree dashboard, confirm the notification email and monthly submission limit.
 3. Optional: turn on Formspree spam filtering (a honeypot field is already included).
 
+## Google Search Console
+- Sitemap: https://www.hkcreativeweb.com/sitemap.xml (built from the pages in `src/app` and `src/data/projects.ts`; dates are in `src/app/sitemap.ts`).
+- Easiest verification: a Domain property, with the TXT record Google gives you added at your domain registrar.
+- Alternative: set `GOOGLE_SITE_VERIFICATION` in Vercel to the `content` value of Google's meta tag and redeploy, or put Google's HTML file in `public/`.
+- Sharing image: `node scripts/capture-og.mjs` with the site running.
+
 ## Optional
 `INSTAGRAM_ACCESS_TOKEN` (server environment variable) shows recent Instagram posts on the home page.
 

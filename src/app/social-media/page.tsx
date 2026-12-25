@@ -12,8 +12,8 @@ import { monthlyPlans } from '@/data/packages'
 import { BUSINESS_ID, SITE_URL, pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Social Media Marketing Agency in Surrey | HKCreative',
-  description: 'Social media marketing: strategy, content, reels, Instagram, Facebook, TikTok and LinkedIn management, paid adverts and reporting for growing businesses.',
+  title: 'Social Media Marketing & Management in Surrey | HKCreative',
+  description: 'Social media management and content creation: strategy, reels, Instagram, Facebook, TikTok, LinkedIn, paid adverts and reporting for small businesses.',
   path: '/social-media',
 })
 

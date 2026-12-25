@@ -19,8 +19,8 @@ import { phone } from '@/data/contact'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'HKCreative | Web Design, Social Media & Branding Agency, Surrey',
-  description: 'HKCreative builds websites, brands and social media campaigns for small businesses. Founder-led, based in Surrey, working across the UK.',
+  title: 'Web Design, Shopify, WordPress & Social Media | HKCreative',
+  description: 'Web design, Shopify and WordPress websites, branding and social media marketing for small businesses. Founder-led in Surrey, working across the UK.',
   path: '/',
 })
 

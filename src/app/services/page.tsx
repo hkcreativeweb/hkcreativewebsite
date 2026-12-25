@@ -9,8 +9,8 @@ import { afterFaq, costFaq, redesignFaq, techFaq, timeFaq } from '@/data/faqs'
 import { BUSINESS_ID, SITE_URL, pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Web Development & Website Design Services | HKCreative',
-  description: 'Custom website design, business and e-commerce websites, landing pages, redesigns, mobile optimisation, SEO and ongoing support from HKCreative.',
+  title: 'Web Design & Development: Shopify, WordPress | HKCreative',
+  description: 'Web design and development for small businesses: Shopify and WordPress websites, online shops, landing pages, redesigns, SEO and ongoing support.',
   path: '/services',
 })
 
