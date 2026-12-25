@@ -19,7 +19,6 @@ export interface WebsiteProject {
   metaDescription?: string
   /** What I did on the project (shown on the case study and used in structured data) */
   services?: string[]
-  challenge?: string
   /** What was actually built / done */
   built?: string
   features: string[]
@@ -32,10 +31,23 @@ export interface WebsiteProject {
   /** Supporting screenshots shown on the case-study page */
   gallery?: { src: string; alt: string }[]
   technologies: string[]
+  categories: Category[]
+  kind: 'Live website' | 'Demo build' | 'Concept' | 'Social content'
+  /** The design problem the project addresses */
+  challenge: string
+  /** How the design answers it */
+  approach: string
 }
+
+export const categories = ['Web Design', 'E-commerce', 'Landing Pages', 'Branding', 'Social Media'] as const
+export type Category = (typeof categories)[number]
 
 export const featuredProject: WebsiteProject = {
   slug: 'fuel-crisis-england',
+  categories: ['Web Design'],
+  kind: 'Live website',
+  challenge: "Fuel prices, tax and cost-of-living figures are scattered across official sources and hard for most people to interpret.",
+  approach: "Bring the figures together in plain language, let people explore the cost breakdown themselves and show where the numbers come from.",
   title: 'Fuel Crisis England',
   type: 'Informative website',
   description: 'UK fuel price, tax and cost-of-living data in one place, with an interactive cost breakdown and weekly updates from official sources.',
@@ -54,8 +66,37 @@ export const featuredProject: WebsiteProject = {
   technologies: ['Next.js', 'React', 'Tailwind'],
 }
 
+const ramadan2027: WebsiteProject = {
+  slug: 'ramadan-2027',
+  title: 'Ramadan 2027',
+  type: 'Free Islamic learning website and web app',
+  categories: ['Web Design', 'Branding'],
+  kind: 'Live website',
+  description: 'A free Ramadan companion for families: prayer times, Quran, duas, learning, games and a 3D mosque, with no sign-up and no adverts.',
+  overview: 'A free Islamic learning website for children, families and adults, created and maintained by HK Creative Web. It brings prayer times, Quran, duas, learning and family activities together, and can be installed as a web app.',
+  challenge: 'Families preparing for Ramadan often need several different apps and websites for dates, prayer times, learning and children’s activities, many with adverts or sign-ups.',
+  approach: 'One calm, welcoming companion with no accounts or adverts: a live countdown and daily content up front, with tools and activities for every age a tap away.',
+  built: 'The full website and installable web app: a UK Ramadan countdown, prayer times and timetables for your town, Quran reading with translations, duas, a map of famous mosques, a 3D mosque to walk around, planners, a tasbih counter and games for children and adults, with an English and Urdu option.',
+  features: [
+    'Countdown, prayer times and Ramadan timetable for your town',
+    'Daily Quran verse, dua, reflection and good deed',
+    'A 3D mosque to explore and a world map of mosques and customs',
+    'Kids zone, adult quizzes and printable planners',
+    'Installable web app with no sign-up and no adverts',
+  ],
+  url: 'https://ramadan2027.co.uk/',
+  image: '/images/portfolio/ramadan-2027-desktop-1600.webp',
+  alt: 'Ramadan 2027 website homepage with a UK countdown',
+  services: ['Website design', 'Web development', 'Brand identity'],
+  technologies: ['React', 'TypeScript', 'Vite'],
+}
+
 const setYourWatch: WebsiteProject = {
   slug: 'set-your-watch',
+  categories: ['Web Design'],
+  kind: 'Live website',
+  challenge: "Setting a mechanical watch correctly is confusing for new owners, especially moon phase and chronograph functions.",
+  approach: "Pair an accurate live clock with practice watches, so visitors learn by trying rather than reading a manual.",
   title: 'Set Your Watch UK',
   type: 'Independent project · Web design & development',
   description: 'Live UK time synced to the National Physical Laboratory, with interactive watch-setting, moon phase and chronograph tools and clear guides for watch owners.',
@@ -77,6 +118,10 @@ const setYourWatch: WebsiteProject = {
 
 const sterlingTransfers: WebsiteProject = {
   slug: 'sterling-transfers',
+  categories: ['Web Design','Landing Pages'],
+  kind: 'Live website',
+  challenge: "A pre-paid transfer service needs customers to understand the booking terms before they request a journey.",
+  approach: "A two-step quote request keeps the form short, while pre-payment terms stay visible throughout.",
   title: 'Sterling Transfers',
   type: 'Transport website',
   description: 'Airport and private transfers with a two-step quote request.',
@@ -98,6 +143,10 @@ const sterlingTransfers: WebsiteProject = {
 
 const renovationResolutionProject: WebsiteProject = {
   slug: 'renovation-resolution',
+  categories: ['Web Design'],
+  kind: 'Live website',
+  challenge: "Renovation is a large, considered purchase, so visitors need to see services and completed work before asking for a quote.",
+  approach: "Service-focused pages, a projects gallery and finance information, each leading to an enquiry form.",
   title: 'Renovation Resolution',
   type: 'Construction & renovation website',
   description: 'A UK renovation and construction company website covering services, projects and finance options, with clear calls to action.',
@@ -119,6 +168,10 @@ const renovationResolutionProject: WebsiteProject = {
 
 const hotFoodHouse: WebsiteProject = {
   slug: 'hot-food-house',
+  categories: ['E-commerce','Web Design'],
+  kind: 'Demo build',
+  challenge: "Takeaway customers want to see the menu and price up an order quickly, usually on a phone.",
+  approach: "A menu-first layout with deals and a basket preview. Ordering stays switched off until real business details exist.",
   title: 'Hot Food House',
   type: 'Takeaway website (demo)',
   description: 'Halal takeaway menu, deals and basket preview.',
@@ -140,6 +193,10 @@ const hotFoodHouse: WebsiteProject = {
 
 const noorAndCo: WebsiteProject = {
   slug: 'noor-and-co',
+  categories: ['E-commerce','Branding'],
+  kind: 'Demo build',
+  challenge: "Gift shoppers often know the occasion or recipient, but not which product they want.",
+  approach: "Filters and a gift finder organised around recipient, occasion and price, in a calm visual identity.",
   title: 'NOOR & CO.',
   type: 'E-commerce storefront (demo)',
   description: 'Premium Islamic lifestyle and gifting store, built ready to move to Shopify.',
@@ -162,11 +219,15 @@ const noorAndCo: WebsiteProject = {
 
 const rizqShop: WebsiteProject = {
   slug: 'rizqshop',
+  categories: ['E-commerce','Branding'],
+  kind: 'Live website',
+  challenge: "Couples want a personal Nikah invitation they can preview and share without design skills.",
+  approach: "A distinctive identity, a live-preview invitation studio and a guest page with countdown, map and RSVP.",
   title: 'RizqShop',
   type: 'Islamic gifting storefront and digital Nikah studio',
-  description: 'Premium Islamic gifting brand preparing for launch on 23 November 2026, with its own Arabic logo, 17 Nikah invitation designs, Nikah certificates and an owner studio.',
-  overview: 'RizqShop is a premium Islamic gifting brand preparing for its full launch on 23 November 2026. The live site already offers elegant Nikah invitations and Nikah certificates, alongside a gifting storefront whose products and prices are marked as samples until launch. Online payment is built but not switched on yet.',
-  built: 'A multi-page storefront with its own identity (a gift-box and رزق logo drawn from real Arabic letter outlines, a forest green, warm ivory and champagne gold palette), a gift finder quiz, a journal and a story page. On top of that, a Nikah Invitation Studio with 17 designs, a live preview and a shareable guest page with countdown, map link and RSVP; Nikah certificates with three designs that export as A4 PNG files at 300 dpi; and an owner-only studio for drafts, publishing and order approval, with PNG and animated MP4 export (including licensed background music) rendered in the browser. Stripe and PayPal checkout with server-side payment verification is built and tested against mock providers, and waits on account setup before it goes live.',
+  description: 'Premium Islamic gifting brand with its own Arabic logo, 17 Nikah invitation designs, Nikah certificates and an owner studio.',
+  overview: 'RizqShop is a premium Islamic gifting brand. The website offers Nikah invitations and Nikah certificates alongside a gifting storefront.',
+  built: 'A multi-page storefront with its own identity (a gift-box and رزق logo drawn from real Arabic letter outlines, a forest green, warm ivory and champagne gold palette), a gift finder quiz, a journal and a story page. On top of that, a Nikah Invitation Studio with 17 designs, a live preview and a shareable guest page with countdown, map link and RSVP; Nikah certificates with three designs that export as A4 PNG files at 300 dpi; and an owner-only studio for drafts, publishing and order approval, with PNG and animated MP4 export (including licensed background music) rendered in the browser. Stripe and PayPal checkout with server-side payment verification is built into the project.',
   features: [
     '17 Nikah invitation designs with a live preview, groom-first names, and a guest page with countdown, map link and private RSVP',
     'Nikah certificates in three designs, exported as 3508 × 2480 px PNG files (A4 at 300 dpi), clearly marked as a keepsake rather than a legal document',
@@ -182,13 +243,17 @@ const rizqShop: WebsiteProject = {
     { src: '/images/portfolio/rizqshop-nikah-preview-1440.webp', alt: 'RizqShop invitation preview with the couple’s names, date and venue, and sharing options' },
     { src: '/images/portfolio/rizqshop-certificates-1440.webp', alt: 'RizqShop Nikah certificate page with a live landscape certificate preview and personalisation form' },
   ],
-  metaDescription: 'RizqShop: a premium Islamic gifting brand site with 17 Nikah invitation designs, Nikah certificates, an owner studio and PNG and MP4 exports, launching 23 November 2026.',
+  metaDescription: 'RizqShop: a premium Islamic gifting brand site with 17 Nikah invitation designs, Nikah certificates, an owner studio and PNG and MP4 exports.',
   services: ['Website design', 'Web development', 'E-commerce', 'Brand identity'],
   technologies: ['React', 'TypeScript', 'Vite'],
 }
 
 const sultanAndGrove: WebsiteProject = {
   slug: 'sultan-and-grove',
+  categories: ['E-commerce','Branding'],
+  kind: 'Demo build',
+  challenge: "A premium food gift has to feel special on screen and help people choose between unfamiliar varieties.",
+  approach: "A complete identity, pack-size variants and a three-question date finder, with unverified details left as placeholders.",
   title: 'Sultan & Grove',
   type: 'E-commerce storefront (demo)',
   description: 'Premium dates and gifting store with its own visual identity, a date finder and a demonstration basket.',
@@ -211,6 +276,10 @@ const sultanAndGrove: WebsiteProject = {
 
 const addiesdiveCatalogue: WebsiteProject = {
   slug: 'addiesdive-catalogue',
+  categories: ['Web Design','E-commerce'],
+  kind: 'Demo build',
+  challenge: "Comparing watch models and prices across listings is slow and confusing.",
+  approach: "Search, filters, specification tables and dated currency conversions, with each model linking to its official listing.",
   title: 'Addiesdive Watch Catalogue',
   type: 'Product catalogue (unofficial demo)',
   description: 'A dark, industrial watch catalogue with search, filters and dial options, linking to official listings.',
@@ -236,6 +305,10 @@ const addiesdiveCatalogue: WebsiteProject = {
 
 const pakoraRestaurant: WebsiteProject = {
   slug: 'pakora-restaurant',
+  categories: ['Web Design','Branding'],
+  kind: 'Concept',
+  challenge: "A multi-branch fine-dining group needs each location to feel special, and bookings to be transparent about deposits and fees.",
+  approach: "An editorial design with branch pages, filterable menus and a reservation journey that itemises charges before confirmation.",
   title: 'Pakora Restaurant',
   type: 'Luxury Restaurant Group Website',
   description: 'A luxury Indian restaurant group website concept featuring an exclusive Knightsbridge flagship, multi-location browsing, fine-dining menus, signature cocktails, private dining and premium reservation journeys.',
@@ -261,13 +334,16 @@ const pakoraRestaurant: WebsiteProject = {
   technologies: ['Next.js', 'React', 'TypeScript'],
 }
 
-/** Homepage "Selected work": one featured project plus supporting projects. */
-export const supportingProjects: WebsiteProject[] = [sterlingTransfers, renovationResolutionProject]
-
 export const tiktokCampaign: WebsiteProject = {
   slug: 'local-restaurant-tiktoks',
+  categories: ['Social Media'],
+  kind: 'Social content',
+  challenge: "Local food businesses need their food seen by people nearby who have not discovered them yet.",
+  approach: "Short vertical videos that show the food up close and give viewers a reason to save and share.",
   title: 'Local Restaurant TikToks',
   type: 'Social media content',
+  image: '/images/social-pathaans.jpeg',
+  alt: "TikTok screenshot of a short video made for Pathaan's",
   description: 'Short-form TikTok videos for local food businesses, published in March 2025.',
   overview: 'TikTok videos featuring three local food businesses, published in March 2025. The engagement figures below are taken from the screenshots shown.',
   features: [],
@@ -292,38 +368,92 @@ export const tiktokCampaign: WebsiteProject = {
   ],
 }
 
-/** Every project that has a /work/[slug] case study page. */
-export const allProjects: WebsiteProject[] = [featuredProject, ...supportingProjects, setYourWatch, hotFoodHouse, noorAndCo, rizqShop, sultanAndGrove, addiesdiveCatalogue, pakoraRestaurant, tiktokCampaign]
-
-export const getProject = (slug: string) => allProjects.find((p) => p.slug === slug)
-
-// Listed on /portfolio without a case-study page.
-export interface ListedProject {
-  title: string
-  type: string
-  description: string
-  url: string
-  technologies: string[]
-  image: string
-  alt: string
-}
-
-export const eidProject: ListedProject = {
+const eidProject: WebsiteProject = {
+  slug: 'eid-2026',
   title: 'Eid 2026',
-  type: 'Informative Website',
-  description: 'An informative site covering the dates, history, traditions and facts of Eid al-Fitr and Eid al-Adha 2026, with a quiz and games.',
+  type: 'Informative website',
+  categories: ['Web Design'],
+  kind: 'Live website',
+  description: 'Dates, history, traditions and facts for Eid al-Fitr and Eid al-Adha 2026, with a quiz and games.',
+  overview: 'An informative site covering the dates, history, traditions and facts of Eid al-Fitr and Eid al-Adha 2026, with a quiz and games.',
+  challenge: 'Present religious and historical information in a way that families and younger visitors enjoy.',
+  approach: 'Clear sections for each celebration, broken up with a quiz and games that reward exploring.',
+  features: ['Eid dates and history', 'Traditions and facts', 'Quiz and games', 'Responsive design'],
   url: 'https://eid-website-2026.vercel.app/',
   image: '/images/portfolio/eid-2026-desktop-1600.webp',
-  alt: 'Eid 2026 website preview',
+  alt: 'Eid 2026 website homepage',
+  services: ['Website design', 'Web development'],
   technologies: ['Next.js', 'React'],
 }
 
-export const templateProject: ListedProject = {
+const templateProject: WebsiteProject = {
+  slug: 'premium-business-template',
   title: 'Premium Business Template',
-  type: 'Reusable Website Template',
-  description: 'A lightweight, config-driven website template that can be customised for any local business without touching components.',
+  type: 'Reusable website template',
+  categories: ['Landing Pages', 'Web Design'],
+  kind: 'Demo build',
+  description: 'A lightweight website template that can be tailored to a local business quickly.',
+  overview: 'A lightweight, config-driven website template that can be customised for any local business without touching components.',
+  challenge: 'Local businesses often need a professional page quickly and on a sensible budget.',
+  approach: 'One well-structured layout driven by a settings file, so branding and content change without rebuilding.',
+  features: ['Config-driven content', 'Responsive layout', 'Reusable sections'],
   url: 'https://premium-business-template-phi.vercel.app/',
   image: '/images/portfolio/premium-business-template-desktop-1600.webp',
-  alt: 'Premium Business Template demo preview',
+  alt: 'Premium Business Template demo homepage',
+  services: ['Website design', 'Web development'],
   technologies: ['Next.js', 'TypeScript'],
 }
+
+const modestLuxe: WebsiteProject = {
+  slug: 'modest-luxe',
+  title: 'Modest Luxe',
+  type: 'Fashion e-commerce concept',
+  categories: ['E-commerce', 'Branding'],
+  kind: 'Concept',
+  description: 'A concept storefront for a modest fashion label. Not a real business.',
+  overview: 'A concept design for a fictional modest fashion label, exploring how an editorial look can sit alongside straightforward shopping.',
+  challenge: 'Design brief: make a small fashion label feel premium without hiding the products.',
+  approach: 'Large photography, restrained typography and a short route from collection to product.',
+  features: ['Homepage art direction', 'Collection imagery', 'Visual identity direction'],
+  image: '/images/portfolio/concepts/modest-luxe-hero.webp',
+  alt: 'Modest Luxe concept hero photography',
+  gallery: [
+    { src: '/images/portfolio/concepts/modest-luxe-abaya.webp', alt: 'Concept product image of an abaya' },
+    { src: '/images/portfolio/concepts/modest-luxe-dress.webp', alt: 'Concept product image of a dress' },
+    { src: '/images/portfolio/concepts/modest-luxe-kaftan.webp', alt: 'Concept product image of a kaftan' },
+  ],
+  services: ['Website design', 'Brand identity'],
+  technologies: [],
+}
+
+const horizonTravel: WebsiteProject = {
+  slug: 'horizon-travel',
+  title: 'Horizon Travel',
+  type: 'Campaign branding concept',
+  categories: ['Branding', 'Landing Pages'],
+  kind: 'Concept',
+  description: 'A concept email campaign and offer design for a travel company. Not a real business.',
+  overview: 'A concept campaign for a fictional travel company, showing how one offer can be presented consistently and clearly.',
+  challenge: 'Design brief: make a seasonal travel offer feel exciting and easy to act on.',
+  approach: 'Destination photography first, one headline offer and a single booking action.',
+  features: ['Campaign art direction', 'Email layout', 'Offer presentation'],
+  image: '/images/portfolio/concepts/horizon-hero.webp',
+  alt: 'Horizon Travel concept destination image',
+  gallery: [
+    { src: '/images/portfolio/concepts/horizon-maldives.webp', alt: 'Concept campaign image of the Maldives' },
+    { src: '/images/portfolio/concepts/horizon-santorini.webp', alt: 'Concept campaign image of Santorini' },
+  ],
+  services: ['Brand identity', 'Campaign design'],
+  technologies: [],
+}
+
+/** Every project, in portfolio order. Each has a /work/[slug] page. */
+export const allProjects: WebsiteProject[] = [
+  ramadan2027, featuredProject, rizqShop, tiktokCampaign, sterlingTransfers, renovationResolutionProject, sultanAndGrove, pakoraRestaurant,
+  noorAndCo, setYourWatch, templateProject, horizonTravel, modestLuxe, hotFoodHouse, addiesdiveCatalogue, eidProject,
+]
+
+export const getProject = (slug: string) => allProjects.find((p) => p.slug === slug)
+
+/** Shown on the home page */
+export const featuredProjects: WebsiteProject[] = [ramadan2027, featuredProject, rizqShop, sterlingTransfers]

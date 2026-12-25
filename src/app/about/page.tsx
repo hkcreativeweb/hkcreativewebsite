@@ -1,207 +1,208 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Navbar } from '@/components/Navbar'
-import { Footer } from '@/components/Footer'
-import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
-import {
-  ArrowRight, Globe, Smartphone, Zap, Palette, Compass, LifeBuoy,
-  Users, Target, Zap as ZapIcon,
-} from 'lucide-react'
+import { ArrowRight, Plus } from 'lucide-react'
+import { PageShell } from '@/components/PageShell'
+import { SectionHeading } from '@/components/blocks'
+import { Tabs } from '@/components/Tabs'
+import { Signature } from '@/components/Signature'
+import { completedCourses } from '@/data/learning'
+import { phone } from '@/data/contact'
+import { pageMetadata } from '@/lib/seo'
 
-const title = 'About HK Creative Web | Web Developer in Surrey, UK'
-const description = 'HK Creative is the web development and digital services business of Hamza, based in Surrey, UK and working with clients across the UK and internationally.'
+export const metadata: Metadata = pageMetadata({
+  title: 'About Hamza Khalid and HKCreative | Web Design, Surrey',
+  description: 'Meet Hamza Khalid, founder of HKCreative: business management, customer service and financial services experience, now building websites, brands and social media content.',
+  path: '/about',
+})
 
-export const metadata: Metadata = pageMetadata({ title, description, path: '/about' })
+// Put a real photograph in /public/images and set its path here, e.g. '/images/founder.jpg'
+const founderPhoto = ''
 
-const capabilities = [
-  { icon: Globe,      title: 'Website Design & Development', desc: 'New builds and redesigns. Responsive, accessible and built around your users, not just built to look good.' },
-  { icon: Smartphone, title: 'Social Media & Promotional Content', desc: 'Content, promotional graphics and day-to-day management across the platforms that matter to your business.' },
-  { icon: Palette,    title: 'Branding & Digital Creative', desc: 'Visual identity, graphics and creative assets that keep your business looking consistent everywhere.' },
-  { icon: Zap,        title: 'AI & Digital Solutions', desc: 'Practical tools and automation that save you time, without adding technology you don\'t actually need.' },
-  { icon: Compass,    title: 'Technology & Website Consultations', desc: 'Honest guidance on platforms, tools and systems, so you know what\'s worth investing in.' },
-  { icon: LifeBuoy,   title: 'Ongoing Digital Support', desc: 'I don\'t build something and disappear. I\'m here for the improvements that come after launch.' },
+// Only dates confirmed by the founder are shown
+const journey = [
+  { title: 'Business management and leadership', when: 'December 2015 to 2022', where: 'Management roles at Blue Arrow Gatwick Limited', did: ['Managing employer accounts in aviation and logistics', 'Supervising and training consultants', 'Workforce planning and operational reporting', 'Managing customer service standards', 'Working to contractual deadlines and service targets'], learned: 'I know what it is to manage people, deliver a service and keep a customer, all at once.' },
+  { title: 'Customer service and systems support', where: 'Utility Warehouse and SAFE I.S.', did: ['Subject Matter Expert and Floorwalker at Utility Warehouse: supporting and coaching contact-centre agents', 'Helping resolve complex queries and improve processes', 'Remedial Sales Consultant at SAFE I.S.: assessing needs and resolving queries', 'Keeping accurate CRM records'], learned: 'Listen properly, explain clearly, and follow things through.' },
+  { title: 'Financial services', where: 'Financial Support Advisor at Santander Consumer Finance', did: ['Supporting customers in complex and vulnerable financial circumstances', 'Keeping accurate case records and handling confidential information', 'Escalating sensitive cases appropriately', 'Supporting customers in line with FCA Consumer Duty and Treating Customers Fairly principles', 'Providing systems support and expertise'], learned: 'People deserve patience and plain answers, and their information deserves care.' },
+  { title: 'Technology education at Le Wagon', when: 'July to October 2024', where: 'Nine-week intensive Web Development Bootcamp, London', did: ['HTML and CSS', 'JavaScript', 'Ruby and Ruby on Rails', 'SQL and databases', 'Git and GitHub'], learned: 'The technical grounding to build what I could previously only describe.' },
+  { title: 'Freelance web development', when: 'Since March 2024', where: 'Freelance digital designer and web developer', did: ['Building responsive Shopify and WordPress websites for small businesses', 'This began before my bootcamp and continued alongside it'], learned: 'Small businesses need a website they understand and can keep up to date.' },
+  { title: 'The HKCreative journey', when: 'Today', where: 'Founder of HKCreative', did: ['Website design and development', 'Branding and visual design', 'Social media marketing and content'], learned: 'Everything above, brought to one aim: helping businesses connect with their audience.' },
 ]
 
-const whyUs = [
-  { icon: Target,  title: 'Clarity over complexity',  desc: 'I focus on what your business actually needs, not on what\'s easiest to sell.' },
-  { icon: ZapIcon, title: 'Guidance over guesswork',   desc: 'I\'d rather tell you what you don\'t need than sell you something you won\'t use.' },
-  { icon: Users,   title: 'Built to be useful',     desc: 'I judge a website by whether it works for your business, not by how much I can add to it.' },
+const education = [
+  ['Web Development Bootcamp', 'Le Wagon, London', 'Intensive, hands-on training in full-stack development. It is the technical foundation for the websites I design and build.'],
+  ['Extended Certificate in Law', 'BTEC Level 3', 'A disciplined, analytical approach: reading closely, reasoning carefully and paying attention to the detail.'],
+  ['National Extended Certificate in Information Technology', 'BTEC Level 3', 'A grounding in information systems and how technology supports the way a business operates.'],
+  ['Customer Service Qualification', 'NCFE Level 2', 'A structured understanding of client care, so your experience of the project matters as much as the result.'],
+  ['Certificate in Counselling Skills', 'TQUK Level 2', 'Active listening and empathy: understanding what you need before recommending a solution.'],
+]
+
+const differences = [
+  ['Business Understanding', 'I consider your goals, your customers and your day-to-day challenges.'],
+  ['Human Communication', 'I listen carefully and explain things clearly.'],
+  ['Creative Design', 'I create distinctive digital experiences that reflect your business.'],
+  ['Practical Technology', 'I build responsive websites and digital content with usability in mind.'],
+]
+
+const services = [
+  { title: 'Web Development', enquiry: 'website', image: '/images/portfolio/ramadan-2027-desktop-1200.webp', alt: 'Ramadan 2027, a website built by HKCreative', intro: 'A place online that explains what you offer and makes it easy to get in touch.', items: [['Website design and development', 'planned around what your customers need to do'], ['Shopify websites', 'sell online and manage products and orders yourself'], ['WordPress websites', 'edit your own pages and posts'], ['Responsive websites', 'comfortable to use on phone, tablet and desktop'], ['Updates and ongoing support', 'keep it accurate and working']] },
+  { title: 'Social Media Marketing', enquiry: 'social', image: '', alt: '', intro: 'A plan for what you post and why, so your pages have direction.', items: [['Social media marketing', 'stay visible to the people you want to reach and invite them to enquire']] },
+  { title: 'Branding', enquiry: 'branding', image: '/images/portfolio/rizqshop-desktop-1200.webp', alt: 'RizqShop brand and online shop', intro: 'A look that reflects the quality of your work.', items: [['Branding and visual design', 'colours, type and graphics that look like you everywhere'], ['Digital brand development', 'the same voice across your website and social pages']] },
+  { title: 'Digital Content', enquiry: 'social', image: '', alt: '', intro: 'Words, pictures and short video that show what you actually do.', items: [['Social media content creation', 'posts and videos made for your business, so you are not starting from a blank screen']] },
+]
+
+const steps = [
+  ['Discover', 'Understand the business, audience and goals.', 'I ask about what you do, who you serve and what is getting in the way.'],
+  ['Plan', 'Agree on the direction, scope and priorities.', 'You know what will be made, what it costs and what comes first.'],
+  ['Create', 'Design, develop and review the work together.', 'You see it as it takes shape and tell me what to change.'],
+  ['Launch', 'Deliver the project and explain next steps and available support.', 'I publish, show you around and agree what help you would like afterwards.'],
 ]
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-cream flex flex-col">
-      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />
-      <Navbar />
-
-      <main className="flex-1 pt-20">
-
-        {/* ── Hero ── */}
-        <section className="relative overflow-hidden bg-cream pt-16 pb-20 lg:pt-24 lg:pb-28">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              <div>
-                <Image src="/images/logo-icon.png" alt="HK Creative Web" width={52} height={52} unoptimized className="h-10 w-auto mb-5 opacity-90" />
-                <span className="inline-block text-xs font-bold uppercase tracking-widest text-teal-dark mb-6 px-3 py-1.5 rounded-md bg-mint border border-teal/20">
-                  About HK Creative Web
-                </span>
-                <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mb-6">
-                  Websites built by someone{' '}
-                  <span className="text-teal">who actually builds them.</span>
-                </h1>
-                <p className="text-slate text-lg leading-relaxed mb-4">
-                  Websites · Social · Branding · Digital Guidance
-                </p>
-                <p className="text-slate leading-relaxed mb-8">
-                  I&apos;m Hamza, the web developer behind HK Creative. I build modern, professional websites for businesses, individuals and organisations, combining web development, design and digital content to create websites that look good, work properly and help businesses build a stronger online presence. Based in Surrey, UK, I work with businesses and clients across the UK and internationally.
-                </p>
-                <Link
-                  href="/#contact"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-navy hover:bg-navy-dark text-white font-semibold text-sm transition-colors duration-200"
-                >
-                  Work with me <ArrowRight size={16} />
-                </Link>
-              </div>
-              <div className="relative">
-                <Image
-                  src="/about-us-img.webp"
-                  alt="HK Creative Web"
-                  width={600}
-                  height={500}
-                  className="relative rounded-lg object-cover w-full shadow-xl"
-                  priority
-                />
-              </div>
-            </div>
+    <PageShell crumbs={[{ name: 'About', path: '/about' }]}>
+      <header className="on-dark">
+        <div className="wrap py-16 lg:py-28">
+          <p className="mb-5 text-xs font-bold tracking-[0.18em] text-violet-light uppercase">About HKCreative</p>
+          <h1 className="max-w-5xl font-display text-[2.75rem] leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-7xl">Built on Business Experience. Driven by Human Connection.</h1>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/80">HKCreative is a digital creative business that brings together technology, business understanding and customer-focused thinking.</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#founder" className="btn btn-light">Meet the Founder</a>
+            <a href="#services" className="btn btn-ghost">Explore My Services</a>
+            <Link href="/contact" className="btn btn-ghost">Start Your Project <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
-        </section>
+        </div>
+      </header>
 
-        {/* ══════════════════ ABOUT US — clean, structured ══════════════════ */}
-        <section id="about-us" className="bg-white py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="max-w-2xl mb-14">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-teal-dark mb-5 px-3 py-1.5 rounded-md bg-mint border border-teal/20">
-                About
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-navy mb-6 tracking-tight">
-                More than just a website.
-              </h2>
-              <p className="text-slate leading-relaxed">
-                HK Creative is my web development and digital services business. I work across websites, social content, branding, digital tools and technology guidance, so you&apos;re not left finding a different provider for every part of it. See the <Link href="/services" className="font-semibold text-navy underline underline-offset-4 hover:text-teal-dark">services I offer</Link> and the <Link href="/portfolio" className="font-semibold text-navy underline underline-offset-4 hover:text-teal-dark">websites I&apos;ve built</Link>.
-              </p>
-            </div>
+      <section id="founder" className="wrap section grid gap-10 lg:grid-cols-12" aria-labelledby="hello-h">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            {founderPhoto && <Image src={founderPhoto} alt="Hamza Khalid, founder of HKCreative" width={800} height={1000} sizes="(min-width: 1024px) 400px, 92vw" className="mb-6 h-auto w-full rounded-lg" />}
+            <p className="eyebrow">Meet the founder</p>
+            <h2 id="hello-h" className="h2">I’m Hamza Khalid, the founder of HKCreative.</h2>
+          </div>
+        </div>
+        <div className="space-y-5 text-lg leading-relaxed lg:col-span-7 lg:col-start-6">
+          <p>My journey into web development began with a background in business management, customer service and financial services. Over almost a decade in customer-facing and operational roles, I learned how important communication, trust and understanding people are to the success of a business.</p>
+          <p>Working in management taught me the value of leadership and understanding business needs. My experience in financial services strengthened my attention to detail and professional responsibility, while my studies in law and customer service shaped how I approach problems and relationships.</p>
+          <p>I later developed my technical skills through Le Wagon’s intensive Web Development Bootcamp in London, bringing together my business experience and a growing passion for digital creativity.</p>
+          <p className="border-l-2 border-violet pl-5 font-display text-2xl leading-snug font-bold sm:text-3xl">I founded HKCreative around a simple belief. Businesses need to connect with their audience to grow.</p>
+          <p>Today, I bring that understanding into website development, branding and social media marketing. My aim is to help businesses communicate their value, present themselves confidently and build meaningful relationships with their customers.</p>
+          <p>At HKCreative, I believe good digital work starts with listening. I take the time to understand your business, your audience and your goals so that the work reflects who you are and where you want to go.</p>
+          <Signature />
+        </div>
+      </section>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {capabilities.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="bg-[#F5F6F4] rounded-lg p-6 border border-hairline">
-                  <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center mb-4">
-                    <Icon size={22} className="text-teal" />
+      <section className="section bg-white" aria-labelledby="journey-h">
+        <div className="wrap grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4"><SectionHeading id="journey-h" eyebrow="My professional journey" title="How I got here">Select a chapter to read it. Some of these overlapped.</SectionHeading></div>
+          <ol className="border-l-2 border-ink/15 lg:col-span-7 lg:col-start-6">
+            {journey.map((j, i) => (
+              <li key={j.title} className="relative pl-7 sm:pl-10">
+                <details name="journey" open={i === 0} className="group border-b border-line">
+                  <summary className="flex cursor-pointer list-none items-center gap-4 py-6 [&::-webkit-details-marker]:hidden">
+                    <span aria-hidden="true" className="absolute top-8 -left-[7px] size-3 rounded-full border-2 border-violet bg-white group-has-[[open]]:bg-violet" />
+                    <span className="flex-1">
+                      {j.when && <span className="block text-xs font-bold tracking-[0.18em] text-violet uppercase">{j.when}</span>}
+                      <span className="block font-display text-2xl font-bold">{j.title}</span>
+                      <span className="block text-sm text-body">{j.where}</span>
+                    </span>
+                    <Plus size={20} aria-hidden="true" className="shrink-0 text-violet transition-transform group-open:rotate-45" />
+                  </summary>
+                  <div className="fade-in pb-7">
+                    <ul className="list-disc space-y-1.5 pl-5 marker:text-violet">{j.did.map((d) => <li key={d}>{d}</li>)}</ul>
+                    <p className="mt-4 text-body"><strong className="text-ink">What it gave me:</strong> {j.learned}</p>
                   </div>
-                  <h3 className="font-semibold text-navy text-sm mb-2 leading-snug">{title}</h3>
-                  <p className="text-slate text-xs leading-relaxed">{desc}</p>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="edu-h">
+        <div className="wrap grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4"><SectionHeading id="edu-h" eyebrow="Education" title="Education and professional development" /></div>
+          <dl className="lg:col-span-7 lg:col-start-6">
+            {education.map(([title, level, value]) => <div key={title} className="grid gap-2 border-t border-line py-6 sm:grid-cols-2 sm:gap-6"><dt><span className="block text-xs font-bold tracking-[0.18em] text-violet uppercase">{level}</span><span className="mt-1 block font-display text-lg font-bold">{title}</span></dt><dd className="text-body">{value}</dd></div>)}
+          </dl>
+          {completedCourses.length > 0 && (
+            <div className="lg:col-span-7 lg:col-start-6">
+              <h3 className="h3">Continued learning</h3>
+              <ul className="mt-3 space-y-2">{completedCourses.map((c) => <li key={c.title}><strong>{c.title}</strong>, {c.provider}, {c.completed}{c.url && <> · <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-link">Certificate<span className="sr-only"> for {c.title} (opens in a new tab)</span></a></>}</li>)}</ul>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="on-dark section" aria-labelledby="why-h">
+        <div className="wrap grid gap-10 lg:grid-cols-12">
+          <h2 id="why-h" className="h1 lg:col-span-5">Why I created HKCreative.</h2>
+          <div className="space-y-5 text-lg leading-relaxed text-white/85 lg:col-span-6 lg:col-start-7">
+            <p>A business can have excellent products, talented people and valuable services, yet still struggle to grow if it cannot communicate with its audience.</p>
+            <p>Too often, one company builds the website, another handles social media and someone else makes the graphics, leaving the owner to piece it together. I see it in other ordinary ways too. A website that doesn’t say what the business offers. Social pages that post now and then with no direction. A brand that looks far less capable than the people behind it.</p>
+            <p>Marketing isn’t the only reason a business finds things hard; price, timing, cash flow and staffing all matter. But being clearly understood is something you can work on. A website explains what you do, a brand shows the standard you work to, and social media lets people get to know you.</p>
+            <p>Management, financial services, customer service, law and technology have each taught me something about trust, clear communication and understanding people. HKCreative is where I put those lessons to work.</p>
+            <p>I can’t promise guaranteed growth or sales, and nobody honestly can. What I can do is help you build the foundations of a stronger online presence, and tell you what you don’t need before you spend any money.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="diff-h">
+        <div className="wrap">
+          <SectionHeading id="diff-h" eyebrow="My approach" title="What makes it different" />
+          <ol className="border-t border-ink">
+            {differences.map(([t, d], i) => <li key={t} className="grid gap-2 border-b border-line py-6 lg:grid-cols-12 lg:items-baseline"><span aria-hidden="true" className="text-sm font-semibold text-violet lg:col-span-1">0{i + 1}</span><h3 className="font-display text-2xl font-bold sm:text-3xl lg:col-span-5">{t}</h3><p className="text-lg text-body lg:col-span-6">{d}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section id="services" className="section bg-white" aria-labelledby="services-h">
+        <div className="wrap">
+          <SectionHeading id="services-h" eyebrow="Services" title="What I can do for your business" />
+          <div className="space-y-16">
+            {services.map((s) => (
+              <article key={s.title} className="grid gap-8 border-t border-line pt-10 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <h3 className="font-display text-3xl font-bold">{s.title}</h3>
+                  <p className="lead mt-3">{s.intro}</p>
+                  <Link href={`/contact?service=${s.enquiry}`} className="btn btn-secondary mt-6">Enquire<span className="sr-only"> about {s.title}</span> <ArrowRight size={16} aria-hidden="true" /></Link>
                 </div>
-              ))}
-            </div>
-
-            <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5">
-              <p className="text-navy font-medium max-w-xl">
-                The idea is simple: one place to bring your digital presence together, and straightforward advice on what actually makes sense for your business.
-              </p>
-              <Link
-                href="/our-story"
-                className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-md border border-hairline bg-[#F5F6F4] text-navy text-sm font-semibold hover:border-teal/40 transition-colors duration-200"
-              >
-                Read my story <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Why businesses work with us ── */}
-        <section className="bg-white py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="mb-14 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold text-navy mb-4 tracking-tight">
-                Why Businesses Work With Me
-              </h2>
-              <p className="text-slate max-w-lg mx-auto">
-                Most providers sell one service and move on. I look after the website and the digital work around it, so it all fits together.
-              </p>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
-              {whyUs.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="text-center">
-                  <div className="w-14 h-14 rounded-lg bg-teal flex items-center justify-center mx-auto mb-4 shadow-lg shadow-teal/25">
-                    <Icon size={24} className="text-white" />
-                  </div>
-                  <h3 className="font-bold text-navy mb-2">{title}</h3>
-                  <p className="text-slate text-sm leading-relaxed">{desc}</p>
+                <div className="lg:col-span-6 lg:col-start-7">
+                  {s.image && <Image src={s.image} alt={s.alt} width={1200} height={750} sizes="(min-width: 1024px) 600px, 92vw" className="mb-6 h-auto w-full rounded-lg border border-line" />}
+                  <ul className="space-y-3">{s.items.map(([name, value]) => <li key={name}><strong>{name}:</strong> <span className="text-body">{value}.</span></li>)}</ul>
                 </div>
-              ))}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="process-h">
+        <div className="wrap">
+          <SectionHeading id="process-h" eyebrow="Process" title="Four steps, together" />
+          <Tabs label="Project steps" tabs={steps.map(([name, lead, text], i) => ({
+            name: `0${i + 1} ${name}`,
+            panel: <div className="grid gap-6 lg:grid-cols-2"><p className="h2">{lead}</p><p className="lead">{text}</p></div>,
+          }))} />
+        </div>
+      </section>
+
+      <section id="work-with-me" className="border-t border-line bg-lilac" aria-labelledby="work-h">
+        <div className="wrap grid items-end gap-8 pt-16 lg:grid-cols-12 lg:pt-24">
+          <div className="pb-16 lg:col-span-8 lg:pb-24">
+            <h2 id="work-h" className="h1">Let’s Build Something That Connects.</h2>
+            <p className="lead mt-5 max-w-2xl">Whether you need a new website, a stronger brand or a clearer social media strategy, I’d love to hear about your business and what you’re working towards.</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact" className="btn btn-primary">Discuss Your Project <ArrowRight size={16} aria-hidden="true" /></Link>
+              <a href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Message on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
             </div>
           </div>
-        </section>
-
-        {/* ── Our approach ── */}
-        <section className="bg-mint py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-navy mb-6 tracking-tight">
-                  I work directly with every client.
-                </h2>
-                <p className="text-slate leading-relaxed mb-4">
-                  I personally handle the work on every project, so I only take on a limited number of projects at a time. That means I can give each one the attention it deserves.
-                </p>
-                <p className="text-slate leading-relaxed">
-                  There are no hand-offs and no account managers. You talk to me from the first conversation to launch, and after.
-                </p>
-              </div>
-              <div className="bg-navy rounded-lg p-10 text-center lg:text-right">
-                <p className="text-5xl font-bold text-white mb-2">Limited</p>
-                <p className="text-white/60 text-lg">projects at a time, so each one gets my full attention</p>
-                <Link
-                  href="/#contact"
-                  className="inline-flex items-center gap-2 mt-8 px-7 py-3.5 rounded-md bg-teal text-white font-bold text-sm hover:bg-teal-dark transition-colors duration-200 shadow-lg"
-                >
-                  Book a Consultation <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
+          <div aria-hidden="true" className="relative hidden h-72 lg:col-span-3 lg:col-start-10 lg:block">
+            <Image src="/images/robot.webp" alt="" fill sizes="260px" className="object-contain object-bottom" />
           </div>
-        </section>
-
-        {/* ── CTA ── */}
-        <section className="bg-cream py-20 lg:py-28 text-center">
-          <div className="max-w-2xl mx-auto px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy mb-5 tracking-tight">
-              Ready to talk about your website?
-            </h2>
-            <p className="text-slate leading-relaxed mb-8">
-              Tell me what you need. I&apos;ll give you honest advice and a straightforward quote.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/#contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-navy hover:bg-navy-dark text-white font-bold text-sm transition-colors duration-200"
-              >
-                Book a Consultation <ArrowRight size={16} />
-              </Link>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-hairline bg-white text-navy hover:border-teal/40 font-semibold text-sm transition-colors duration-200"
-              >
-                View pricing
-              </Link>
-            </div>
-          </div>
-        </section>
-
-      </main>
-
-      <Footer />
-    </div>
+        </div>
+      </section>
+    </PageShell>
   )
 }

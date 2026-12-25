@@ -1,100 +1,41 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { phone } from '@/data/contact'
+import { email, hours, location, phone } from '@/data/contact'
 import { instagram } from '@/data/instagram'
-import { InstagramIcon } from '@/components/InstagramIcon'
 
-const links = [
-  { label: 'Services', href: '/services' },
-  { label: 'Work', href: '/portfolio' },
-  { label: 'About', href: '/about' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Contact', href: '/#contact' },
+const columns = [
+  { title: 'Services', links: [['Web development', '/services'], ['Social media marketing', '/social-media'], ['Packages and pricing', '/pricing']] },
+  { title: 'Company', links: [['My work', '/portfolio'], ['About', '/about'], ['Contact', '/contact'], ['Privacy', '/privacy']] },
 ]
 
-const linkClass =
-  'inline-block py-2 text-sm text-white/75 hover:text-white underline-offset-4 hover:underline transition-colors duration-200'
+const linkClass = 'inline-block py-1.5 text-sm text-white/80 underline-offset-4 hover:text-white hover:underline'
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-14 pb-8">
-        <div className="grid gap-12 md:grid-cols-12">
-          {/* Brand */}
-          <div className="md:col-span-5">
-            {/* The logo is purple on transparent, so it sits on a light tile to stay sharp and high-contrast on navy */}
-            <Link href="/" aria-label="HK Creative Web, home" className="inline-flex items-center justify-center bg-cream rounded-md px-3 py-2">
-              <Image
-                src="/images/logo-icon.png"
-                alt="HK Creative Web logo"
-                width={1006}
-                height={345}
-                sizes="240px"
-                loading="eager"
-                className="h-10 w-auto"
-              />
-            </Link>
-            <p className="mt-5 text-lg font-bold">HK Creative Web</p>
-            <p className="mt-1 text-sm text-white/70">Content • Websites • Digital Marketing</p>
-            <p className="mt-1 text-xs text-white/60">Based in Surrey, UK · Available to clients worldwide</p>
-          </div>
-
-          {/* Navigation */}
-          <nav aria-label="Footer" className="md:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50 mb-3">Navigate</p>
-            <ul>
-              {links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={linkClass}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Contact */}
-          <div className="md:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50 mb-3">Get in touch</p>
-            <a
-              href="mailto:hkcreativeweb@gmail.com"
-              className="inline-block py-1 text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors duration-200"
-            >
-              hkcreativeweb@gmail.com
-            </a>
-            <br />
-            <a
-              href={phone.href}
-              className="inline-block py-1 text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors duration-200"
-            >
-              {phone.display}
-            </a>
-            <br />
-            <a
-              href={instagram.profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 py-1 text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors duration-200"
-            >
-              <InstagramIcon size={15} /> @{instagram.handle}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <div className="mt-5">
-              <Link
-                href="/#contact"
-                className="inline-flex items-center justify-center h-12 px-7 rounded-md bg-teal-dark hover:bg-teal text-white text-sm font-semibold transition-colors duration-200"
-              >
-                Book a Consultation
-              </Link>
-            </div>
-          </div>
+    <footer className="on-dark">
+      <div className="wrap grid gap-10 pt-16 pb-8 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <p className="font-display text-2xl font-bold">HKCreative</p>
+          <p className="mt-1 text-sm font-semibold tracking-[0.2em] text-violet-light uppercase">Design · Build · Grow</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">Websites, branding and social media for small businesses, run from Surrey by the person doing the work.</p>
         </div>
-
-        <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:justify-between gap-1.5 text-xs text-white/60">
-          <p>© {new Date().getFullYear()} HK Creative Web. All rights reserved.</p>
-          <p>Created by HK Creative.</p>
+        {columns.map((c) => (
+          <nav key={c.title} aria-label={c.title} className="md:col-span-2">
+            <p className="mb-2 text-xs font-bold tracking-[0.2em] text-white/60 uppercase">{c.title}</p>
+            <ul>{c.links.map(([label, href]) => <li key={href}><Link href={href} className={linkClass}>{label}</Link></li>)}</ul>
+          </nav>
+        ))}
+        <div className="md:col-span-4">
+          <p className="mb-2 text-xs font-bold tracking-[0.2em] text-white/60 uppercase">Get in touch</p>
+          <ul>
+            <li><a href={`mailto:${email}`} className={linkClass}>{email}</a></li>
+            <li><a href={phone.href} className={linkClass}>{phone.display}</a></li>
+            <li><a href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href={instagram.profileUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>Instagram @{instagram.handle}<span className="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+          <p className="mt-3 text-sm text-white/65">{location}<br />{hours}</p>
         </div>
       </div>
+      <div className="wrap border-t border-white/15 pt-6 pb-24 sm:pb-6 text-xs text-white/65">© {new Date().getFullYear()} HK Creative Web. All rights reserved.</div>
     </footer>
   )
 }

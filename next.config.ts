@@ -5,19 +5,12 @@ const nextConfig: NextConfig = {
   // Friendly aliases for pages and sections that live on other routes
   async redirects() {
     return [
+      { source: '/our-story', destination: '/about', permanent: true },
       { source: '/work', destination: '/portfolio', permanent: true },
-      { source: '/contact', destination: '/#contact', permanent: false },
+      { source: '/social', destination: '/social-media', permanent: true },
     ]
   },
   turbopack: { root: path.resolve(__dirname) },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
-  },
 };
 
 export default nextConfig;

@@ -15,6 +15,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 
 export const SITES = {
+  "ramadan-2027": "https://ramadan2027.co.uk/",
   "fuel-crisis-england": "https://www.fuelcrisisengland.co.uk/",
   "set-your-watch": "https://setyourwatch.co.uk/",
   "sterling-transfers": "https://sterling-transfers.vercel.app/",

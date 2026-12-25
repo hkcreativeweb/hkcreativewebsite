@@ -1,0 +1,34 @@
+# HKCreative website notes
+
+## Where to edit content
+| What | File |
+| --- | --- |
+| Phone, email, hours, form endpoint | `src/data/contact.ts` |
+| Web and social services, process steps | `src/data/services.ts` |
+| Packages and prices | `src/data/packages.ts` |
+| FAQs | `src/data/faqs.ts` |
+| Portfolio projects | `src/data/projects.ts` |
+| Testimonials (section is hidden while empty) | `src/data/testimonials.ts` |
+| About page text and founder photo | `src/app/about/page.tsx` |
+| Completed courses (section hidden while empty) | `src/data/learning.ts` |
+| Project brand colours and fonts | `src/data/brands.ts` |
+| Concept social artwork and templates | `src/components/Campaigns.tsx` |
+| Robot speech bubbles / still picture | `src/components/RobotHero.tsx`, `node scripts/capture-robot.mjs` |
+
+## Enquiry form
+The form on `/contact` posts to Formspree (`FORM_ENDPOINT`). It shows success only when Formspree accepts the enquiry.
+
+Before launch:
+1. Send one real test enquiry and check it arrives.
+2. In the Formspree dashboard, confirm the notification email and monthly submission limit.
+3. Optional: turn on Formspree spam filtering (a honeypot field is already included).
+
+## Optional
+`INSTAGRAM_ACCESS_TOKEN` (server environment variable) shows recent Instagram posts on the home page.
+
+## To confirm before launch
+- The consultation is free (the site now says so).
+- Published prices are still current.
+- You can deliver every listed service, including paid advertising and LinkedIn marketing.
+- The privacy page matches how you actually handle enquiries.
+- RizqShop's description matches what the shop offers now.
