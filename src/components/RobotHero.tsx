@@ -12,10 +12,43 @@ import { getProject } from '@/data/projects'
 const sites = ['ramadan-2027', 'rizqshop', 'fuel-crisis-england', 'sultan-and-grove', 'set-your-watch', 'sterling-transfers', 'renovation-resolution'].map((slug) => getProject(slug)!)
 
 const topics = [
-  { id: 'website', icon: Globe, name: 'Website Design', say: 'I like websites that are quick, clear and easy to use on a phone. Hamza designs and builds them around what your customers need to do.', href: '/services', link: 'See website services' },
-  { id: 'social', icon: Share2, name: 'Social Media', say: 'Posting when you remember is hard work. Hamza plans, creates and schedules content, so your business keeps showing up.', href: '/social-media', link: 'See social media' },
-  { id: 'branding', icon: Palette, name: 'Branding', say: 'A good brand is recognised before the name is read. Hamza shapes your colours, type and look, then uses them everywhere.', href: '/portfolio?filter=branding', link: 'See branding work' },
+  { id: 'website', icon: Globe, name: 'Website Design', say: 'I like websites that are quick, clear and easy to use on a phone. We design and build them around what your customers need to do.', href: '/services', link: 'See website services' },
+  { id: 'social', icon: Share2, name: 'Social Media', say: 'Posting when you remember is hard work. We plan, create and schedule content, so your business keeps showing up.', href: '/social-media', link: 'See social media' },
+  { id: 'branding', icon: Palette, name: 'Branding', say: 'A good brand is recognised before the name is read. We shape your colours, type and look, then use them everywhere.', href: '/portfolio?filter=branding', link: 'See branding work' },
 ]
+
+// What the robot says, in turn, until a service is chosen
+const prompts = [
+  { title: 'Hello, I’m the HKCreative robot.', say: 'Choose a service below and I’ll show you how we can help.' },
+  { title: 'Need a business website?', say: 'We can build one that explains what you do and makes it easy to get in touch.', href: '/contact?service=website' },
+  { title: 'Want to sell online?', say: 'We can set up an online shop, with Shopify or a site built around you.', href: '/contact?service=website' },
+  { title: 'Is your website looking dated?', say: 'We can redesign it, keeping what works and fixing what doesn’t.', href: '/contact?service=website' },
+  { title: 'No time to post?', say: 'We can plan, make and schedule your social media for you.', href: '/contact?service=social' },
+  { title: 'Starting something new?', say: 'We can shape your colours, type and look from the beginning.', href: '/contact?service=branding' },
+]
+
+/** Cross-fades through the prompts. All share one grid cell, so the bubble never changes height. Holds still on hover, focus or reduced motion. */
+function Prompts() {
+  const [at, setAt] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => setAt((i) => (i + 1) % prompts.length), 5000)
+    return () => window.clearInterval(timer)
+  }, [paused])
+
+  return (
+    <div className="grid" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      {prompts.map((m, i) => (
+        <div key={m.title} className={`col-start-1 row-start-1 text-sm leading-relaxed transition-[opacity,visibility] duration-500 ${i === at ? 'visible opacity-100' : 'invisible opacity-0'}`}>
+          <p><strong className="mb-1 block font-display text-lg leading-snug">{m.title}</strong>{m.say}</p>
+          {m.href && <Link href={m.href} className="mt-3 inline-flex items-center gap-1 font-semibold text-violet">Let’s talk <ArrowRight size={14} aria-hidden="true" /></Link>}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 function Preview({ id }: { id: string }) {
   if (id === 'social') {
@@ -80,15 +113,19 @@ export function RobotHero() {
           <Robot nod={nods} />
         </div>
         <div aria-live="polite" className="relative z-10 rounded-lg border border-ink bg-white p-5 sm:absolute sm:top-4 sm:left-0 sm:w-64">
-          <p key={picked} className="fade-in text-sm leading-relaxed">
-            <strong className="mb-1 block font-display text-lg">{t ? t.name : 'Hello, I’m the HKCreative robot.'}</strong>
-            {t ? t.say : 'Choose a service below and I’ll show you how Hamza can help.'}
-          </p>
-          {t && (
-            <p className="fade-in mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              <Link href={`/contact?service=${t.id}`} className="inline-flex items-center gap-1 font-semibold text-violet">Ask about this <ArrowRight size={14} aria-hidden="true" /></Link>
-              <Link href={t.href} className="text-link">{t.link}</Link>
-            </p>
+          {t ? (
+            <div key={t.id} className="fade-in">
+              <p className="text-sm leading-relaxed">
+                <strong className="mb-1 block font-display text-lg">{t.name}</strong>
+                {t.say}
+              </p>
+              <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href={`/contact?service=${t.id}`} className="inline-flex items-center gap-1 font-semibold text-violet">Ask about this <ArrowRight size={14} aria-hidden="true" /></Link>
+                <Link href={t.href} className="text-link">{t.link}</Link>
+              </p>
+            </div>
+          ) : (
+            <Prompts />
           )}
         </div>
         <div key={shown.id} className="fade-in absolute bottom-4 left-0 z-10 hidden w-56 sm:block">
