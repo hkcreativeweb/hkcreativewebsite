@@ -53,7 +53,7 @@ export const featuredProject: WebsiteProject = {
   title: 'Fuel Crisis England',
   type: 'Informative website',
   description: 'UK fuel price, tax and cost-of-living data in one place, with an interactive cost breakdown and weekly updates from official sources.',
-  overview: 'An informative website that makes UK fuel prices, tax and cost-of-living data easy to follow, using official government and ONS data.',
+  overview: 'An informative website that makes UK fuel prices, tax and cost-of-living data easy to follow, using official government and ONS data. This is my own project, built to learn and expand my knowledge and skills.',
   built: 'The full website: a fuel price tracker, an interactive cost breakdown tool and pages that explain taxes, costs and sources, with European price comparison.',
   features: [
     'Live UK fuel price tracking',
@@ -75,7 +75,7 @@ const ramadan2027: WebsiteProject = {
   categories: ['Web Design', 'Branding'],
   kind: 'Live website',
   description: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families.',
-  overview: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families. It is free to use, with no login and no advertising trackers.',
+  overview: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families. It is free to use, with no login and no advertising trackers. This is my own project, built to learn and expand my knowledge and skills.',
   challenge: 'Families preparing for Ramadan often need several different apps and websites for dates, prayer times, learning and children’s activities, many with adverts or sign-ups.',
   approach: 'One calm, welcoming companion with no accounts or adverts: a live countdown and daily content up front, with tools and activities for every age a tap away.',
   built: 'The full website: a UK countdown to Ramadan 2027 with clear moon-sighting notes, a prayer dashboard with Hanafi settings, an Islamic calendar, Quran and dua libraries with references, learning areas for adults, families and children, a mosque finder and photography gallery, a Qibla direction tool and site-wide search.',
@@ -240,7 +240,7 @@ const rizqShop: WebsiteProject = {
   title: 'RizqShop',
   type: 'Islamic gifting storefront and digital Nikah studio',
   description: 'Premium Islamic gifting brand with its own Arabic logo, 17 Nikah invitation designs, Nikah certificates and an owner studio.',
-  overview: 'RizqShop is a premium Islamic gifting brand. The website offers Nikah invitations and Nikah certificates alongside a gifting storefront.',
+  overview: 'RizqShop is a premium Islamic gifting brand. The website offers Nikah invitations and Nikah certificates alongside a gifting storefront. This is my own project, built to learn and expand my knowledge and skills.',
   built: 'A multi-page storefront with its own identity (a gift-box and رزق logo drawn from real Arabic letter outlines, a forest green, warm ivory and champagne gold palette), a gift finder quiz, a journal and a story page. On top of that, a Nikah Invitation Studio with 17 designs, a live preview and a shareable guest page with countdown, map link and RSVP; Nikah certificates with three designs that export as A4 PNG files at 300 dpi; and an owner-only studio for drafts, publishing and order approval, with PNG and animated MP4 export (including licensed background music) rendered in the browser. Stripe and PayPal checkout with server-side payment verification is built into the project.',
   features: [
     '17 Nikah invitation designs with a live preview, groom-first names, and a guest page with countdown, map link and private RSVP',
