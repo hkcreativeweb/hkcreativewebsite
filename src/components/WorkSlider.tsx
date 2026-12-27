@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { allProjects } from '@/data/projects'
 import { ProjectCover } from '@/components/Mockups'
 
-const slugs = ['ramadan-2027', 'rizqshop', 'fuel-crisis-england', 'sultan-and-grove', 'sterling-transfers', 'local-restaurant-tiktoks']
+const slugs = ['aeronexa', 'ramadan-2027', 'rizqshop', 'fuel-crisis-england', 'sultan-and-grove', 'sterling-transfers', 'local-restaurant-tiktoks']
 const work = slugs.map((s) => allProjects.find((p) => p.slug === s)!)
 
 /** One large project at a time. Swipe, scroll, use the arrows or pick a name. Never moves on its own. */

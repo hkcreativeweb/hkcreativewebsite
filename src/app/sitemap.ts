@@ -15,6 +15,7 @@ const updated: Record<string, string> = {
   '/services': '2026-12-25',
   '/social-media': '2026-12-25',
   '/work': '2026-12-25', // every case study
+  '/work/aeronexa': '2026-12-27',
 }
 
 // Every folder in src/app with its own page.tsx is listed, so new pages appear without editing this file.
@@ -32,6 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })
   return [
     ...['/', ...pages].filter((p) => !hidden.includes(p)).map((p) => entry(p)),
-    ...allProjects.map((p) => entry(`/work/${p.slug}`, updated['/work'])),
+    ...allProjects.map((p) => entry(`/work/${p.slug}`, updated[`/work/${p.slug}`] ?? updated['/work'])),
   ]
 }

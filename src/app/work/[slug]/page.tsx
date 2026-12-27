@@ -10,6 +10,7 @@ import { ProjectCover } from '@/components/Mockups'
 import { DevicePreview } from '@/components/DevicePreview'
 import { FacebookCampaign, InstagramFeed3x3 } from '@/components/Campaigns'
 import { JsonLd } from '@/components/JsonLd'
+import { AeroNexaStudy } from '@/components/AeroNexaStudy'
 import { allProjects, getProject } from '@/data/projects'
 import { brands, enquiryService } from '@/data/brands'
 import { BUSINESS_ID, DEFAULT_OG_IMAGE, SITE_URL, pageMetadata } from '@/lib/seo'
@@ -23,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProject((await params).slug)
   if (!p) return {}
-  return pageMetadata({ title: `${p.title}: ${p.kind === 'Concept' ? 'Design Concept' : 'Case Study'} | HKCreative`, description: p.metaDescription ?? p.overview, path: `/work/${p.slug}`, image: p.image ?? DEFAULT_OG_IMAGE })
+  return pageMetadata({ title: p.slug === 'aeronexa' ? 'AeroNexa — Future Aviation by HKcreative' : `${p.title}: ${p.kind === 'Concept' ? 'Design Concept' : 'Case Study'} | HKCreative`, description: p.metaDescription ?? p.overview, path: `/work/${p.slug}`, image: p.image ?? DEFAULT_OG_IMAGE })
 }
 
 const label = 'text-xs font-bold tracking-widest text-violet uppercase'
@@ -65,7 +66,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         {!social && (
           <section aria-labelledby="screens-h">
             <h2 id="screens-h" className="h2 mb-2">{concept ? 'Desktop and mobile design' : 'On desktop and mobile'}</h2>
-            <p className="mb-8 text-body">{concept ? 'Concept artwork, not a live website. ' : ''}Select a screen to view it full size.</p>
+            <p className="mb-8 text-body">{p.slug === 'aeronexa' ? 'Screens captured from the concept site. ' : concept ? 'Concept artwork, not a live website. ' : ''}Select a screen to view it full size.</p>
             <DevicePreview p={p} />
           </section>
         )}
@@ -86,6 +87,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             {p.features.length > 0 && <ul className="mt-4 grid gap-2 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="flex gap-2.5 text-sm"><Check size={17} className="shrink-0 text-teal-dark" aria-hidden="true" />{f}</li>)}</ul>}
           </div>
         </section>
+
+        {p.slug === 'aeronexa' && <AeroNexaStudy />}
 
         {brand.heading && (
           <section aria-labelledby="brand-h">

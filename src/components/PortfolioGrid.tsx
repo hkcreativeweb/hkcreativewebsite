@@ -40,7 +40,7 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
   return (
     <>
       <div role="group" aria-label="Filter projects" className="mb-4 flex flex-wrap gap-2">
-        {(['All Projects', 'Web Design', 'E-commerce', 'Branding', 'Landing Pages', 'Social Media'] as const).map((f) => (
+        {(['All Projects', 'Web Design', 'E-commerce', 'Branding', 'Landing Pages', 'Social Media', 'Interactive 3D'] as const).map((f) => (
           <button key={f} type="button" aria-pressed={filter === f} onClick={() => choose(f)} className="min-h-11 rounded-md border border-ink/25 bg-white px-5 text-sm font-semibold text-body transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
             {f} <span aria-hidden="true" className="ml-1 text-xs opacity-60">{inFilter(f).length}</span>
           </button>

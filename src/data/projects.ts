@@ -41,7 +41,7 @@ export interface WebsiteProject {
   approach: string
 }
 
-export const categories = ['Web Design', 'E-commerce', 'Landing Pages', 'Branding', 'Social Media'] as const
+export const categories = ['Web Design', 'E-commerce', 'Landing Pages', 'Branding', 'Social Media', 'Interactive 3D'] as const
 export type Category = (typeof categories)[number]
 
 export const featuredProject: WebsiteProject = {
@@ -463,7 +463,40 @@ const horizonTravel: WebsiteProject = {
 }
 
 /** Every project, in portfolio order. Each has a /work/[slug] page. */
+/** Set NEXT_PUBLIC_AERONEXA_URL once AeroNexa is deployed, and the "Visit AeroNexa" buttons appear. */
+export const aeroNexa: WebsiteProject = {
+  slug: 'aeronexa',
+  title: 'AeroNexa — Future Aviation',
+  type: 'Aviation · Future technology · Interactive design',
+  categories: ['Web Design', 'Interactive 3D'],
+  kind: 'Concept',
+  description: 'The Future of Flight Starts on the Ground. A concept exploring future airports and air travel, with interactive 3D terminals, smart operations and sustainable infrastructure.',
+  overview: 'AeroNexa by HKcreative is an original, speculative design concept exploring how airports and air travel could feel in 20 to 30 years. It brings together futuristic airport architecture, next-generation aircraft, intelligent operations, robotic services and sustainable infrastructure in one interactive experience. This is my own project; its figures are simulated and illustrative.',
+  metaDescription: 'Explore AeroNexa, an interactive aviation futures concept by HKcreative featuring smart airports, future aircraft, sustainable infrastructure and intelligent airport operations.',
+  challenge: 'Ideas about the future of flying are usually a few glossy pictures. How could someone actually explore an airport that does not exist yet?',
+  approach: 'Make it something to use: open up a 3D terminal, run a turnaround, try a seat and watch a control centre react, with speculative ideas and simulated figures labelled.',
+  built: 'A multi-page site with a 3D airport and terminal, a 3D seat, an interactive cabin, runway and turnaround simulators and a 2D airport control centre, drawn with hand-written WebGL and lightweight SVG.',
+  features: [
+    'Explorable 3D terminal and airport masterplan',
+    'Rotatable, adjustable future seat concepts',
+    'Turnaround, weather and energy simulations',
+    'Control centre with simulated scenarios',
+    'Computer-rendered concept imagery',
+    'Layouts for phones and desktops',
+  ],
+  url: process.env.NEXT_PUBLIC_AERONEXA_URL || undefined,
+  visitLabel: 'Visit AeroNexa',
+  image: '/images/portfolio/aeronexa-desktop-1600.webp',
+  alt: 'AeroNexa homepage: a concept aircraft lifting off from a glass airport terminal at dusk',
+  services: ['Concept design', 'Web design', 'Interactive 3D', 'Development', 'Aviation and sustainability research'],
+  technologies: ['React', 'TypeScript', 'Vite', 'WebGL'],
+}
+
+/** The source repository is private. Set NEXT_PUBLIC_AERONEXA_REPO_URL only if visitors should see the link. */
+export const aeroNexaRepo = process.env.NEXT_PUBLIC_AERONEXA_REPO_URL || undefined
+
 export const allProjects: WebsiteProject[] = [
+  aeroNexa,
   ramadan2027, featuredProject, rizqShop, tiktokCampaign, sterlingTransfers, renovationResolutionProject, sultanAndGrove, pakoraRestaurant,
   noorAndCo, setYourWatch, templateProject, horizonTravel, modestLuxe, hotFoodHouse, addiesdiveCatalogue, eidProject,
 ]

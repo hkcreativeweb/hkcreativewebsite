@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { PageShell } from '@/components/PageShell'
+import { AeroNexaBanner } from '@/components/AeroNexaBanner'
 import { FaqList, SectionHeading } from '@/components/blocks'
 import { RobotHero } from '@/components/RobotHero'
 import { ServiceRows } from '@/components/ServiceRows'
@@ -65,6 +66,8 @@ export default function Home() {
           <WorkSlider />
         </div>
       </section>
+
+      <AeroNexaBanner />
 
       <section className="section" aria-labelledby="social-h">
         <div className="wrap">

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // the built AeroNexa 3D explorer
+    "public/aeronexa-3d/**",
   ]),
 ]);
 
