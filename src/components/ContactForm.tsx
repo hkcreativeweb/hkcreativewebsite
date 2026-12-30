@@ -3,15 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
-import { FORM_ENDPOINT, email, phone } from '@/data/contact'
+import { budgets, email, phone, services, timelines } from '@/data/contact'
 import { getProject } from '@/data/projects'
-
-const services = [
-  ['website', 'New website'], ['redesign', 'Website redesign'], ['ecommerce', 'Online shop'], ['landing', 'Landing page'], ['seo', 'Search engine optimisation'], ['support', 'Maintenance and support'],
-  ['social', 'Social media marketing'], ['branding', 'Branding'], ['partnership', 'Full digital partnership'], ['unsure', 'Not sure yet'],
-]
-const budgets = ['Under £500', '£500–£1,500', '£1,500–£3,000', '£3,000–£6,000', 'Over £6,000', 'A monthly budget', 'Not sure yet']
-const timelines = ['As soon as possible', 'Within 1 month', '1–3 months', '3–6 months', 'No fixed date']
 
 const messages: Record<string, string> = {
   name: 'Please enter your name.',
@@ -75,8 +68,8 @@ export function ContactForm({ compact }: { compact?: boolean }) {
 
     setStatus('sending')
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(el), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) })
-      // Success is shown only when the form service confirms it accepted the enquiry
+      const res = await fetch('/api/contact', { method: 'POST', body: new FormData(el), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) })
+      // Success is shown only when the server confirms the enquiry was accepted
       if (!res.ok) throw new Error(String(res.status))
       setStatus('sent')
     } catch {
@@ -111,25 +104,24 @@ export function ContactForm({ compact }: { compact?: boolean }) {
   const options = (list: string[]) => <><option value="">Please choose…</option>{list.map((o) => <option key={o}>{o}</option>)}</>
 
   return (
-    <form ref={form} action={FORM_ENDPOINT} method="POST" noValidate onSubmit={submit} onInput={revalidate} className="card space-y-5 !p-6 sm:!p-8">
-      <input type="hidden" name="_subject" value="New consultation enquiry from hkcreativeweb.com" />
+    <form ref={form} action="/api/contact" method="POST" encType="multipart/form-data" noValidate onSubmit={submit} onInput={revalidate} className="card space-y-5 !p-6 sm:!p-8">
       {inspiredBy && (
         <p className="rounded-xl bg-lilac p-4 text-sm text-violet-dark">Enquiring about a project like <strong>{inspiredBy}</strong>.<input type="hidden" name="inspired_by" value={inspiredBy} /></p>
       )}
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="grid gap-5 sm:grid-cols-2">
-        {field('name', 'Name', <input {...props('name')} autoComplete="name" />)}
-        {field('email', 'Email', <input {...props('email')} type="email" autoComplete="email" />)}
+        {field('name', 'Name', <input {...props('name')} autoComplete="name" maxLength={100} />)}
+        {field('email', 'Email', <input {...props('email')} type="email" autoComplete="email" maxLength={200} />)}
         {!compact && <>
-        {field('business', 'Business name', <input {...props('business')} autoComplete="organization" />)}
-        {field('phone', 'Phone number', <input {...props('phone', false)} type="tel" autoComplete="tel" />, true)}
+        {field('business', 'Business name', <input {...props('business')} autoComplete="organization" maxLength={100} />)}
+        {field('phone', 'Phone number', <input {...props('phone', false)} type="tel" autoComplete="tel" maxLength={20} />, true)}
         {field('service', 'Service required', <select {...props('service')}>{options(services.map(([, l]) => l))}</select>)}
         {field('budget', 'Estimated budget', <select {...props('budget')}>{options(budgets)}</select>)}
         </>}
         {compact && field('service', 'What do you need?', <select {...props('service')}>{options(services.map(([, l]) => l))}</select>)}
       </div>
       {!compact && field('timeline', 'Preferred timeline', <select {...props('timeline')}>{options(timelines)}</select>)}
-      {field('message', compact ? 'Tell me about your project' : 'Project description', <textarea {...props('message')} rows={5} placeholder="What does your business do, and what would you like to achieve?" />)}
+      {field('message', compact ? 'Tell me about your project' : 'Project description', <textarea {...props('message')} rows={5} maxLength={5000} placeholder="What does your business do, and what would you like to achieve?" />)}
 
       {status === 'failed' && (
         <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">

@@ -16,7 +16,7 @@
 | Robot speech bubbles / still picture | `src/components/RobotHero.tsx`, `node scripts/capture-robot.mjs` |
 
 ## Enquiry form
-The form on `/contact` posts to Formspree (`FORM_ENDPOINT`). It shows success only when Formspree accepts the enquiry.
+The form on `/contact` posts to `/api/contact`, which checks every field on the server, limits repeat sends and passes the enquiry to Formspree (`FORMSPREE_ENDPOINT`, or the address in `src/app/api/contact/route.ts`). It shows success only when Formspree accepts the enquiry.
 
 Before launch:
 1. Send one real test enquiry and check it arrives.
