@@ -492,7 +492,7 @@ const skyEmpire: WebsiteProject = {
     'Fictional rival airlines, world events and finance charts',
     'Layouts for phones and desktops',
   ],
-  url: 'https://sky-empire-flax.vercel.app/',
+  url: 'https://skyempiregame.co.uk/',
   visitLabel: 'Play the game',
   image: '/images/portfolio/sky-empire-desktop-1600.webp',
   alt: 'Sky Empire game screen for founding a new airline',

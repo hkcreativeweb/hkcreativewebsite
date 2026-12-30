@@ -15,7 +15,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 
 export const SITES = {
-  "sky-empire": "https://sky-empire-flax.vercel.app/",
+  "sky-empire": "https://skyempiregame.co.uk/",
   "skybound-airlines": "https://skybound-airlines-tycoon.vercel.app/",
   "ramadan-2027": "https://ramadan2027.co.uk/",
   "fuel-crisis-england": "https://www.fuelcrisisengland.co.uk/",
