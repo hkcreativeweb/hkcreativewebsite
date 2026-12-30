@@ -472,6 +472,34 @@ const horizonTravel: WebsiteProject = {
   technologies: [],
 }
 
+const skyEmpire: WebsiteProject = {
+  slug: 'sky-empire',
+  featured: true,
+  categories: ['Web Design'],
+  kind: 'Live website',
+  title: 'Sky Empire',
+  type: 'Browser game · Design & development',
+  description: 'A free airline tycoon game I created, played on a world map with more than 4,000 real airports.',
+  overview: 'Sky Empire is a browser game I created. You found an airline with one aircraft, open routes between real airports, watch flights move across the world map and compete with fictional rival airlines in passengers and cargo. It plays in the browser with no sign-up. This is my own project; money, demand and flights in the game are simulated.',
+  metaDescription: 'Sky Empire: a free browser airline tycoon game created by HKcreative, with real airports, a live world map, rival airlines and cargo.',
+  challenge: 'An airline has many moving parts. How can a game show routes, money and competition without feeling like a spreadsheet?',
+  approach: 'The world map at the centre, a route planner that forecasts profit before you commit, and one screen for each part of the business.',
+  built: 'The whole game: the flight and money simulation, the world map, rival airlines, cargo contracts and saving in the browser.',
+  features: [
+    'More than 4,000 real airports from the public-domain OurAirports data',
+    'A route planner showing distance, demand, costs and expected profit',
+    'Aircraft to lease, buy, finance or convert to freighters',
+    'Fictional rival airlines, world events and finance charts',
+    'Layouts for phones and desktops',
+  ],
+  url: 'https://sky-empire-flax.vercel.app/',
+  visitLabel: 'Play the game',
+  image: '/images/portfolio/sky-empire-desktop-1600.webp',
+  alt: 'Sky Empire game screen for founding a new airline',
+  services: ['Game design', 'Web design', 'Development'],
+  technologies: ['React', 'TypeScript', 'Vite', 'MapLibre'],
+}
+
 const skyboundAirlines: WebsiteProject = {
   slug: 'skybound-airlines',
   featured: true,
@@ -540,7 +568,7 @@ export const aeroNexaRepo = process.env.NEXT_PUBLIC_AERONEXA_REPO_URL || undefin
 
 export const allProjects: WebsiteProject[] = [
   aeroNexa,
-  skyboundAirlines,
+  skyEmpire, skyboundAirlines,
   ramadan2027, featuredProject, rizqShop, tiktokCampaign, sterlingTransfers, renovationResolutionProject, sultanAndGrove, pakoraRestaurant,
   noorAndCo, setYourWatch, templateProject, horizonTravel, modestLuxe, hotFoodHouse, addiesdiveCatalogue, eidProject,
 ]
