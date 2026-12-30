@@ -9,6 +9,7 @@ export interface Brand {
 // Concepts: the palette used in the concept artwork.
 export const brands: Record<string, Brand> = {
   'aeronexa': { colours: ['#10141b', '#3f7fe0', '#c3cbd8', '#f4f6f9'], heading: 'System sans, light weight', body: 'System sans' },
+  'skybound-airlines': { colours: ['#080c14', '#0b2a66', '#3b9dff', '#e8eef9'], heading: 'System sans', body: 'System sans' },
   'ramadan-2027': { colours: ['#161b2e', '#bfa671', '#1f4a38', '#f8f5ee'], heading: 'Newsreader', body: 'Libre Franklin' },
   'fuel-crisis-england': { colours: ['#0e1420', '#0b5f61', '#eaf7f7', '#fafaf7'], heading: 'Geist', body: 'Geist' },
   'set-your-watch': { colours: ['#14213d', '#a7834e', '#1d6b3a', '#faf8f3'], heading: 'Inter', body: 'Inter' },

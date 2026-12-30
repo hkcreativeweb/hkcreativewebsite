@@ -472,6 +472,34 @@ const horizonTravel: WebsiteProject = {
   technologies: [],
 }
 
+const skyboundAirlines: WebsiteProject = {
+  slug: 'skybound-airlines',
+  featured: true,
+  categories: ['Web Design', 'Interactive 3D'],
+  kind: 'Live website',
+  title: 'Skybound Airlines',
+  type: 'Browser game · Design & development',
+  description: 'A free airline tycoon game I created: buy airliners, fly them across a 3D globe and design their cabins and liveries.',
+  overview: 'Skybound Airlines is a browser game I created. You start an airline, buy or lease aircraft, open routes, watch flights cross a live 3D globe and shape what passengers think through cabins, punctuality and prices. It plays in the browser with no sign-up. This is my own project; money and flights in the game are simulated.',
+  metaDescription: 'Skybound Airlines: a free browser airline tycoon game created by HKcreative, with a live 3D globe, cabin design and liveries.',
+  challenge: 'Management games can be deep but slow to get into. How do you get a new player to their first flight quickly?',
+  approach: 'A three-step first-flight guide and one-tap scheduling, with the detail there when the player wants it.',
+  built: 'The whole game: the flight and money simulation, 3D aircraft and globe drawn with hand-written WebGL, cabin and livery designers, and saving in the browser.',
+  features: [
+    'Live 3D globe with your flights and their journeys',
+    'Airbus and Boeing airliners to buy or lease',
+    'Cabin and livery designers, including your own name on the aircraft',
+    'Passenger satisfaction for every flight',
+    'Guided first flight and one-tap scheduling',
+  ],
+  url: 'https://skybound-airlines-tycoon.vercel.app/',
+  visitLabel: 'Play the game',
+  image: '/images/portfolio/skybound-airlines-desktop-1600.webp',
+  alt: 'Skybound Airlines game main menu',
+  services: ['Game design', 'Web design', 'Development'],
+  technologies: ['React', 'TypeScript', 'Vite', 'WebGL'],
+}
+
 /** Every project, in portfolio order. Each has a /work/[slug] page. */
 /** Set NEXT_PUBLIC_AERONEXA_URL once AeroNexa is deployed, and the "Visit AeroNexa" buttons appear. */
 export const aeroNexa: WebsiteProject = {
@@ -512,6 +540,7 @@ export const aeroNexaRepo = process.env.NEXT_PUBLIC_AERONEXA_REPO_URL || undefin
 
 export const allProjects: WebsiteProject[] = [
   aeroNexa,
+  skyboundAirlines,
   ramadan2027, featuredProject, rizqShop, tiktokCampaign, sterlingTransfers, renovationResolutionProject, sultanAndGrove, pakoraRestaurant,
   noorAndCo, setYourWatch, templateProject, horizonTravel, modestLuxe, hotFoodHouse, addiesdiveCatalogue, eidProject,
 ]
