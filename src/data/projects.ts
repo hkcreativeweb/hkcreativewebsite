@@ -544,7 +544,7 @@ const greatBritishRail: WebsiteProject = {
   title: 'Great British Rail\u00a0– A New Vision for British Transport',
   type: 'Digital innovation · Government technology · Transport',
   categories: ['Web Design'],
-  kind: 'Demo build',
+  kind: 'Live website',
   description: 'An ambitious national transport platform concept developed by HKCreative, bringing together railway, bus, coach and other public transport services into one interactive digital experience.',
   overview: 'An ambitious national transport platform concept developed by HKCreative, bringing together railway, bus, coach and other public transport services into one interactive digital experience. Designed to demonstrate how modern web technology and existing transport data infrastructure can deliver a more accessible, transparent and joined-up passenger experience. It is an independent project with no link to the UK Government or National Rail. Station boards, train positions, disruption and London services use live public data. Fares, the full journey planner and coaches are simulated and labelled.',
   metaDescription: 'Great British Rail: an independent HKCreative website that joins up travel for trains, buses, coaches, trams and ferries across Britain.',
