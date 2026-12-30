@@ -15,6 +15,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 
 export const SITES = {
+  "great-british-rail": process.env.GBR_URL || "https://great-british-rail-demo.vercel.app/",
   "sky-empire": "https://skyempiregame.co.uk/",
   "ramadan-2027": "https://ramadan2027.co.uk/",
   "fuel-crisis-england": "https://www.fuelcrisisengland.co.uk/",

@@ -538,7 +538,42 @@ export const aeroNexa: WebsiteProject = {
 /** The source repository is private. Set NEXT_PUBLIC_AERONEXA_REPO_URL only if visitors should see the link. */
 export const aeroNexaRepo = process.env.NEXT_PUBLIC_AERONEXA_REPO_URL || undefined
 
+const greatBritishRail: WebsiteProject = {
+  slug: 'great-british-rail',
+  featured: true,
+  title: 'Great British Rail\u00a0– A New Vision for British Transport',
+  type: 'Digital innovation · Government technology · Transport',
+  categories: ['Web Design'],
+  kind: 'Demo build',
+  description: 'An ambitious national transport platform concept developed by HKCreative, bringing together railway, bus, coach and other public transport services into one interactive digital experience.',
+  overview: 'An ambitious national transport platform concept developed by HKCreative, bringing together railway, bus, coach and other public transport services into one interactive digital experience. Designed to demonstrate how modern web technology and existing transport data infrastructure can deliver a more accessible, transparent and joined-up passenger experience. It is an independent project with no link to the UK Government or National Rail. Station boards, train positions, disruption and London services use live public data. Fares, the full journey planner and coaches are simulated and labelled.',
+  metaDescription: 'Great British Rail: an independent HKCreative website that joins up travel for trains, buses, coaches, trams and ferries across Britain.',
+  challenge: "Trains, buses, coaches and the Tube each have their own websites. What would it feel like if one website planned the whole journey?",
+  approach: 'One planner for every kind of transport that recommends which journey to take and why, with every board and result saying whether its data is live or simulated.',
+  built: 'The whole platform: a journey planner that combines trains, coaches, buses, trams, ferries and walking, a live dashboard, a national map with real trains, station boards with live National Rail times, a disruption centre, official refund links and travel tips.',
+  features: [
+    'Interactive journey planning',
+    'Transport network visualisation',
+    'Live train times and positions',
+    'Multimodal travel comparison',
+    'National disruption dashboard',
+    'Accessibility-first design',
+  ],
+  url: 'https://great-british-rail-demo.vercel.app/',
+  visitLabel: 'Explore the live site',
+  image: '/images/portfolio/great-british-rail-desktop-1600.webp',
+  alt: 'Great British Rail homepage: a train crossing a viaduct above the journey planner, with the heading Every journey. One platform.',
+  gallery: [
+    { src: '/images/portfolio/great-british-rail-results-1440.webp', alt: 'Journey results from London to Manchester, with real trains listed above the recommended journey' },
+    { src: '/images/portfolio/great-british-rail-map-1440.webp', alt: 'National transport map showing trains across Britain, with a floating control panel' },
+    { src: '/images/portfolio/great-british-rail-dashboard-1440.webp', alt: 'Live transport dashboard with train delays and a station departure board' },
+  ],
+  services: ['Concept design', 'Web design', 'Development', 'Data integration', 'Accessibility'],
+  technologies: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'MapLibre'],
+}
+
 export const allProjects: WebsiteProject[] = [
+  greatBritishRail,
   aeroNexa,
   skyEmpire,
   ramadan2027, featuredProject, rizqShop, tiktokCampaign, sterlingTransfers, renovationResolutionProject, sultanAndGrove, pakoraRestaurant,
