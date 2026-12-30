@@ -24,11 +24,14 @@ const outcomes = [
   { icon: Target, title: 'Qualified leads', text: 'Clear offers and calls to action invite the right people to message, call or visit your website.' },
 ]
 
+/* One element, so the button's flex gap doesn't split the words. Phones under 400px drop "Social Media". */
+const consultation = <span>Book a <span className="max-[399px]:hidden">Social Media </span>Consultation</span>
+
 export default function SocialMediaPage() {
   return (
     <PageShell crumbs={[{ name: 'Social media marketing', path: '/social-media' }]}>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: 'Social media marketing', serviceType: 'Social Media Marketing', url: `${SITE_URL}/social-media`, provider: { '@id': BUSINESS_ID }, areaServed: ['United Kingdom', 'Worldwide'] }} />
-      <PageHero eyebrow="Social media marketing" title="Social media that gets done, every week." intro="I plan it, film it, write it and schedule it, so you’re not thinking about captions at ten at night." cta="Book a Social Media Consultation" href="/contact?service=social" secondary={{ label: 'Preview the content', href: '#preview' }} />
+      <PageHero eyebrow="Social media marketing" title="Social media that gets done, every week." intro="I plan it, film it, write it and schedule it, so you’re not thinking about captions at ten at night." cta={consultation} href="/contact?service=social" secondary={{ label: 'Preview the content', href: '#preview' }} />
 
       <section className="section" aria-labelledby="why-h">
         <div className="wrap">
@@ -82,7 +85,7 @@ export default function SocialMediaPage() {
         </div>
       </section>
       <FaqList faqs={socialFaqs} />
-      <CtaBand title="Let’s plan your next month of posts." text="A free consultation to talk through your audience, your platforms and what is realistic." cta="Book a Social Media Consultation" href="/contact?service=social" />
+      <CtaBand title="Let’s plan your next month of posts." text="A free consultation to talk through your audience, your platforms and what is realistic." cta={consultation} href="/contact?service=social" />
     </PageShell>
   )
 }

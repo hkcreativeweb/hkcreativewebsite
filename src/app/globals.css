@@ -43,6 +43,10 @@
   .btn-secondary { @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white; }
   .btn-light { @apply bg-white text-ink hover:bg-lilac; }
   .btn-ghost { @apply border border-white/35 text-white hover:border-white hover:bg-white/10; }
+  /* Very narrow phones: keep button labels on one line */
+  @media (max-width: 359px) { .btn { @apply px-3; } }
+  /* 12px text is too thin at regular weight; bold and semibold utilities still win */
+  .text-xs { font-weight: 500; }
   .card { @apply rounded-lg border border-line bg-white p-7; }
   .card-hover { @apply transition-colors duration-200 hover:border-ink/40; }
   .text-link { @apply font-semibold text-violet underline underline-offset-4 hover:text-violet-dark; }

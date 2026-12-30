@@ -8,6 +8,13 @@ import { aeroNexa, aeroNexaRepo } from '@/data/projects'
 const CHAPTERS = [
   { title: 'Design vision', image: 'glass-terminal', text: 'Airports and aircraft that are more comfortable, efficient and sustainable: calmer terminals, cleaner cabins and less time waiting.' },
   { title: 'Interactive airport', image: 'airport-3d', text: 'A compact masterplan and a terminal that opens floor by floor, from the rail platform to the solar roof, with a route planner for different passengers.' },
+  { title: 'Walk the terminal', image: 'walkin', text: 'One open 3D floor to move around, with passengers on their way in and out, security lanes, duty free, sleep pods, a separate pet area and a guided tour of the places.' },
+  { title: 'Terminal maps', image: 'terminal-map', text: '2D floor plans you can search and filter, with walking routes between places and a step-free option.' },
+  { title: 'Passenger journey', image: 'journey', text: 'Seven steps from drop-off to exit in pictures, comparing a conventional airport with the concept one.' },
+  { title: 'Drone travel', image: 'drone-route', text: 'An idea for domestic flights by passenger drone, with London to Edinburgh, Glasgow and Paris compared against plane, train and car. Every time and energy figure rests on stated assumptions.' },
+  { title: 'Drone cargo', image: 'drone-cargo', text: 'An animated cargo drone being loaded and unloaded, drawn from the 3D scene. Heavy cargo drones like this are still a concept.' },
+  { title: 'Drone cabin', image: 'drone-cabin', text: 'A roomier cabin idea with floor space for luggage, a social area and features to explore by day, evening or night.' },
+  { title: 'Kinetic energy', image: 'kinetic', text: 'A speculative floor network that recovers a little energy from footsteps and movement, as a small extra source with illustrative figures.' },
   { title: 'Future aircraft', image: 'takeoff', text: 'AeroNexa Nova, a blended-wing concept with rear-mounted engines, rendered at dusk, by day and at night.' },
   { title: 'Inside the aircraft', image: 'cabin', text: 'Adaptable seating, smart windows, entertainment, pet-friendly zones and a concept target of 1 Gbps Wi-Fi to every seat. No airline offers that today.' },
   { title: 'Future seat design', image: 'seat', text: 'Travel, Sleep, Work and Dining modes on a 3D seat that can be rotated, adjusted and taken apart.' },
@@ -19,6 +26,13 @@ const CHAPTERS = [
 
 const GALLERY: Shot[] = [
   { name: 'takeoff', caption: 'Concept aircraft lifting off at dusk', wide: true },
+  { name: 'walkin', caption: 'The open terminal in 3D', wide: true },
+  { name: 'drone-cabin', caption: 'Inside the drone cabin' },
+  { name: 'drone-cargo', caption: 'Cargo drone being loaded' },
+  { name: 'drone-route', caption: 'London to Edinburgh by drone, compared' },
+  { name: 'terminal-map', caption: 'Terminal floor plan' },
+  { name: 'journey', caption: 'Passenger journey, step by step' },
+  { name: 'kinetic', caption: 'Kinetic energy floor explorer' },
   { name: 'terminal-cutaway', caption: 'Terminal cutaway in 3D' },
   { name: 'glass-terminal', caption: 'Aircraft charging outside the glass terminal' },
   { name: 'airport-3d', caption: 'Airport masterplan with runways and gates' },

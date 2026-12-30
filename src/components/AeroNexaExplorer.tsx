@@ -6,6 +6,7 @@ import { Maximize, Play, RotateCcw } from 'lucide-react'
 
 const dir = '/images/portfolio/aeronexa-'
 const MODELS = [
+  { id: 'walkin', name: 'Walk the terminal', poster: 'walkin', note: 'Look around one open floor, pick a place or take the tour.' },
   { id: 'airport', name: 'Airport masterplan', poster: 'airport-3d', note: 'Runways, gates, electric vehicles, charging bays, robots and wind turbines.' },
   { id: 'terminal', name: 'Glass terminal', poster: 'terminal-cutaway', note: 'Open the floors, pick a feature and follow a passenger.' },
   { id: 'seat', name: 'Future seat', poster: 'seat', note: 'Recline it, change modes and take it apart.' },

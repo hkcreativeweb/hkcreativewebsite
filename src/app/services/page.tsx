@@ -58,7 +58,7 @@ export default function ServicesPage() {
       </section>
       <FaqList faqs={[costFaq, timeFaq, redesignFaq, afterFaq, techFaq]} />
       <section className="wrap section" aria-labelledby="example-h">
-        <div className="card flex flex-col items-start gap-4 !p-8">
+        <div className="card flex flex-col items-start gap-4 !px-4 !py-8 min-[400px]:!px-8">
           <p className="text-xs font-bold tracking-widest text-violet uppercase">Creative technology</p>
           <h2 id="example-h" className="h2">Interactive 3D and immersive web design.</h2>
           <p className="lead max-w-3xl">AeroNexa, my own aviation concept, shows digital product design, creative development, architectural visualisation and responsive web experiences in one project.</p>

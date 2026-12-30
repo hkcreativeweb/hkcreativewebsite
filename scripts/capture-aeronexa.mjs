@@ -14,6 +14,8 @@ const wait = "const w = (ms) => new Promise((r) => setTimeout(r, ms));";
 // scroll to an element below the sticky header, optionally clicking something first
 const at = (selector, before = "") => `(async () => { ${wait} await w(1500); ${before}; const el = document.querySelector('${selector}'); el.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -70); await w(2500); })()`;
 const press = (text) => `[...document.querySelectorAll('button')].find((b) => b.textContent.trim().includes('${text}'))?.click(); await w(2000)`;
+// bring a section heading to the top, then give its pictures time to load
+const heading = (text, ms = 2500) => `(async () => { ${wait} await w(1500); const el = [...document.querySelectorAll('h3')].find((h) => h.textContent.includes('${text}')); el.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -90); await w(${ms}); })()`;
 const HOME = { url: BASE + "/", run: `(async () => { ${wait} await w(2500); })()` };
 const SHOTS = {
   "aeronexa-desktop": { ...HOME, widths: [800, 1200, 1600] },
@@ -26,6 +28,13 @@ const SHOTS = {
   "aeronexa-energy-flow": { url: BASE + "/operations", run: `(async () => { ${wait} await w(1500); ${press("Energy flow")}; })()` },
   "aeronexa-robot-fleet": { url: BASE + "/operations", run: `(async () => { ${wait} await w(1500); ${press("Robot fleet")}; })()` },
   "aeronexa-cabin": { url: BASE + "/cabin", run: at(".explorer", "document.querySelectorAll('.fit-pager .dot')[1]?.click(); await w(800)") },
+  "aeronexa-walkin": { url: BASE + "/airport#walkin", run: at("canvas") },
+  "aeronexa-terminal-map": { url: BASE + "/airport#terminal-map", run: `(async () => { ${wait} await w(2500); })()` },
+  "aeronexa-journey": { url: BASE + "/airport#journey", run: `(async () => { ${wait} await w(2500); })()` },
+  "aeronexa-kinetic": { url: BASE + "/airport#kinetic", run: `(async () => { ${wait} await w(3500); })()` },
+  "aeronexa-drone-route": { url: BASE + "/drones", run: heading("London to Scotland") },
+  "aeronexa-drone-cargo": { url: BASE + "/drones", run: heading("Drone cargo", 4500) },
+  "aeronexa-drone-cabin": { url: BASE + "/drones", run: heading("Inside the cabin") },
   "aeronexa-seat": { url: BASE + "/seats", run: at(".seat-layout", "document.querySelectorAll('.fit-pager .dot')[1]?.click(); await w(800); " + press("Open 3D seat viewer") + "; await w(2500)") },
 };
 

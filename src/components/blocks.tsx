@@ -15,7 +15,7 @@ export function SectionHeading({ eyebrow, title, children, center, id }: { eyebr
   )
 }
 
-export function PageHero({ eyebrow, title, intro, cta = 'Book a Free Consultation', href = '/contact', secondary }: { eyebrow: string; title: ReactNode; intro: string; cta?: string; href?: string; secondary?: { label: string; href: string } }) {
+export function PageHero({ eyebrow, title, intro, cta = 'Book a Free Consultation', href = '/contact', secondary }: { eyebrow: string; title: ReactNode; intro: string; cta?: ReactNode; href?: string; secondary?: { label: string; href: string } }) {
   return (
     <header className="glow border-b border-line">
       <div className="wrap py-16 lg:py-24">
@@ -58,10 +58,10 @@ export function FaqList({ faqs, title = 'Good questions.', schema = true }: { fa
   )
 }
 
-export function CtaBand({ title = 'Tell me what you’re working on.', text = 'Send a few lines about your business. I’ll reply with what I’d do first, and what it would cost.', cta = 'Book a Free Consultation', href = '/contact', id }: { title?: string; text?: string; cta?: string; href?: string; id?: string }) {
+export function CtaBand({ title = 'Tell me what you’re working on.', text = 'Send a few lines about your business. I’ll reply with what I’d do first, and what it would cost.', cta = 'Book a Free Consultation', href = '/contact', id }: { title?: string; text?: string; cta?: ReactNode; href?: string; id?: string }) {
   return (
     <section id={id} className="wrap pb-20 lg:pb-28">
-      <div className="on-dark reveal rounded-lg px-6 py-14 sm:px-12 lg:py-20">
+      <div className="on-dark reveal rounded-lg px-4 py-14 min-[360px]:px-6 sm:px-12 lg:py-20">
         <h2 className="h2 max-w-2xl">{title}</h2>
         <p className="mt-4 max-w-xl text-lg text-white/80">{text}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">

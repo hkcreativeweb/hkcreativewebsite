@@ -6,7 +6,7 @@ import { SITE_URL } from '@/lib/seo'
 
 // Change a date when that page's content changes. A page without one is listed without a date.
 const updated: Record<string, string> = {
-  '/': '2026-12-25',
+  '/': '2026-12-29',
   '/about': '2026-12-25',
   '/contact': '2026-12-25',
   '/portfolio': '2026-12-25',
@@ -15,7 +15,7 @@ const updated: Record<string, string> = {
   '/services': '2026-12-25',
   '/social-media': '2026-12-25',
   '/work': '2026-12-25', // every case study
-  '/work/aeronexa': '2026-12-27',
+  '/work/aeronexa': '2026-12-28',
 }
 
 // Every folder in src/app with its own page.tsx is listed, so new pages appear without editing this file.

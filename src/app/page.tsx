@@ -3,11 +3,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { PageShell } from '@/components/PageShell'
-import { AeroNexaBanner } from '@/components/AeroNexaBanner'
 import { FaqList, SectionHeading } from '@/components/blocks'
 import { RobotHero } from '@/components/RobotHero'
 import { ServiceRows } from '@/components/ServiceRows'
-import { WorkSlider } from '@/components/WorkSlider'
+import { FeaturedProjects } from '@/components/FeaturedProjects'
 import { PlatformPreview } from '@/components/PlatformPreview'
 import { Tabs } from '@/components/Tabs'
 import { ContactForm } from '@/components/ContactForm'
@@ -59,15 +58,12 @@ export default function Home() {
 
       <section className="section bg-white" aria-labelledby="work-h">
         <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-x-8">
-            <SectionHeading id="work-h" eyebrow="Selected work" title="Have a look around." />
-            <Link href="/portfolio" className="btn btn-secondary mb-12">View All Projects</Link>
-          </div>
-          <WorkSlider />
+          <SectionHeading id="work-h" eyebrow="Portfolio" title="Featured Projects">A curated selection of our most ambitious websites, immersive experiences and creative digital projects.</SectionHeading>
+          <FeaturedProjects />
+          <p className="mt-10 text-center"><Link href="/portfolio" className="btn btn-primary">View All Projects <ArrowRight size={16} aria-hidden="true" /></Link></p>
         </div>
       </section>
 
-      <AeroNexaBanner />
 
       <section className="section" aria-labelledby="social-h">
         <div className="wrap">

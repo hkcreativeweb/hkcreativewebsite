@@ -1,4 +1,4 @@
-// Single source of truth for project information: homepage "Selected work", /portfolio and the /work/[slug] case studies.
+// Single source of truth for project information: homepage "Featured Projects", /portfolio and the /work/[slug] case studies.
 // Only add information that is true. Optional sections (challenge, built, results, gallery) are simply not shown when absent.
 // Screenshots live in /public/images. Website previews are real captures of each live site, made with
 // `node scripts/capture-portfolio.mjs` (desktop: <slug>-desktop-<800|1200|1600>.webp, mobile: <slug>-mobile-<390|780>.webp).
@@ -30,6 +30,12 @@ export interface WebsiteProject {
   visitLabel?: string
   image?: string
   alt?: string
+  /** Show on the homepage under Featured Projects (3 to 6 work best; the first in portfolio order leads) */
+  featured?: boolean
+  /** Large picture for the homepage, when the screenshot is not the best one */
+  cover?: { src: string; alt: string }
+  /** An interactive 3D page that can be previewed on request */
+  preview3d?: string
   /** Supporting screenshots shown on the case-study page */
   gallery?: { src: string; alt: string }[]
   technologies: string[]
@@ -70,6 +76,7 @@ export const featuredProject: WebsiteProject = {
 
 const ramadan2027: WebsiteProject = {
   slug: 'ramadan-2027',
+  featured: true,
   title: 'Ramadan 2027',
   type: 'Website design & development',
   categories: ['Web Design', 'Branding'],
@@ -107,6 +114,7 @@ const ramadan2027: WebsiteProject = {
 
 const setYourWatch: WebsiteProject = {
   slug: 'set-your-watch',
+  featured: true,
   categories: ['Web Design'],
   kind: 'Live website',
   challenge: "Setting a mechanical watch correctly is confusing for new owners, especially moon phase and chronograph functions.",
@@ -233,6 +241,7 @@ const noorAndCo: WebsiteProject = {
 
 const rizqShop: WebsiteProject = {
   slug: 'rizqshop',
+  featured: true,
   categories: ['E-commerce','Branding'],
   kind: 'Live website',
   challenge: "Couples want a personal Nikah invitation they can preview and share without design skills.",
@@ -320,6 +329,7 @@ const addiesdiveCatalogue: WebsiteProject = {
 
 const pakoraRestaurant: WebsiteProject = {
   slug: 'pakora-restaurant',
+  featured: true,
   categories: ['Web Design','Branding'],
   kind: 'Concept',
   challenge: "A multi-branch fine-dining group needs each location to feel special, and bookings to be transparent about deposits and fees.",
@@ -466,18 +476,23 @@ const horizonTravel: WebsiteProject = {
 /** Set NEXT_PUBLIC_AERONEXA_URL once AeroNexa is deployed, and the "Visit AeroNexa" buttons appear. */
 export const aeroNexa: WebsiteProject = {
   slug: 'aeronexa',
+  featured: true,
+  cover: { src: '/images/portfolio/aeronexa-drone-flight-1440.webp', alt: 'Concept render: a passenger drone flying over countryside and a town at sunset' },
+  preview3d: '/aeronexa-3d/explore.html?model=walkin',
   title: 'AeroNexa — Future Aviation',
   type: 'Aviation · Future technology · Interactive design',
   categories: ['Web Design', 'Interactive 3D'],
   kind: 'Concept',
-  description: 'The Future of Flight Starts on the Ground. A concept exploring future airports and air travel, with interactive 3D terminals, smart operations and sustainable infrastructure.',
-  overview: 'AeroNexa by HKcreative is an original, speculative design concept exploring how airports and air travel could feel in 20 to 30 years. It brings together futuristic airport architecture, next-generation aircraft, intelligent operations, robotic services and sustainable infrastructure in one interactive experience. This is my own project; its figures are simulated and illustrative.',
+  description: 'The Future of Flight Starts on the Ground. A concept exploring future airports and air travel, with interactive 3D terminals, drone travel, smart operations and sustainable infrastructure.',
+  overview: 'AeroNexa by HKcreative is an original, speculative design concept exploring how airports and air travel could feel in 20 to 30 years. It brings together futuristic airport architecture, next-generation aircraft, passenger and cargo drones, intelligent operations, robotic services and sustainable infrastructure in one interactive experience. This is my own project; its figures are simulated and illustrative.',
   metaDescription: 'Explore AeroNexa, an interactive aviation futures concept by HKcreative featuring smart airports, future aircraft, sustainable infrastructure and intelligent airport operations.',
   challenge: 'Ideas about the future of flying are usually a few glossy pictures. How could someone actually explore an airport that does not exist yet?',
   approach: 'Make it something to use: open up a 3D terminal, run a turnaround, try a seat and watch a control centre react, with speculative ideas and simulated figures labelled.',
-  built: 'A multi-page site with a 3D airport and terminal, a 3D seat, an interactive cabin, runway and turnaround simulators and a 2D airport control centre, drawn with hand-written WebGL and lightweight SVG.',
+  built: 'A multi-page site with a 3D airport and terminal, searchable floor plans, drone travel with a cabin and animated cargo loading, a 3D seat, an interactive cabin, runway and turnaround simulators and a 2D airport control centre, drawn with hand-written WebGL and lightweight SVG.',
   features: [
     'Explorable 3D terminal and airport masterplan',
+    'Searchable terminal maps with walking routes',
+    'Drone travel, cabin and cargo concepts',
     'Rotatable, adjustable future seat concepts',
     'Turnaround, weather and energy simulations',
     'Control centre with simulated scenarios',
@@ -503,5 +518,5 @@ export const allProjects: WebsiteProject[] = [
 
 export const getProject = (slug: string) => allProjects.find((p) => p.slug === slug)
 
-/** Shown on the home page */
-export const featuredProjects: WebsiteProject[] = [ramadan2027, featuredProject, rizqShop, sterlingTransfers]
+/** Shown on the home page: change a project's `featured` flag to add or remove it */
+export const featuredProjects: WebsiteProject[] = allProjects.filter((p) => p.featured)
