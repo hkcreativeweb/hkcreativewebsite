@@ -13,8 +13,8 @@ import sharp from "sharp";
 const BASE = process.env.GALLERY_BASE || "https://rizqshop.co.uk"; // set GALLERY_BASE to capture a local build instead
 const SHOTS = {
   "rizqshop-nikah-studio": {
-    url: BASE + "/pages/nikah-invitations",
-    run: `document.querySelector('#invite-gallery-title')?.scrollIntoView({ block: 'start' }); window.scrollBy(0, -20);`,
+    url: BASE + "/pages/nikah-collection",
+    run: `document.head.insertAdjacentHTML('beforeend','<style>[class*=chat i],button[aria-label*=chat i]{display:none!important}</style>'); [...document.querySelectorAll('button')].filter((b)=>/chat with us/i.test(b.textContent)).forEach((b)=>b.style.display='none'); (async () => { const imgs = [...document.querySelectorAll('main img, main canvas')].filter((e) => e.getBoundingClientRect().height > 200); imgs[0]?.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -200); await new Promise((r) => setTimeout(r, 2500)); })()`,
   },
   "rizqshop-nikah-preview": {
     url: BASE + "/pages/nikah-invitations",
@@ -36,12 +36,7 @@ const SHOTS = {
   },
   "rizqshop-certificates": {
     url: BASE + "/pages/nikah-certificates",
-    run: `(async () => {
-      const setv = (id, v) => { const el = document.getElementById(id); if (!el) return; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-      setv('cert-groom', 'Yusuf'); setv('cert-bride', 'Maryam'); setv('cert-date', '2027-05-16'); setv('cert-venue', 'The Grand Hall, London');
-      await new Promise((r) => setTimeout(r, 1200));
-      document.querySelector('h1')?.scrollIntoView({ block: 'start' });
-    })()`,
+    run: `document.head.insertAdjacentHTML('beforeend','<style>[class*=chat i],button[aria-label*=chat i]{display:none!important}</style>'); [...document.querySelectorAll('button')].filter((b)=>/chat with us/i.test(b.textContent)).forEach((b)=>b.style.display='none'); (async () => { const wait = (ms) => new Promise((r) => setTimeout(r, ms)); await wait(2000); const t = [...document.querySelectorAll('main *')].find((e) => e.children.length === 0 && /^STEP 2 OF 4/i.test(e.textContent.trim())); t?.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, 40); await wait(2500); })()`,
   },
 };
 

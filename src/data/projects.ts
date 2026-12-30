@@ -263,9 +263,9 @@ const rizqShop: WebsiteProject = {
   image: '/images/portfolio/rizqshop-desktop-1600.webp',
   alt: 'RizqShop homepage with the launch banner, hero and Nikah invitation and certificate links',
   gallery: [
-    { src: '/images/portfolio/rizqshop-nikah-studio-1440.webp', alt: 'RizqShop Nikah invitation studio showing the gallery of designs with light, dark, floral and geometric filters' },
-    { src: '/images/portfolio/rizqshop-nikah-preview-1440.webp', alt: 'RizqShop invitation preview with the couple’s names, date and venue, and sharing options' },
-    { src: '/images/portfolio/rizqshop-certificates-1440.webp', alt: 'RizqShop Nikah certificate page with a live landscape certificate preview and personalisation form' },
+    { src: '/images/portfolio/rizqshop-nikah-studio-1440.webp', alt: 'RizqShop Nikah Collection showing the digital invitation, animated E-Invitation, video invitation and certificate with prices' },
+    { src: '/images/portfolio/rizqshop-nikah-preview-1440.webp', alt: 'RizqShop invitation studio with design filters beside a live preview showing the couple’s names, date and venue' },
+    { src: '/images/portfolio/rizqshop-certificates-1440.webp', alt: 'RizqShop certificate studio with premium designs beside a live preview of a Nikah certificate' },
   ],
   metaDescription: 'RizqShop: a premium Islamic gifting brand site with Nikah and wedding invitations, E-Invitations with RSVP, video invitations and certificates.',
   services: ['Website design', 'Web development', 'E-commerce', 'Brand identity'],
