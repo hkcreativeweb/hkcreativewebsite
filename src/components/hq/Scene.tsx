@@ -182,9 +182,9 @@ function Sign({ text, to, at, i }: { text: string; to: string; at: THREE.Vector3
   const click = useClick(useMemo(() => () => document.querySelector(to)?.scrollIntoView({ behavior: 'smooth' }), [to]))
   useFrame((s, dt) => {
     const g = ref.current!
-    g.position.y = at.y + Math.sin(s.clock.elapsedTime * 0.6 + i * 1.7) * 0.06
-    g.position.z = damp(g.position.z, at.z + (near.current ? 0.3 : 0), 6, dt)
-    g.rotation.y = damp(g.rotation.y, (0.42 - i * 0.06) * (near.current ? 0.2 : 1) + visitor.px * 0.12, 5, dt)
+    g.position.y = at.y + Math.sin(s.clock.elapsedTime * 0.6 + i * 1.7) * 0.03
+    g.position.z = damp(g.position.z, at.z + (near.current ? 0.15 : 0), 6, dt)
+    g.rotation.y = damp(g.rotation.y, (0.42 - i * 0.06) * (near.current ? 0.6 : 1) + visitor.px * 0.12, 5, dt)
   })
   return (
     <group ref={ref} position={at} scale={0.35} onClick={click.onClick} onPointerOver={(e) => { near.current = !onPage(e); click.onPointerOver(e) }} onPointerOut={() => { near.current = false; click.onPointerOut() }}>
