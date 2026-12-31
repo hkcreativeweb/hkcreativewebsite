@@ -3,11 +3,14 @@ import type { ReactNode } from 'react'
 import type { WebsiteProject } from '@/data/projects'
 import { brands } from '@/data/brands'
 
+/** The parts of a project the mockups need, so client components can be given less data */
+export type Screens = Pick<WebsiteProject, 'slug' | 'title' | 'kind' | 'image' | 'gallery'>
+
 const SHOT = /-desktop-1600\.webp$/
 const concept = '/images/portfolio/concepts'
 
 /** The captured phone screenshot, where one exists */
-export const mobileShot = (p: WebsiteProject) => (p.image && SHOT.test(p.image) ? p.image.replace(SHOT, '-mobile-780.webp') : undefined)
+export const mobileShot = (p: Screens) => (p.image && SHOT.test(p.image) ? p.image.replace(SHOT, '-mobile-780.webp') : undefined)
 
 export function DesktopFrame({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
@@ -55,19 +58,19 @@ function ConceptScreen({ slug, mobile }: { slug: string; mobile?: boolean }) {
 
 const shot = 'object-cover object-top'
 
-export function DesktopScreen({ p, sizes, priority }: { p: WebsiteProject; sizes: string; priority?: boolean }) {
+export function DesktopScreen({ p, sizes, priority }: { p: Screens; sizes: string; priority?: boolean }) {
   if (p.kind === 'Concept' && p.gallery && !SHOT.test(p.image ?? '')) return <ConceptScreen slug={p.slug} />
   return <Image src={p.image!} alt={`${p.title} on a desktop screen`} fill sizes={sizes} priority={priority} className={shot} />
 }
 
-export function MobileScreen({ p, sizes = '220px' }: { p: WebsiteProject; sizes?: string }) {
+export function MobileScreen({ p, sizes = '220px' }: { p: Screens; sizes?: string }) {
   const src = mobileShot(p)
   if (!src) return <ConceptScreen slug={p.slug} mobile />
   return <Image src={src} alt={`${p.title} on a phone`} fill sizes={sizes} className={shot} />
 }
 
 /** Cover artwork: the project on a desktop and a phone, or its videos, on a brand-coloured backdrop. */
-export function ProjectCover({ p, sizes, priority }: { p: WebsiteProject; sizes: string; priority?: boolean }) {
+export function ProjectCover({ p, sizes, priority }: { p: Screens; sizes: string; priority?: boolean }) {
   const [main, accent] = brands[p.slug].colours
   return (
     <div className="relative aspect-[4/3] overflow-hidden" style={{ background: `linear-gradient(140deg, ${main} 20%, color-mix(in srgb, ${accent} 75%, ${main}))` }}>

@@ -9,7 +9,7 @@ const updated: Record<string, string> = {
   '/': '2026-12-29',
   '/about': '2026-12-25',
   '/contact': '2026-12-25',
-  '/portfolio': '2026-12-25',
+  '/portfolio': '2026-12-31',
   '/pricing': '2026-12-25',
   '/privacy': '2026-12-25',
   '/services': '2026-12-25',

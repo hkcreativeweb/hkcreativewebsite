@@ -1,12 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
+import './showroom.css'
 import { PageShell } from '@/components/PageShell'
-import { CtaBand, SectionHeading } from '@/components/blocks'
-import { PortfolioGrid } from '@/components/PortfolioGrid'
+import { SectionHeading } from '@/components/blocks'
 import { SocialShowcase } from '@/components/SocialShowcase'
-import { DesktopFrame, DesktopScreen, MobileScreen, PhoneFrame } from '@/components/Mockups'
-import { getProject } from '@/data/projects'
+import { Collection } from '@/components/showroom/Collection'
+import { HeroStage } from '@/components/showroom/HeroStage'
+import { Screening } from '@/components/showroom/Screening'
+import { Showcase } from '@/components/showroom/Showcase'
+import { ViewerProvider } from '@/components/showroom/Viewer'
+import { WhatsAppIcon } from '@/components/WhatsAppIcon'
+import { phone } from '@/data/contact'
+import { filters, heroProjects, showProjects } from '@/data/showroom'
+import { embeddableProjects } from '@/lib/embeds'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
@@ -15,38 +22,71 @@ export const metadata: Metadata = pageMetadata({
   path: '/portfolio',
 })
 
-export default function PortfolioPage() {
-  const [a, b] = [getProject('sultan-and-grove')!, getProject('rizqshop')!]
+export default async function PortfolioPage() {
+  const embeds = await embeddableProjects()
   return (
     <PageShell crumbs={[{ name: 'Work', path: '/portfolio' }]}>
-      <header className="on-dark overflow-hidden">
-        <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
-            <p className="mb-4 text-xs font-bold tracking-[0.2em] text-violet-light uppercase">Portfolio</p>
-            <h1 className="h1 lg:text-7xl">Creative Work. <span className="text-teal-light">Real Business Impact.</span></h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">Websites, online shops, brand work and social videos. Each one is marked as live, a demo or a concept, so you know what you’re looking at.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contact" className="btn btn-light">Book a Free Consultation <ArrowRight size={16} aria-hidden="true" /></Link>
-              <a href="#projects" className="btn btn-ghost">Explore the projects</a>
+      <ViewerProvider projects={showProjects} embeds={embeds}>
+        <div className="hall">
+          <header className="lobby">
+            <div className="wrap relative z-10">
+              <h1 className="lobby-title">Ideas brought to life.</h1>
+              <div className="mt-5 flex flex-col gap-6 lg:mt-6 lg:flex-row lg:items-center lg:justify-between">
+                <p className="max-w-xl leading-relaxed text-white/80 sm:text-lg">Explore websites, digital experiences, online shops and creative projects designed and developed by HK Creative.</p>
+                <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                  <a href="#projects" className="btn btn-champagne">Explore My Work <ArrowDown size={16} aria-hidden="true" /></a>
+                  <Link href="/contact" className="btn btn-ghost">Book a Free Consultation</Link>
+                </div>
+              </div>
+            </div>
+            <HeroStage projects={heroProjects} />
+            <p className="relative z-10 mt-3 text-center text-sm text-(--fog)">{showProjects.length} projects to explore</p>
+          </header>
+
+          <section aria-labelledby="featured-h" className="pt-20 lg:pt-28">
+            <div className="wrap">
+              <h2 id="featured-h" className="h2">Six projects up close</h2>
+            </div>
+            <Showcase />
+          </section>
+
+          <section id="projects" aria-labelledby="projects-h" className="-scroll-mt-2 pt-24 pb-24 lg:-scroll-mt-10 lg:pt-32">
+            <div className="wrap pb-8">
+              <h2 id="projects-h" className="h2">Every project</h2>
+              <p className="mt-3 max-w-xl text-lg text-(--fog)">Choose any screen to open it here. Each one says whether it’s live, a demo, a concept or social content.</p>
+            </div>
+            <Collection projects={showProjects} filters={filters} />
+          </section>
+
+          <section id="social" aria-labelledby="social-h" className="screening-room">
+            <div className="wrap">
+              <h2 id="social-h" className="h2">Short videos for local food businesses</h2>
+              <p className="mt-3 mb-12 max-w-xl text-lg text-(--fog)">TikToks published in March 2025, with their recorded figures.</p>
+              <Screening />
+            </div>
+          </section>
+        </div>
+
+        <section aria-labelledby="concepts-h" className="section bg-cream">
+          <div className="wrap">
+            <SectionHeading id="concepts-h" eyebrow="Concepts and templates" title="Ideas for your feed">Sample posts for fictional brands, and my own templates. None of these are published client work. Choose a platform.</SectionHeading>
+            <SocialShowcase />
+            <p className="mt-10 text-center"><Link href="/contact?service=social" className="btn btn-primary">Talk about social media</Link></p>
+          </div>
+        </section>
+
+        <section aria-labelledby="closing-h" className="hall closing">
+          <div className="closing-screen">
+            <h2 id="closing-h" className="h1">Have an idea worth building?</h2>
+            <p className="mt-5 text-lg text-white/80 lg:text-xl">Let’s turn it into something people can actually use.</p>
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/contact" className="btn btn-champagne">Book a Free Consultation</Link>
+              <Link href="/contact?service=unsure" className="btn btn-ghost">Send an Enquiry</Link>
+              <a href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><WhatsAppIcon size={18} /> Message me on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
             </div>
           </div>
-          <div className="relative pb-8 pr-[10%]">
-            <DesktopFrame className="-rotate-2"><DesktopScreen p={a} sizes="(min-width: 1024px) 560px, 90vw" priority /></DesktopFrame>
-            <PhoneFrame className="absolute right-0 bottom-0 w-[26%] rotate-3"><MobileScreen p={b} /></PhoneFrame>
-          </div>
-        </div>
-      </header>
-
-      <section id="projects" aria-label="Projects" className="wrap section"><PortfolioGrid /></section>
-
-      <section id="social" className="section bg-lilac/60" aria-labelledby="social-h">
-        <div className="wrap">
-          <SectionHeading id="social-h" eyebrow="Social media showcase" title="Content that looks like one brand">Published videos, plus clearly marked concepts and templates. Choose a platform.</SectionHeading>
-          <SocialShowcase />
-          <p className="mt-10 text-center"><Link href="/contact?service=social" className="btn btn-primary">Book a Free Consultation <ArrowRight size={16} aria-hidden="true" /></Link></p>
-        </div>
-      </section>
-      <div className="pt-20"><CtaBand title="Have a Project in Mind?" text="Tell me what you are planning. I will reply with sensible next steps and a clear quote." cta="Send an Enquiry" /></div>
+        </section>
+      </ViewerProvider>
     </PageShell>
   )
 }

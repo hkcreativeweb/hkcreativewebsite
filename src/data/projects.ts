@@ -36,6 +36,8 @@ export interface WebsiteProject {
   cover?: { src: string; alt: string }
   /** An interactive 3D page that can be previewed on request */
   preview3d?: string
+  /** Large display on /portfolio: what it does, and what makes it interesting */
+  showcase?: { what: string; why: string }
   /** Supporting screenshots shown on the case-study page */
   gallery?: { src: string; alt: string }[]
   technologies: string[]
@@ -52,6 +54,7 @@ export type Category = (typeof categories)[number]
 
 export const featuredProject: WebsiteProject = {
   slug: 'fuel-crisis-england',
+  showcase: { what: 'UK fuel prices, tax and living costs in one place, from official sources.', why: 'An interactive breakdown shows what makes up the cost, and prices are updated every week.' },
   categories: ['Web Design'],
   kind: 'Live website',
   challenge: "Fuel prices, tax and cost-of-living figures are scattered across official sources and hard for most people to interpret.",
@@ -114,6 +117,7 @@ const ramadan2027: WebsiteProject = {
 
 const setYourWatch: WebsiteProject = {
   slug: 'set-your-watch',
+  showcase: { what: 'A live UK clock, synced to the National Physical Laboratory.', why: 'Practice watches let new owners learn to set the time, date and moon phase by trying it.' },
   featured: true,
   categories: ['Web Design'],
   kind: 'Live website',
@@ -241,6 +245,7 @@ const noorAndCo: WebsiteProject = {
 
 const rizqShop: WebsiteProject = {
   slug: 'rizqshop',
+  showcase: { what: 'Nikah and wedding invitations, certificates and Islamic gifts.', why: 'Couples see their own names in a live preview, then share a guest page with a countdown, map and RSVP.' },
   featured: true,
   categories: ['E-commerce','Branding'],
   kind: 'Live website',
@@ -474,6 +479,7 @@ const horizonTravel: WebsiteProject = {
 
 const skyEmpire: WebsiteProject = {
   slug: 'sky-empire',
+  showcase: { what: 'A free airline tycoon game on a map of more than 4,000 real airports.', why: 'Open routes, forecast the profit and compete with fictional rival airlines. There’s no sign-up.' },
   featured: true,
   categories: ['Web Design'],
   kind: 'Live website',
@@ -504,6 +510,7 @@ const skyEmpire: WebsiteProject = {
 /** Set NEXT_PUBLIC_AERONEXA_URL once AeroNexa is deployed, and the "Visit AeroNexa" buttons appear. */
 export const aeroNexa: WebsiteProject = {
   slug: 'aeronexa',
+  showcase: { what: 'A concept for how airports could feel in 20 to 30 years.', why: 'You can walk through the terminal in 3D without leaving this page. Its figures are simulated.' },
   featured: true,
   cover: { src: '/images/portfolio/aeronexa-drone-flight-1440.webp', alt: 'Concept render: a passenger drone flying over countryside and a town at sunset' },
   preview3d: '/aeronexa-3d/explore.html?model=walkin',
@@ -540,6 +547,7 @@ export const aeroNexaRepo = process.env.NEXT_PUBLIC_AERONEXA_REPO_URL || undefin
 
 const greatBritishRail: WebsiteProject = {
   slug: 'great-british-rail',
+  showcase: { what: 'Plan one journey across trains, coaches, buses, trams and ferries.', why: 'Station boards and train positions use live public data. Fares and coaches are simulated, and marked that way. It’s an independent project with no link to the UK Government or National Rail.' },
   featured: true,
   title: 'Great British Rail\u00a0– A New Vision for British Transport',
   type: 'Digital innovation · Government technology · Transport',
