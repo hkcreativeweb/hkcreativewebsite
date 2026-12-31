@@ -3,7 +3,7 @@ import { brands, enquiryService } from '@/data/brands'
 import { stories } from '@/data/stories'
 
 /** What the interactive parts of /portfolio need. Built on the server, so the full case-study text is not sent to the browser. */
-export type ShowProject = Pick<WebsiteProject, 'slug' | 'title' | 'kind' | 'categories' | 'description' | 'technologies' | 'url' | 'visitLabel' | 'image' | 'gallery' | 'preview3d' | 'results' | 'resultsNote'> & {
+export type ShowProject = Pick<WebsiteProject, 'slug' | 'title' | 'kind' | 'categories' | 'description' | 'technologies' | 'url' | 'visitLabel' | 'features' | 'image' | 'gallery' | 'preview3d' | 'results' | 'resultsNote'> & {
   /** Title without its subtitle, for small spaces */
   name: string
   /** The brand colour that lights the room */
@@ -24,7 +24,7 @@ function lightOf(slug: string) {
 
 export const showProjects: ShowProject[] = allProjects.map((p) => ({
   slug: p.slug, title: p.title, kind: p.kind, categories: p.categories, description: p.description, technologies: p.technologies,
-  url: p.url, visitLabel: p.visitLabel, image: p.image, gallery: p.gallery, preview3d: p.preview3d, results: p.results, resultsNote: p.resultsNote,
+  url: p.url, visitLabel: p.visitLabel, features: p.features, image: p.image, gallery: p.gallery, preview3d: p.preview3d, results: p.results, resultsNote: p.resultsNote,
   name: p.title.split(/\s[–—]\s/)[0],
   light: lightOf(p.slug),
   enquire: `/contact?service=${enquiryService(p.categories)}&project=${p.slug}`,

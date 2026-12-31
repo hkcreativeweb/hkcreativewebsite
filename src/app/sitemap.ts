@@ -6,7 +6,7 @@ import { SITE_URL } from '@/lib/seo'
 
 // Change a date when that page's content changes. A page without one is listed without a date.
 const updated: Record<string, string> = {
-  '/': '2026-12-29',
+  '/': '2026-12-31',
   '/about': '2026-12-25',
   '/contact': '2026-12-25',
   '/portfolio': '2026-12-31',

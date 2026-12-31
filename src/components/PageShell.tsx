@@ -5,8 +5,9 @@ import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { JsonLd } from '@/components/JsonLd'
 import { breadcrumbJsonLd } from '@/lib/seo'
 
-export function PageShell({ children, crumbs }: { children: ReactNode; crumbs?: { name: string; path: string }[] }) {
-  return (
+/** `className` puts the whole page in a wrapper, for a page with its own colours */
+export function PageShell({ children, crumbs, className }: { children: ReactNode; crumbs?: { name: string; path: string }[]; className?: string }) {
+  const page = (
     <>
       {crumbs && <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, ...crumbs])} />}
       <Navbar />
@@ -15,4 +16,5 @@ export function PageShell({ children, crumbs }: { children: ReactNode; crumbs?: 
       <WhatsAppButton />
     </>
   )
+  return className ? <div className={className}>{page}</div> : page
 }

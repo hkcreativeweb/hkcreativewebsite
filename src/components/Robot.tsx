@@ -27,7 +27,10 @@ export function Robot({ nod }: { nod: number }) {
     if (!el || !wanted.matches || saving) return
 
     let gone = false
-    let app: { dispose: () => void } | undefined
+    let app: { dispose: () => void; stop: () => void; play: () => void } | undefined
+    // Rest while the robot is off screen
+    const seen = new IntersectionObserver(([e]) => (e.isIntersecting ? app?.play() : app?.stop()))
+    seen.observe(el)
     // The canvas takes no pointer events (so it never traps scrolling); pass cursor movement to it instead
     const follow = (e: PointerEvent) => {
       if (e.isTrusted) for (const type of ['pointermove', 'mousemove']) el.dispatchEvent(new (type === 'mousemove' ? MouseEvent : PointerEvent)(type, { clientX: e.clientX, clientY: e.clientY, bubbles: true }))
@@ -50,6 +53,7 @@ export function Robot({ nod }: { nod: number }) {
     return () => {
       gone = true
       window.clearTimeout(timer)
+      seen.disconnect()
       window.removeEventListener('pointermove', follow)
       app?.dispose()
     }

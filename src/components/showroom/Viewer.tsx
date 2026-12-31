@@ -14,6 +14,10 @@ type Session = { slug: string; list: string[]; from: HTMLElement }
 const ViewerContext = createContext<OpenProject>(() => {})
 export const useViewer = () => useContext(ViewerContext)
 
+const ViewingContext = createContext(false)
+/** Whether a project is open, so anything busy behind it can rest */
+export const useViewing = () => useContext(ViewingContext)
+
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
@@ -35,7 +39,7 @@ export function ViewerProvider({ projects, embeds, children }: { projects: ShowP
 
   return (
     <ViewerContext value={open}>
-      {children}
+      <ViewingContext value={session !== null}>{children}</ViewingContext>
       {session && <Viewer session={session} projects={projects} embeds={embeds} onClose={() => setSession(null)} />}
     </ViewerContext>
   )
@@ -152,6 +156,13 @@ function Viewer({ session, projects, embeds, onClose }: { session: Session; proj
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-(--fog)"><Status kind={p.kind} /><span>{p.categories.join(', ')}</span></p>
             <p className="mt-4 text-sm leading-relaxed text-white/85">{p.description}</p>
             {p.technologies.length > 0 && <p className="mt-3 text-sm text-(--fog)">Built with {p.technologies.join(', ')}.</p>}
+
+            {p.features.length > 0 && (
+              <details className="mt-5 border-y border-white/12 text-sm">
+                <summary className="min-h-11 cursor-pointer py-3 font-semibold">Features</summary>
+                <ul className="list-disc space-y-2 pb-4 pl-5 leading-relaxed text-(--fog)">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+              </details>
+            )}
 
             {p.results && (
               <dl className="mt-5 space-y-3 border-t border-white/12 pt-4 text-sm">

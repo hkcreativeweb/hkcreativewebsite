@@ -4,6 +4,10 @@
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-heading), var(--font-body), system-ui, sans-serif;
 
+}
+
+/* Not inline, so the 3D homepage can give these names its own dark values */
+@theme {
   /* Brand: violet comes from the HK Creative logo, teal is the accent, ink and cream carry the page */
   --color-ink: #13142b;
   --color-ink-soft: #20224a;
