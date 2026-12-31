@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Red_Hat_Display } from 'next/font/google'
+import { Unbounded } from 'next/font/google'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -26,7 +26,7 @@ import { phone } from '@/data/contact'
 import { embeddableProjects } from '@/lib/embeds'
 import { pageMetadata } from '@/lib/seo'
 
-const heading = Red_Hat_Display({ variable: '--font-heading', subsets: ['latin'], display: 'swap' })
+const heading = Unbounded({ variable: '--font-heading', subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = pageMetadata({
   title: 'Web Design, Shopify, WordPress & Social Media | HKCreative',

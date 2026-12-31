@@ -37,7 +37,7 @@ export function Navbar() {
       </a>
       <nav aria-label="Main" className="wrap flex h-18 items-center justify-between gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="HKCreative, home">
-          <Image src="/images/logo-icon.png" alt="" width={105} height={36} priority className="h-8 w-auto" />
+          <Image src="/images/logo.svg" alt="" width={140} height={92} priority className="h-10 w-auto" />
           <span className="font-display text-lg font-bold tracking-tight">HK<span className="text-violet">Creative</span></span>
         </Link>
 

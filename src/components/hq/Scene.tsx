@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { Environment, Lightformer, MeshReflectorMaterial, PerformanceMonitor, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
-import { LANDSCAPE_FOV, LOGO, LOGO_SCALE, PORTRAIT_FOV, heroView, onHeroScreen } from './rig'
+import { LANDSCAPE_FOV, LOGO, LOGO_SCALE, PORTRAIT_FOV, TURN, heroView, onHeroScreen } from './rig'
 import { frameGeometry, webMark, word } from './shapes'
 import { visitor } from './visitor'
 
@@ -26,13 +26,13 @@ const useClick = (act: () => void) => useMemo(() => ({
 
 function useMaterials() {
   return useMemo(() => ({
-    steel: new THREE.MeshStandardMaterial({ color: '#807c9b', metalness: 1, roughness: 0.38 }),
-    graphite: new THREE.MeshStandardMaterial({ color: '#15162f', metalness: 0.8, roughness: 0.36 }),
     violet: new THREE.MeshStandardMaterial({ color: VIOLET, emissive: VIOLET, emissiveIntensity: 0.5, metalness: 0.15, roughness: 0.35 }),
     // The logo must read at a glance, so its white parts glow instead of relying on reflections
     screen: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
-    letter: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.55, metalness: 0, roughness: 0.4 }),
-    letterSoft: new THREE.MeshStandardMaterial({ color: '#cda6f3', emissive: '#b784ea', emissiveIntensity: 0.55, metalness: 0, roughness: 0.4 }),
+    letter: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
+    letterSoft: new THREE.MeshBasicMaterial({ color: '#cda6f3', toneMapped: false }),
+    mark: new THREE.MeshBasicMaterial({ color: VIOLET, toneMapped: false }),
+    edge: new THREE.MeshBasicMaterial({ color: '#3b1a66', toneMapped: false }),
   }), [])
 }
 
@@ -90,7 +90,7 @@ function Lighting({ high }: { high: boolean }) {
   )
 }
 
-/** The laptop from the HK Creative logo. Its lid opens on arrival, then the letters land. Select it to play it again. */
+/** The laptop from the HK Creative logo. Its lid opens on arrival, then the letters land. Select it to play it again. It hangs parallel to the picture, so its lines stay level. */
 function Logo({ m }: { m: Materials }) {
   const body = useRef<THREE.Group>(null)
   const lid = useRef<THREE.Group>(null)
@@ -99,7 +99,7 @@ function Logo({ m }: { m: Materials }) {
   const geometry = useMemo(() => ({
     lid: frameGeometry(3.98, 2.42, 0.16, 0.1, 0.12),
     web: webMark(),
-    hk: word('HKCreative', 1.02, 0.12),
+    hk: word('HKCreative', 0.84, 0.1),
   }), [])
   const click = useClick(useMemo(() => () => { if (clock.current > 1.5) clock.current = 0 }, []))
 
@@ -114,30 +114,29 @@ function Logo({ m }: { m: Materials }) {
       mesh.scale.setScalar(Math.max(0.001, k))
     })
     const b = body.current!
-    b.rotation.y = damp(b.rotation.y, -0.2 + visitor.px * 0.38, 3, dt)
-    b.rotation.x = damp(b.rotation.x, 0.2 - visitor.py * 0.16, 3, dt)
+    b.rotation.y = damp(b.rotation.y, visitor.px * 0.2, 3, dt)
+    b.rotation.x = damp(b.rotation.x, 0.1 - visitor.py * 0.08, 3, dt)
     b.position.y = Math.sin(state.clock.elapsedTime * 0.7) * 0.09
   })
 
   const geo = geometry
-  // White and lilac faces, as in the header, with violet sides
-  const faces = useMemo(() => [[m.letter, m.violet], [m.letterSoft, m.violet]], [m])
+  // Flat, bright faces with dark sides keep every letter sharp
+  const faces = useMemo(() => [[m.letter, m.edge], [m.letterSoft, m.edge]], [m])
   return (
-    <group position={LOGO} scale={LOGO_SCALE}>
+    <group position={LOGO} rotation-y={TURN} scale={LOGO_SCALE}>
       <group ref={body} {...click}>
         <group position={[0, -0.75, 0]}>
-          <RoundedBox args={[4.89, 0.2, 2.7]} radius={0.08} smoothness={3} position={[0, 0, 1.2]} material={m.violet} castShadow />
-          <mesh position={[0, 0.105, 1.05]} rotation-x={-Math.PI / 2} material={m.graphite}><planeGeometry args={[4.1, 1.25]} /></mesh>
-          <mesh position={[0, 0.107, 2.15]} rotation-x={-Math.PI / 2} material={m.steel}><planeGeometry args={[1.2, 0.5]} /></mesh>
+          <RoundedBox args={[4.89, 0.24, 0.9]} radius={0.08} smoothness={3} position={[0, 0, 0.3]} material={m.violet} castShadow />
+          <mesh position={[0, 0.02, 0.76]} material={m.screen}><boxGeometry args={[0.8, 0.07, 0.02]} /></mesh>
           <group ref={lid} position={[0, 0.1, -0.1]}>
             <group position={[0, 1.24, 0]}>
               <mesh geometry={geo.lid} material={m.violet} castShadow />
               <mesh position={[0, 0, -0.03]} material={m.screen}><boxGeometry args={[3.76, 2.2, 0.04]} /></mesh>
-              {geo.web.map((g, i) => <mesh key={i} ref={(el) => { parts.current[i] = el }} userData={{ z: 0.02 }} geometry={g.geometry} position={[g.x, -0.12, 0.02]} material={m.violet} />)}
+              {geo.web.map((g, i) => <mesh key={i} ref={(el) => { parts.current[i] = el }} userData={{ z: 0.02 }} geometry={g.geometry} position={[g.x, -0.32, 0.02]} material={m.mark} />)}
             </group>
           </group>
         </group>
-        <group position={[0, -1.98, 1.2]}>
+        <group position={[0, -1.84, 0.5]}>
           {geo.hk.map((g, i) => <mesh key={i} ref={(el) => { parts.current[i + 4] = el }} userData={{ z: 0 }} geometry={g.geometry} position={[g.x, 0, 0]} material={faces[i < 2 ? 0 : 1]} castShadow />)}
         </group>
       </group>
@@ -316,7 +315,9 @@ export interface SceneProps {
 /** The opening of the homepage: the logo above a lit doorway, with the robot standing in front of it on the page */
 export default function Scene({ root, high, paused, onReady, onLost }: SceneProps) {
   const [source] = useState(() => root.current!)
-  const most = Math.min(typeof window === 'undefined' ? 1 : window.devicePixelRatio, high ? 1.75 : 1.5)
+  // Drawn above screen resolution on capable computers, which smooths the logo's edges. It drops by itself if that is too much.
+  const screen = typeof window === 'undefined' ? 1 : window.devicePixelRatio
+  const most = high ? THREE.MathUtils.clamp(screen, 1.5, 1.75) : Math.min(screen, 1.75)
   const [dpr, setDpr] = useState(most)
   // React Three Fiber releases the graphics context when this is removed. That is not a failure.
   const alive = useRef(true)

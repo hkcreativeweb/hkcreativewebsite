@@ -17,7 +17,11 @@
   --panel: rgb(19 20 43 / 0.88);
   color: var(--color-ink);
 }
-.hq .h2 { font-family: var(--font-display); }
+/* The heading typeface is wide, so it is set smaller than the site's usual one */
+.hq .h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.5vw, 2.1rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.025em; }
+.hq .h3, .hq h3.font-display { font-size: 1.15rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
+.hq dt.font-display, .hq strong.font-display { font-size: 1rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; }
+.hq header .font-display { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.03em; }
 .hq :focus-visible { outline-color: #cda6f3; }
 .hq .btn-primary { background: var(--brand); color: #fff; }
 .hq .btn-primary:hover { background: #fff; color: #13142b; }
@@ -75,7 +79,7 @@
   /* The robot stands below the first screen here, so it gets a light of its own */
   .hq-robot { background: radial-gradient(closest-side, rgb(123 34 195 / 0.6), transparent) 0 0 / 100% 24rem no-repeat; }
 }
-.hq-title { max-width: 8.5em; font-size: clamp(2.5rem, 5.4vw, 5.5rem); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; text-wrap: initial; }
+.hq-title { max-width: 8.5em; font-size: clamp(1.95rem, 4.1vw, 4.25rem); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; text-wrap: initial; }
 .hq-title span { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .hq-title span > span { padding: 0; overflow: visible; }
 
@@ -96,7 +100,7 @@
 @media (min-width: 1024px) { .hq-services { grid-template-columns: 1fr 1fr; } }
 .hq-services li { border-bottom: 1px solid var(--color-line); }
 .hq-services button { display: flex; width: 100%; height: 100%; align-items: start; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; text-align: left; }
-.hq-services strong { display: block; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; }
+.hq-services strong { display: block; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; }
 .hq-services strong + span { display: block; margin-top: 0.4rem; max-width: 32rem; line-height: 1.6; color: var(--color-body); }
 .hq-services svg { flex: none; margin-top: 0.3rem; color: var(--color-violet); }
 .hq-services button:hover strong { color: #cda6f3; }

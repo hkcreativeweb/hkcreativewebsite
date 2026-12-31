@@ -4,7 +4,7 @@ export const PORTRAIT_FOV = 50
 export const LANDSCAPE_FOV = 38
 export const LOGO = new Vector3(3.4, 6.2, 4)
 export const LOGO_SCALE = 0.62
-const TURN = 0.1
+export const TURN = 0.1
 
 /** Where the camera stands so the logo hangs above the doorway, leaving room for the robot below it */
 export function heroView(aspect: number) {

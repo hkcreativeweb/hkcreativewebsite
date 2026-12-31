@@ -79,8 +79,8 @@ export function Opening({ children }: { children: ReactNode }) {
   return (
     <div ref={root} className="hq-root" data-3d={running ? (ready ? 'on' : 'waiting') : mode}>
       <div ref={stage} className="hq-stage" aria-hidden="true">
-        <Image src="/images/hq/portal-wide.webp" alt="" fill priority sizes="100vw" className="hq-poster max-lg:portrait:hidden" />
-        <Image src="/images/hq/portal-tall.webp" alt="" fill priority sizes="100vw" className="hq-poster hidden max-lg:portrait:block" />
+        <Image src="/images/hq/doorway-wide.webp" alt="" fill priority sizes="100vw" className="hq-poster max-lg:portrait:hidden" />
+        <Image src="/images/hq/doorway-tall.webp" alt="" fill priority sizes="100vw" className="hq-poster hidden max-lg:portrait:block" />
         {running && start && (
           <Guard>
             <Scene root={root} high={high} paused={viewing || !seen} onReady={isReady} onLost={giveUp} />
