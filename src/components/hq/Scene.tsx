@@ -44,14 +44,15 @@ function useMaterials() {
   return useMemo(() => ({
     silver: new THREE.MeshStandardMaterial({ color: '#d2cfdf', metalness: 1, roughness: 0.24 }),
     steel: new THREE.MeshStandardMaterial({ color: '#807c9b', metalness: 1, roughness: 0.38 }),
-    graphite: new THREE.MeshStandardMaterial({ color: '#1d1f40', metalness: 0.75, roughness: 0.42 }),
+    graphite: new THREE.MeshStandardMaterial({ color: '#15162f', metalness: 0.8, roughness: 0.36 }),
     glass: new THREE.MeshPhysicalMaterial({ color: '#d6c4f5', metalness: 0.1, roughness: 0.06, transparent: true, opacity: 0.16, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.6 }),
     light: new THREE.MeshBasicMaterial({ color: '#e9dcfb', toneMapped: false }),
     violet: new THREE.MeshStandardMaterial({ color: VIOLET, emissive: VIOLET, emissiveIntensity: 0.5, metalness: 0.15, roughness: 0.35 }),
     teal: new THREE.MeshStandardMaterial({ color: '#1fb0b2', emissive: TEAL, emissiveIntensity: 0.45, metalness: 0.15, roughness: 0.35 }),
     // The logo must read at a glance, so its white parts glow instead of relying on reflections
     screen: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
-    letter: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.5, metalness: 0, roughness: 0.4 }),
+    letter: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.55, metalness: 0, roughness: 0.4 }),
+    letterSoft: new THREE.MeshStandardMaterial({ color: '#cda6f3', emissive: '#b784ea', emissiveIntensity: 0.55, metalness: 0, roughness: 0.4 }),
   }), [])
 }
 type Materials = ReturnType<typeof useMaterials>
@@ -127,7 +128,7 @@ function Logo({ m, position, scale = 1, arrive }: { m: Materials; position: THRE
   const geometry = useMemo(() => ({
     lid: frameGeometry(3.98, 2.42, 0.16, 0.1, 0.12),
     web: webMark(),
-    hk: word('HK CREATIVE WEB', 0.62, 0.12, 0.14),
+    hk: word('HKCreative', 1.02, 0.12),
   }), [])
   const click = useClick(useMemo(() => () => { if (clock.current > 1.5) clock.current = 0 }, []))
 
@@ -148,8 +149,8 @@ function Logo({ m, position, scale = 1, arrive }: { m: Materials; position: THRE
   })
 
   const geo = geometry
-  // White faces with ink sides, so neighbouring letters stay apart
-  const letter = useMemo(() => [m.letter, m.graphite], [m])
+  // White and lilac faces, as in the header, with violet sides
+  const faces = useMemo(() => [[m.letter, m.violet], [m.letterSoft, m.violet]], [m])
   return (
     <group position={position} scale={scale}>
       <group ref={body} {...click}>
@@ -165,8 +166,8 @@ function Logo({ m, position, scale = 1, arrive }: { m: Materials; position: THRE
             </group>
           </group>
         </group>
-        <group position={arrive ? [0, -1.85, 1.2] : [0, -1.6, 2.8]}>
-          {geo.hk.map((g, i) => <mesh key={i} ref={(el) => { parts.current[i + 4] = el }} userData={{ z: 0 }} geometry={g.geometry} position={[g.x, 0, 0]} material={letter} castShadow />)}
+        <group position={arrive ? [0, -1.98, 1.2] : [0, -1.75, 2.6]}>
+          {geo.hk.map((g, i) => <mesh key={i} ref={(el) => { parts.current[i + 4] = el }} userData={{ z: 0 }} geometry={g.geometry} position={[g.x, 0, 0]} material={faces[i < 2 ? 0 : 1]} castShadow />)}
         </group>
       </group>
     </group>
@@ -176,13 +177,20 @@ function Logo({ m, position, scale = 1, arrive }: { m: Materials; position: THRE
 function label(text: string) {
   const c = document.createElement('canvas')
   c.width = 512
-  c.height = 160
+  c.height = 176
   const g = c.getContext('2d')!
+  g.beginPath()
+  g.roundRect(5, 5, 502, 166, 40)
+  g.fillStyle = 'rgba(19, 20, 43, 0.92)'
+  g.fill()
+  g.lineWidth = 3
+  g.strokeStyle = 'rgba(205, 166, 243, 0.55)'
+  g.stroke()
   g.fillStyle = '#ffffff'
-  g.font = `600 66px ${getComputedStyle(document.querySelector('.hq')!).getPropertyValue('--font-heading') || 'sans-serif'}`
+  g.font = `600 60px ${getComputedStyle(document.querySelector('.hq')!).getPropertyValue('--font-heading') || 'sans-serif'}`
   g.textAlign = 'center'
   g.textBaseline = 'middle'
-  g.fillText(text, 256, 84)
+  g.fillText(text, 256, 92)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.anisotropy = 4
@@ -197,7 +205,7 @@ const places = [
 ]
 
 /** Floating glass signs in front of the building. They repeat links the page already has. */
-function Sign({ m, text, to, at, i }: { m: Materials; text: string; to: string; at: THREE.Vector3; i: number }) {
+function Sign({ text, to, at, i }: { text: string; to: string; at: THREE.Vector3; i: number }) {
   const ref = useRef<THREE.Group>(null)
   const near = useRef(false)
   const map = useMemo(() => label(text), [text])
@@ -210,31 +218,48 @@ function Sign({ m, text, to, at, i }: { m: Materials; text: string; to: string; 
   })
   return (
     <group ref={ref} position={at} scale={0.35} onClick={click.onClick} onPointerOver={(e) => { near.current = !onPage(e); click.onPointerOver(e) }} onPointerOut={() => { near.current = false; click.onPointerOut() }}>
-      <RoundedBox args={[1.75, 0.62, 0.07]} radius={0.035} smoothness={2} material={m.glass} />
-      <mesh position={[0, -0.33, 0]} material={m.light}><boxGeometry args={[1.2, 0.012, 0.03]} /></mesh>
-      <mesh position={[0, 0, 0.05]}><planeGeometry args={[1.7, 0.53]} /><meshBasicMaterial map={map} transparent toneMapped={false} /></mesh>
+      <mesh><planeGeometry args={[1.75, 0.6]} /><meshBasicMaterial map={map} transparent toneMapped={false} /></mesh>
     </group>
   )
 }
 
-/** Light from the lobby, so the black robot standing on the page in front of it reads clearly */
-function Doorway({ m, aspect }: { m: Materials; aspect: number }) {
+const PORTAL = 6
+
+/** The way in: a row of lit frames leading to a bright lobby. It also makes the black robot on the page in front of it read clearly. */
+function Doorway({ aspect }: { aspect: number }) {
   const tall = aspect < 0.9
-  const at = useMemo(() => (tall ? HQ.door : onHeroScreen(0.56, -0.3, 24, aspect)), [aspect, tall])
+  const at = useMemo(() => (tall ? HQ.door : onHeroScreen(0.5, -0.3, 24, aspect)), [aspect, tall])
+  // Turned to face the visitor, so the frames sit one inside the other
+  const turn = useMemo(() => { const eye = onHeroScreen(0, 0, 0, aspect); return tall ? 0.1 : Math.atan2(eye.x - at.x, eye.z - at.z) }, [aspect, at, tall])
   const glow = useGlow()
-  const frame = useMemo(() => frameGeometry(8.4, 11, 0.3, 0.5, 0.2), [])
   const door = useRef<THREE.Group>(null)
-  const light = useRef<THREE.MeshBasicMaterial>(null)
-  useFrame(() => {
-    // Slides out of the way as you go in
-    const gone = smooth(rig.open, tall ? 0.7 : 0.05, 0.98)
-    door.current!.position.x = at.x + gone * 22
-    light.current!.opacity = 1 - gone
+  const kit = useMemo(() => ({
+    frame: frameGeometry(8.4, 11, 0.16, 0.5, 0.45),
+    strip: frameGeometry(8.02, 10.62, 0.03, 0.04, 0.4),
+    steel: new THREE.MeshStandardMaterial({ color: '#2a2850', metalness: 0.85, roughness: 0.32, transparent: true }),
+    lights: Array.from({ length: PORTAL }, (_, i) => new THREE.MeshBasicMaterial({ color: new THREE.Color('#e9dcfb').lerp(new THREE.Color('#8a3fd0'), i / PORTAL), transparent: true, toneMapped: false })),
+    lobby: new THREE.MeshBasicMaterial({ map: glow, transparent: true, depthWrite: false, fog: false, toneMapped: false }),
+  }), [glow])
+  useFrame((s) => {
+    // It widens around you as you go in
+    const gone = smooth(rig.open, tall ? 0.7 : 0.02, 0.95)
+    const g = door.current!
+    g.visible = gone < 0.999
+    g.scale.setScalar(1 + gone * 2.4)
+    kit.steel.opacity = 1 - gone
+    kit.lobby.opacity = (1 - gone) * 0.92
+    // A slow wave of light runs inwards
+    kit.lights.forEach((l, i) => { l.opacity = (1 - gone) * (0.62 + 0.38 * Math.sin(s.clock.elapsedTime * 1.1 - i * 0.9)) })
   })
   return (
-    <group ref={door} position={at}>
-      <mesh position={[0, 0, -0.4]}><planeGeometry args={[17, 17]} /><meshBasicMaterial ref={light} map={glow} transparent depthWrite={false} fog={false} toneMapped={false} /></mesh>
-      <mesh geometry={frame} material={m.steel} />
+    <group ref={door} position={at} rotation-y={turn}>
+      <mesh position={[0, 0, -PORTAL * 3.2]} material={kit.lobby}><planeGeometry args={[13, 15]} /></mesh>
+      {kit.lights.map((light, i) => (
+        <group key={i} position={[0, 0, -i * 3.2]}>
+          <mesh geometry={kit.frame} material={kit.steel} />
+          <mesh geometry={kit.strip} material={light} position={[0, 0, 0.24]} />
+        </group>
+      ))}
     </group>
   )
 }
@@ -258,86 +283,62 @@ function useGlow() {
   }, [])
 }
 
-const floors = [
-  { y: 9.2, w: 17, d: 13, x: 0, turn: 0 },
-  { y: 12.2, w: 12, d: 10, x: 2.4, turn: 0.16 },
-  { y: 15.2, w: 15, d: 9, x: -1.4, turn: -0.12 },
-  { y: 18, w: 9, d: 8, x: 1, turn: 0.26 },
-]
-
-/** The headquarters from outside: floors that hang above the entrance and drift apart as you go in */
-function Tower({ m }: { m: Materials }) {
-  const refs = useRef<(THREE.Group | null)[]>([])
-  const all = useRef<THREE.Group>(null)
-  const mullions = useMemo(() => floors.map(({ w, d }) => {
-    const step = 0.75
-    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 2.1, 0.09), m.steel, 200)
-    const o = new THREE.Object3D()
-    let n = 0
-    const add = (x: number, z: number) => { o.position.set(x, 0, z); o.updateMatrix(); mesh.setMatrixAt(n++, o.matrix) }
-    for (let x = -w / 2 + 0.6; x <= w / 2 - 0.6; x += step) { add(x, d / 2 - 0.6); add(x, -d / 2 + 0.6) }
-    for (let z = -d / 2 + 0.6; z <= d / 2 - 0.6; z += step) { add(-w / 2 + 0.6, z); add(w / 2 - 0.6, z) }
-    mesh.count = n
-    return mesh
-  }), [m])
-  useFrame((s, dt) => {
-    all.current!.visible = rig.z > -26
-    refs.current.forEach((g, i) => {
-      if (!g) return
-      const f = floors[i]
-      g.position.y = f.y + rig.open * i * 1.5 + Math.sin(s.clock.elapsedTime * 0.35 + i) * 0.12
-      g.rotation.y = damp(g.rotation.y, f.turn * (1 + rig.open * 3) + visitor.px * 0.03 * (i + 1), 2, dt)
-    })
-  })
-  return (
-    <group ref={all} position={HQ.tower}>
-      {floors.map((f, i) => (
-        <group key={f.y} ref={(el) => { refs.current[i] = el }} position={[f.x, f.y, 0]}>
-          <mesh material={m.graphite} position={[0, -1.25, 0]} castShadow receiveShadow><boxGeometry args={[f.w, 0.34, f.d]} /></mesh>
-          <mesh material={m.graphite} position={[0, 1.2, 0]}><boxGeometry args={[f.w - 0.5, 0.22, f.d - 0.5]} /></mesh>
-          <mesh material={m.light} position={[0, -1.06, 0]}><boxGeometry args={[f.w - 1.6, 0.03, f.d - 1.6]} /></mesh>
-          <mesh material={m.glass}><boxGeometry args={[f.w - 1.2, 2.1, f.d - 1.2]} /></mesh>
-          <primitive object={mullions[i]} />
-        </group>
-      ))}
-    </group>
-  )
+/** Lets the floor show only its reflections. Lit normally, a floor this large catches the light at the horizon and turns grey. */
+const polish = (material: THREE.Material | null) => {
+  if (!material || material.userData.polished) return
+  material.userData.polished = true
+  const compile = material.onBeforeCompile.bind(material)
+  material.onBeforeCompile = (shader, gl) => {
+    compile(shader, gl)
+    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = diffuseColor.rgb;\n#include <opaque_fragment>')
+  }
 }
 
 const RIB_GAP = 8.5
 
-/** The hall. Frames ahead hang twisted in the dark and turn true as you reach them. */
-function Hall({ m, count, high }: { m: Materials; count: number; high: boolean }) {
+/** The hall: a straight run of frames. Each one lights up as you come near it. */
+function Hall({ count, high }: { count: number; high: boolean }) {
+  const tall = useThree((s) => s.size.width / s.size.height < 0.9)
   const end = atrium(count).z + 14
-  const total = Math.floor((-14 - end) / RIB_GAP)
+  const total = Math.floor((-10 - end) / RIB_GAP)
   const [ribs, strips] = useMemo(() => {
     const make = (g: THREE.BufferGeometry, mat: THREE.Material) => {
       const mesh = new THREE.InstancedMesh(g, mat, total)
       mesh.frustumCulled = false
       return mesh
     }
-    return [make(frameGeometry(17, 9, 0.42, 0.5, 0.3), m.graphite), make(frameGeometry(16.1, 8.1, 0.035, 0.05, 0.25), new THREE.MeshBasicMaterial({ color: '#a06fdb' }))]
-  }, [m, total])
+    return [
+      make(frameGeometry(19, 10, 0.2, 0.55, 0.5), new THREE.MeshStandardMaterial({ color: '#1c1d3c', metalness: 0.85, roughness: 0.34, transparent: true })),
+      make(frameGeometry(18.55, 9.55, 0.028, 0.04, 0.45), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, toneMapped: false })),
+    ]
+  }, [total])
+  const tint = useMemo(() => ({ on: new THREE.Color('#d9bdf7'), off: new THREE.Color('#4a2a78'), now: new THREE.Color() }), [])
   const o = useMemo(() => new THREE.Object3D(), [])
 
   useFrame(() => {
+    // On phones the doorway has its own stop, so the hall waits until after it
+    const here = smooth(rig.open, tall ? 0.78 : 0.3, 0.98)
+    ribs.visible = strips.visible = here > 0.001 && rig.dawn < 0.4
+    if (!ribs.visible) return
+    ;(ribs.material as THREE.Material).opacity = here
+    ;(strips.material as THREE.Material).opacity = here * 0.85
     for (let i = 0; i < total; i++) {
-      const z = -14 - i * RIB_GAP
+      const z = -10 - i * RIB_GAP
       const ahead = rig.z - z
-      const twist = smooth(ahead, 14, 80)
-      o.position.set(0, 4.1 + twist * 0.8, z)
-      o.rotation.set(0, 0, twist * 0.9)
-      // Frames behind the camera are folded away
-      o.scale.setScalar(ahead < -6 || ahead > 95 ? 0.0001 : 1 + twist * 0.12)
+      o.position.set(0, 4.2, z)
+      o.scale.setScalar(ahead < -2 ? 0.0001 : 1)
       o.updateMatrix()
       ribs.setMatrixAt(i, o.matrix)
       strips.setMatrixAt(i, o.matrix)
+      strips.setColorAt(i, tint.now.lerpColors(tint.on, tint.off, smooth(ahead, 8, 40)))
     }
     ribs.instanceMatrix.needsUpdate = true
     strips.instanceMatrix.needsUpdate = true
+    strips.instanceColor!.needsUpdate = true
   })
 
-  const length = 60 - end + 30
+  // Runs on far enough for the haze to hide where it stops
+  const length = 60 - end + 120
   return (
     <>
       <primitive object={ribs} />
@@ -345,8 +346,8 @@ function Hall({ m, count, high }: { m: Materials; count: number; high: boolean }
       <mesh rotation-x={-Math.PI / 2} position={[0, 0, 60 - length / 2]} receiveShadow={high}>
         <planeGeometry args={[120, length]} />
         {high
-          ? <MeshReflectorMaterial resolution={512} mixBlur={1} blur={[220, 60]} mixStrength={9} envMapIntensity={0.12} roughness={0.85} depthScale={0.6} minDepthThreshold={0.3} maxDepthThreshold={1.3} color="#12122a" metalness={1} mirror={0.75} />
-          : <meshStandardMaterial color="#12122a" metalness={0.8} roughness={0.38} envMapIntensity={0.3} />}
+          ? <MeshReflectorMaterial ref={polish} resolution={512} mixBlur={1} blur={[160, 40]} mixStrength={0.55} roughness={1} depthScale={0.5} minDepthThreshold={0.4} maxDepthThreshold={1.4} color="#aaa2e2" mirror={0.96} />
+          : <meshBasicMaterial color="#0b0c1b" />}
       </mesh>
     </>
   )
@@ -387,6 +388,7 @@ function ProjectScreen({ m, p, i, high, onOpen }: { m: Materials; p: HallProject
   const { position, turn, side } = useMemo(() => screenAt(i), [i])
   const ref = useRef<THREE.Group>(null)
   const near = useRef(0)
+  const glow = useGlow()
   const [load, setLoad] = useState(false)
   const click = useClick(useMemo(() => () => onOpen(p.slug), [onOpen, p.slug]))
 
@@ -394,13 +396,14 @@ function ProjectScreen({ m, p, i, high, onOpen }: { m: Materials; p: HallProject
     const g = ref.current!
     const ahead = rig.z - position.z
     if (!load && ahead < 58) setLoad(true)
-    g.visible = ahead < 40 && ahead > -4
+    // One project at a time, so nothing competes with its words
+    g.visible = ahead < 23 && ahead > 1
     if (!g.visible) return
-    const arrive = 1 - smooth(ahead, 17, 40)
-    g.scale.setScalar(Math.max(0.001, 1 - smooth(ahead, 31, 40)))
-    g.position.y = position.y + (1 - arrive) * 2.6 + Math.sin(s.clock.elapsedTime * 0.5 + i) * 0.05
-    g.position.x = position.x + side * (1 - arrive) * 2.5
-    g.rotation.y = turn + side * (1 - arrive) * 1.25 + visitor.px * 0.07
+    const arrive = 1 - smooth(ahead, 13, 23)
+    g.scale.setScalar(Math.max(0.001, 1 - smooth(ahead, 17, 23)))
+    g.position.y = position.y + (1 - arrive) * 0.8 + Math.sin(s.clock.elapsedTime * 0.5 + i) * 0.05
+    g.position.x = position.x + side * (1 - arrive) * 4
+    g.rotation.y = turn + side * (1 - arrive) * 0.9 + visitor.px * 0.07
     g.rotation.x = -visitor.py * 0.04
     g.position.z = damp(g.position.z, position.z + near.current * 0.35, 6, dt)
   })
@@ -408,8 +411,7 @@ function ProjectScreen({ m, p, i, high, onOpen }: { m: Materials; p: HallProject
   return (
     <group ref={ref} position={position} rotation-y={turn} onClick={click.onClick} onPointerOver={(e) => { near.current = onPage(e) ? 0 : 1; click.onPointerOver(e) }} onPointerOut={() => { near.current = 0; click.onPointerOut() }}>
       <RoundedBox args={[SCREEN.w, SCREEN.h, 0.12]} radius={0.05} smoothness={2} material={m.graphite} castShadow />
-      <mesh material={m.glass} position={[side * -0.35, 0.3, -0.55]}><boxGeometry args={[SCREEN.w * 1.08, SCREEN.h * 1.08, 0.05]} /></mesh>
-      <mesh material={m.silver} position={[0, -SCREEN.h / 2 - 0.05, 0]}><boxGeometry args={[SCREEN.w * 0.6, 0.04, 0.16]} /></mesh>
+      <mesh position={[0, 0, -0.9]}><planeGeometry args={[SCREEN.w * 2.1, SCREEN.h * 2.3]} /><meshBasicMaterial map={glow} transparent opacity={0.42} depthWrite={false} toneMapped={false} /></mesh>
       <RoundedBox args={[1.06, 2.15, 0.09]} radius={0.04} smoothness={2} material={m.graphite} position={[SCREEN.w / 2 - 0.35, -0.78, 0.68]} castShadow />
       {load && <Suspense fallback={null}><Pictures image={p.image} high={high} /></Suspense>}
     </group>
@@ -460,7 +462,7 @@ function ServiceObject({ shape, m }: { shape: ServiceShape; m: Materials }) {
     )
     case 'parcel': return (
       <group>
-        <mesh material={m.graphite} position={[0, -0.12, 0]} castShadow><boxGeometry args={[1.3, 0.85, 1]} /></mesh>
+        <mesh material={m.steel} position={[0, -0.12, 0]} castShadow><boxGeometry args={[1.3, 0.85, 1]} /></mesh>
         <mesh material={m.teal} position={[0, -0.12, 0]}><boxGeometry args={[0.18, 0.87, 1.02]} /></mesh>
         <group ref={moving} position={[0, 0.33, -0.5]}>
           <group><mesh material={m.silver} position={[0, 0, 0.5]}><boxGeometry args={[1.34, 0.06, 1.04]} /></mesh></group>
@@ -518,6 +520,7 @@ function Services({ m, services, count, onOpen, onActive }: { m: Materials; serv
   const items = useRef<(THREE.Group | null)[]>([])
   const shown = useRef(0)
   const last = useRef(-1)
+  const glow = useGlow()
   const each = (Math.PI * 2) / services.length
   const R = 4.3
 
@@ -534,8 +537,8 @@ function Services({ m, services, count, onOpen, onActive }: { m: Materials; serv
       if (!g) return
       const near = Math.max(0, 1 - Math.abs(shown.current - i))
       const chosen = visitor.service === i ? 1 : 0
-      g.scale.setScalar(damp(g.scale.x, 0.78 + near * 0.5 + chosen * 0.35, 6, dt))
-      g.position.y = 0.4 + near * 0.35 + Math.sin(s.clock.elapsedTime * 0.8 + i) * 0.05
+      g.scale.setScalar(damp(g.scale.x, 0.62 + near * 0.95 + chosen * 0.1, 6, dt))
+      g.position.y = 0.3 + near * 0.75 + Math.sin(s.clock.elapsedTime * 0.8 + i) * 0.05
       const face = shown.current * each - i * each
       g.rotation.y = i * each + face * (near > 0 ? 1 : 0) + (chosen ? visitor.spin + Math.sin(s.clock.elapsedTime * 0.4) * 0.4 : -0.35 * near + s.clock.elapsedTime * 0.15 * (1 - near))
     })
@@ -545,8 +548,7 @@ function Services({ m, services, count, onOpen, onActive }: { m: Materials; serv
     <group position={centre}>
       <mesh material={m.graphite} position={[0, -1.1, 0]} receiveShadow><cylinderGeometry args={[6, 6.3, 0.3, 72]} /></mesh>
       <mesh material={m.light} position={[0, -0.94, 0]} rotation-x={Math.PI / 2}><torusGeometry args={[5.6, 0.018, 6, 96]} /></mesh>
-      <mesh material={m.graphite} position={[0, 1.9, 0]}><cylinderGeometry args={[1.1, 1.1, 6, 40]} /></mesh>
-      <mesh material={m.steel} position={[0, 4.6, 0]} rotation-x={Math.PI / 2}><torusGeometry args={[5.4, 0.12, 10, 96]} /></mesh>
+      <mesh position={[0, 1.2, -9]}><planeGeometry args={[30, 20]} /><meshBasicMaterial map={glow} transparent opacity={0.5} depthWrite={false} fog={false} toneMapped={false} /></mesh>
       <group ref={ring}>
         {services.map((s, i) => <Pedestal key={s.id} m={m} angle={i * each} radius={R} shape={s.shape} i={i} onOpen={onOpen} hold={(el) => { items.current[i] = el }} />)}
       </group>
@@ -566,63 +568,46 @@ function Pedestal({ m, angle, radius, shape, i, onOpen, hold }: { m: Materials; 
   )
 }
 
-/** The way up: glass floors that part around the shaft as you climb towards first light */
+/** The way up: rings of light, one above the other, that tilt as you climb past */
 function Shaft({ m, count }: { m: Materials; count: number }) {
   const base = useMemo(() => atrium(count), [count])
   const refs = useRef<(THREE.Group | null)[]>([])
   const all = useRef<THREE.Group>(null)
-  const levels = useMemo(() => Array.from({ length: 9 }, (_, i) => ({ y: 9 + i * 4, w: 9 + ((i * 5) % 4) * 1.4, side: i % 2 ? 1 : -1 })), [])
+  const levels = useMemo(() => Array.from({ length: 8 }, (_, i) => 7 + i * 4), [])
   useFrame((s, dt) => {
     all.current!.visible = rig.z - base.z < 60
     if (!all.current!.visible) return
     refs.current.forEach((g, i) => {
       if (!g) return
-      const near = 1 - smooth(Math.abs(rig.y - base.y - levels[i].y), 0, 14)
-      g.rotation.y = damp(g.rotation.y, i * 0.42 + near * levels[i].side * 0.9, 2, dt)
-      g.position.x = damp(g.position.x, near * levels[i].side * -2.2, 2, dt)
-      g.position.y = levels[i].y + Math.sin(s.clock.elapsedTime * 0.4 + i) * 0.1
+      const near = 1 - smooth(Math.abs(rig.y - base.y - levels[i]), 0, 16)
+      g.rotation.x = damp(g.rotation.x, near * 0.16, 2, dt)
+      g.rotation.z = damp(g.rotation.z, near * 0.1 + Math.sin(s.clock.elapsedTime * 0.3 + i * 0.5) * 0.02, 2, dt)
     })
   })
   return (
     <group ref={all} position={base}>
-      {levels.map((l, i) => (
-        <group key={l.y} ref={(el) => { refs.current[i] = el }} position={[0, l.y, 0]}>
-          <mesh material={i % 3 ? m.glass : m.graphite}><boxGeometry args={[l.w, 0.16, l.w * 0.62]} /></mesh>
-          <mesh material={m.steel} position={[0, 0, (l.w * 0.62) / 2]}><boxGeometry args={[l.w, 0.2, 0.06]} /></mesh>
-          <mesh material={m.light} position={[0, -0.11, (l.w * 0.62) / 2 - 0.1]}><boxGeometry args={[l.w * 0.7, 0.02, 0.03]} /></mesh>
+      {levels.map((y, i) => (
+        <group key={y} ref={(el) => { refs.current[i] = el }} position={[0, y, 0]}>
+          <mesh material={m.steel} rotation-x={Math.PI / 2}><torusGeometry args={[7.4, 0.07, 10, 120]} /></mesh>
+          <mesh material={m.light} rotation-x={Math.PI / 2}><torusGeometry args={[7.2, 0.02, 6, 120]} /></mesh>
         </group>
       ))}
     </group>
   )
 }
 
-/** Small polished pieces hanging in the space. Scrolling stirs them. */
-function Pieces({ m, count, total }: { m: Materials; count: number; total: number }) {
+/** Fine dust that catches the light and gives the space its depth */
+function Dust({ count, total }: { count: number; total: number }) {
   const end = atrium(count).z
-  const spin = useRef(0)
-  const lastZ = useRef(rig.z)
-  const [mesh, seeds] = useMemo(() => {
+  const glow = useGlow()
+  const ref = useRef<THREE.Points>(null)
+  const geometry = useMemo(() => {
     const at = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v) }
-    const inst = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.16), m.silver, total)
-    inst.frustumCulled = false
-    return [inst, Array.from({ length: total }, (_, i) => ({
-      x: (at(i, 1) > 0.5 ? 1 : -1) * (5.5 + at(i, 2) * 5), y: 1 + at(i, 3) * 7, z: 8 + (end - 8) * at(i, 4), s: 0.4 + at(i, 5) * 1.1, r: at(i, 6) * 6,
-    }))]
-  }, [m, end, total])
-  const o = useMemo(() => new THREE.Object3D(), [])
-  useFrame((s, dt) => {
-    spin.current += dt * 0.25 + Math.min(0.3, Math.abs(rig.z - lastZ.current) * 0.05)
-    lastZ.current = rig.z
-    seeds.forEach((p, i) => {
-      o.position.set(p.x, p.y + Math.sin(s.clock.elapsedTime * 0.5 + p.r) * 0.2, p.z)
-      o.rotation.set(spin.current + p.r, spin.current * 0.7 + p.r, 0)
-      o.scale.setScalar(p.s)
-      o.updateMatrix()
-      mesh.setMatrixAt(i, o.matrix)
-    })
-    mesh.instanceMatrix.needsUpdate = true
-  })
-  return <primitive object={mesh} />
+    const points = Array.from({ length: total }, (_, i) => new THREE.Vector3((at(i, 1) - 0.5) * 22, 0.4 + at(i, 2) * 9, 12 + (end - 12) * at(i, 3)))
+    return new THREE.BufferGeometry().setFromPoints(points)
+  }, [end, total])
+  useFrame((s) => { ref.current!.position.set(Math.sin(s.clock.elapsedTime * 0.12) * 0.5, Math.sin(s.clock.elapsedTime * 0.2) * 0.25, 0) })
+  return <points ref={ref} geometry={geometry} frustumCulled={false}><pointsMaterial map={glow} size={0.09} transparent opacity={0.7} depthWrite={false} blending={THREE.AdditiveBlending} /></points>
 }
 
 /** Compiles everything once, then tells the page it can swap the still picture for the real thing */
@@ -683,7 +668,7 @@ export default function Scene({ projects, services, root, high, paused, onProjec
       }}
     >
       <color attach="background" args={[NIGHT]} />
-      <fog attach="fog" args={[NIGHT, 16, 74]} />
+      <fog attach="fog" args={[NIGHT, 14, 66]} />
       <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))} onIncline={() => setDpr((d) => Math.min(most, d + 0.25))} flipflops={3} />
       <CameraRig />
       <Lighting high={high} />
@@ -716,15 +701,14 @@ function World({ projects, services, high, portrait, onProject, onService, onAct
     <>
       <group ref={entrance}>
         <group ref={sign}><Logo m={m} position={HQ.logo} scale={HQ.logoScale} arrive /></group>
-        <Doorway m={m} aspect={aspect} />
-        {!portrait && aspect > 1.2 && size.height > 780 && places.map((p, i) => <Sign key={p.text} m={m} i={i} at={signs[i]} {...p} />)}
+        <Doorway aspect={aspect} />
+        {!portrait && aspect > 1.2 && size.height > 780 && places.map((p, i) => <Sign key={p.text} i={i} at={signs[i]} {...p} />)}
       </group>
-      <Tower m={m} />
-      <Hall m={m} count={count} high={high} />
+      <Hall count={count} high={high} />
       {projects.map((p, i) => <ProjectScreen key={p.slug} m={m} p={p} i={i} high={high} onOpen={onProject} />)}
       <Services m={m} services={services} count={count} onOpen={onService} onActive={onActive} />
       <Shaft m={m} count={count} />
-      <Pieces m={m} count={count} total={high ? 70 : 34} />
+      <Dust count={count} total={high ? 420 : 200} />
       <group ref={top}>
         <Logo m={m} position={summit} />
         <mesh position={[summit.x + 4, summit.y - 4, summit.z - 22]}><planeGeometry args={[90, 52]} /><meshBasicMaterial map={glow} transparent opacity={0.4} depthWrite={false} fog={false} toneMapped={false} /></mesh>

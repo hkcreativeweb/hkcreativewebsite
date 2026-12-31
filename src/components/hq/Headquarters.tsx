@@ -98,8 +98,8 @@ export function Headquarters({ projects, services, children }: { projects: HallP
     <HqContext value={context}>
       <div ref={root} className="hq-root" data-3d={running ? (ready ? 'on' : 'waiting') : mode}>
         <div className="hq-stage" aria-hidden="true">
-          <Image src="/images/hq/opening-wide.webp" alt="" fill priority sizes="100vw" className="hq-poster max-lg:portrait:hidden" />
-          <Image src="/images/hq/opening-tall.webp" alt="" fill priority sizes="100vw" className="hq-poster hidden max-lg:portrait:block" />
+          <Image src="/images/hq/portal-wide.webp" alt="" fill priority sizes="100vw" className="hq-poster max-lg:portrait:hidden" />
+          <Image src="/images/hq/portal-tall.webp" alt="" fill priority sizes="100vw" className="hq-poster hidden max-lg:portrait:block" />
           {running && start && (
             <Guard>
               <Scene projects={projects} services={services} root={root} high={high} paused={viewing} onProject={openProject} onService={openService} onActive={setActive} onReady={isReady} onLost={giveUp} />

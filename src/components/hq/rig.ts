@@ -18,7 +18,7 @@ export const screenAt = (i: number) => {
   return { side, position: new Vector3(side * 4.4, 3.1, -42 - i * GAP), turn: -side * TURN }
 }
 export const atrium = (count: number) => new Vector3(0, 2.4, -42 - count * GAP - 26)
-export const HQ = { logo: new Vector3(3.4, 6.2, 4), logoScale: 0.62, door: new Vector3(3.4, 4.8, -10), tower: new Vector3(5, 0, -20) }
+export const HQ = { logo: new Vector3(3.4, 6.2, 4), logoScale: 0.62, door: new Vector3(3.4, 4.8, -10) }
 export const summitAt = (count: number) => atrium(count).add(new Vector3(0, 46, 0))
 
 /** A camera that looks straight at `point` along `turn`, holding it at a place on the screen (-1 to 1 each way) at a given share of its width. */
@@ -38,7 +38,7 @@ function frame(point: Vector3, turn: number, width: number, share: number, at: [
 const heroView = (aspect: number) => {
   const tall = aspect < 0.9
   const short = window.innerHeight < 870
-  return frame(HQ.logo, 0.1, 5.4 * HQ.logoScale, tall ? 0.52 : 0.18, tall ? [0, 0.57] : [0.5, window.innerHeight < 500 ? 0.36 : short ? 0.56 : 0.62], tall ? PORTRAIT_FOV : LANDSCAPE_FOV, aspect)
+  return frame(HQ.logo, 0.1, 5.4 * HQ.logoScale, tall ? 0.52 : short ? 0.15 : 0.18, tall ? [0, 0.57] : [0.5, window.innerHeight < 500 ? 0.36 : 0.62], tall ? PORTRAIT_FOV : LANDSCAPE_FOV, aspect)
 }
 
 /** Where something must be to appear at a place on the opening screen, `d` units from the camera */

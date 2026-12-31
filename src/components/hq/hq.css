@@ -45,7 +45,7 @@
 .hq-switch:hover { border-color: #fff; color: #fff; }
 
 /* Without 3D the picture belongs to the opening only */
-.hq-root[data-3d='off'] .hq-stage, .hq-root[data-3d='unable'] .hq-stage { position: absolute; top: -3.5rem; bottom: auto; height: 100svh; mask-image: linear-gradient(#000 70%, transparent); }
+.hq-root[data-3d='off'] .hq-stage, .hq-root[data-3d='unable'] .hq-stage { position: absolute; top: -4.25rem; bottom: auto; height: 100svh; mask-image: linear-gradient(#000 70%, transparent); }
 /* While a service is open, its object has the space to itself */
 .hq-page { transition: opacity 0.3s; }
 .hq-root[data-3d='on']:has(+ .hq-dialog) .hq-page { opacity: 0; }
@@ -55,8 +55,15 @@
 @media (min-width: 1024px) and (max-width: 1199px) { .hq-hero .btn { padding-inline: 1rem; } }
 .hq-hero { display: flex; align-items: center; min-height: calc(100svh - 4.5rem); padding-block: 2rem 5rem; }
 .hq-hero-grid { display: grid; gap: 2.5rem; }
-/* The robot's bubble and buttons were made for light pages, so they keep those colours; the entrance behind them is part of the scene */
-.hq-robot { --color-ink: #13142b; --color-body: #51556b; --color-line: #e7e4ec; --color-violet: #7b22c3; --color-violet-dark: #61199c; --color-lilac: #f3ecfb; color: #13142b; }
+/* The robot's bubble and buttons become dark glass here. The small previews inside keep their own light colours. */
+.hq-robot { --color-lilac: rgb(205 166 243 / 0.16); }
+.hq-robot .bg-white { background: rgb(19 20 43 / 0.9); border-color: rgb(205 166 243 / 0.3); }
+.hq-robot span.border-ink { border-color: rgb(205 166 243 / 0.3); }
+.hq-robot button.group:hover { border-color: #cda6f3; }
+.hq-robot [aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.hq-robot button.group[aria-pressed='true'] span { background: #fff; color: var(--brand); }
+.hq-robot [class*='sm:bottom-4']:not(:has(a)) { --color-ink: #13142b; --color-violet: #7b22c3; color: #13142b; }
+.hq-robot [class*='sm:bottom-4']:not(:has(a)) .bg-white { background: #fff; }
 .hq-robot [class*='-z-10'] { display: none; }
 @media (min-width: 640px) { .hq-robot > div > div:first-child { height: clamp(28rem, 50svh, 34rem); } }
 /* Short laptop screens: the website preview steps aside so the logo has room above the robot */
@@ -76,18 +83,20 @@
 
 /* The hall: words on one side, the display on the other */
 .hq-bay { display: grid; align-items: center; min-height: 118svh; }
-.hq-caption { max-width: 27rem; padding: 1.75rem; border: 1px solid var(--color-line); border-radius: 0.5rem; background: var(--panel); }
+.hq-caption { max-width: 27rem; }
 .hq-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--color-line); border-radius: 0.5rem; background: #0f1024; transition: opacity 0.5s; }
 .hq-root[data-3d='on'] .hq-shot, .hq-root[data-3d='waiting'] .hq-shot { opacity: 0; }
 @media (min-width: 1024px) {
   .hq-bay .wrap { display: grid; grid-template-columns: 27rem 1fr; gap: 4rem; align-items: center; }
   .hq-bay:nth-child(even) .wrap { grid-template-columns: 1fr 27rem; }
   .hq-bay:nth-child(even) .hq-caption { order: 2; }
+  .hq-caption h3 { margin-top: 0.75rem; font-size: clamp(2.5rem, 3.6vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; }
+  .hq-caption h3 + p { margin-top: 1.1rem; font-size: 1.125rem; color: #dedbea; }
 }
 @media (max-width: 1023px) {
   .hq-bay { align-items: end; min-height: 100svh; padding-bottom: 5.5rem; }
   .hq-bay .hq-shot { margin-bottom: 1rem; }
-  .hq-caption { max-width: 36rem; margin-inline: auto; padding: 1.25rem; }
+  .hq-caption { max-width: 36rem; margin-inline: auto; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: 0.5rem; background: var(--panel); }
 }
 
 /* Services: the page holds still while the ring turns */

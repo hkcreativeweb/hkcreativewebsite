@@ -1,4 +1,4 @@
-import { ExtrudeGeometry, Path, Shape } from 'three'
+import { ExtrudeGeometry, Path, Shape, ShapePath } from 'three'
 
 // The HK Creative logo and the building's frames, as real geometry. Nothing is downloaded.
 
@@ -23,20 +23,28 @@ const arc = (cx: number, cy: number, r: number, from: number, to: number, steps 
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)]
   })
 
-/** Capital letters, one unit tall: [shape, width] */
-const letters: Record<string, [Shape, number]> = {
-  H: [poly([[0, 0], [0, 1], [0.21, 1], [0.21, 0.6], [0.59, 0.6], [0.59, 1], [0.8, 1], [0.8, 0], [0.59, 0], [0.59, 0.41], [0.21, 0.41], [0.21, 0]]), 0.8],
-  K: [poly([[0, 0], [0, 1], [0.21, 1], [0.21, 0.6], [0.54, 1], [0.8, 1], [0.41, 0.54], [0.83, 0], [0.57, 0], [0.27, 0.39], [0.21, 0.32], [0.21, 0]]), 0.83],
-  C: [poly([...arc(0.5, 0.5, 0.51, 42, 318, 40), ...arc(0.5, 0.5, 0.3, 318, 42, 40)]), 0.88],
-  R: [poly([[0, 0], [0, 1], ...arc(0.42, 0.69, 0.31, 90, -62), [0.78, 0], [0.54, 0], [0.33, 0.38], [0.21, 0.38], [0.21, 0]], [[[0.21, 0.81], ...arc(0.41, 0.69, 0.12, 90, -90, 10), [0.21, 0.57]]]), 0.78],
-  E: [poly([[0, 0], [0, 1], [0.66, 1], [0.66, 0.81], [0.21, 0.81], [0.21, 0.6], [0.6, 0.6], [0.6, 0.41], [0.21, 0.41], [0.21, 0.19], [0.67, 0.19], [0.67, 0]]), 0.67],
-  A: [poly([[0, 0], [0.36, 1], [0.6, 1], [0.96, 0], [0.74, 0], [0.67, 0.2], [0.29, 0.2], [0.22, 0]], [[[0.35, 0.38], [0.61, 0.38], [0.48, 0.76]]]), 0.96],
-  T: [poly([[0.26, 0], [0.26, 0.81], [0, 0.81], [0, 1], [0.74, 1], [0.74, 0.81], [0.47, 0.81], [0.47, 0]]), 0.74],
-  W: [poly([[0, 1], [0.22, 1], [0.37, 0.32], [0.56, 1], [0.74, 1], [0.93, 0.32], [1.08, 1], [1.3, 1], [1.04, 0], [0.82, 0], [0.65, 0.62], [0.48, 0], [0.26, 0]]), 1.3],
-  B: [poly([[0, 0], [0, 1], ...arc(0.42, 0.74, 0.26, 90, -52, 12), ...arc(0.44, 0.29, 0.29, 60, -90, 14)], [[[0.21, 0.82], ...arc(0.4, 0.725, 0.095, 90, -90, 8), [0.21, 0.63]], [[0.21, 0.45], ...arc(0.42, 0.315, 0.135, 90, -90, 8), [0.21, 0.18]]]), 0.73],
-  ' ': [new Shape(), 0.3],
-  I: [poly([[0, 0], [0, 1], [0.21, 1], [0.21, 0]]), 0.21],
-  V: [poly([[0.36, 0], [0, 1], [0.23, 1], [0.48, 0.27], [0.73, 1], [0.96, 1], [0.6, 0]]), 0.96],
+/** The wordmark's letters: Red Hat Display ExtraBold, the site's heading typeface (SIL Open Font License). Advance width and outline, 1000 units to the em. */
+const glyphs: Record<string, [number, string]> = {
+  H: [739, 'M63 0L63 700L209 700L209 419L530 419L530 700L675 700L675 0L530 0L530 286L209 286L209 0Z'],
+  K: [697, 'M63 0L63 700L209 700L209 387L514 700L692 700L352 367L707 0L513 0L209 325L209 0Z'],
+  C: [718, 'M408 -10Q330 -10 262 18Q194 45 144 94Q93 143 65 209Q36 274 36 350Q36 427 65 493Q93 558 144 607Q195 656 263 684Q330 711 408 711Q466 711 520 695Q574 679 621 650Q667 621 700 580L602 483Q564 530 515 554Q465 578 408 578Q361 578 320 561Q279 543 249 513Q219 482 202 441Q185 399 185 350Q185 302 203 261Q220 220 251 189Q281 158 323 141Q365 124 413 124Q468 124 516 147Q564 170 600 213L696 119Q663 79 617 50Q571 21 518 6Q464 -10 408 -10Z'],
+  r: [408, 'M54 0L54 521L191 521L191 463Q216 497 251 515Q286 533 330 533Q368 532 387 522L387 401Q372 408 354 412Q336 415 317 415Q277 415 244 395Q211 375 191 338L191 0Z'],
+  e: [586, 'M309 -10Q231 -10 168 26Q104 62 67 123Q30 184 30 260Q30 336 66 397Q101 458 162 494Q223 530 298 530Q373 530 431 494Q489 457 523 394Q556 330 556 250L556 214L170 214Q179 183 200 158Q220 133 251 120Q281 106 316 106Q351 106 381 117Q410 127 431 147L521 65Q473 26 423 8Q372 -10 309 -10ZM168 312L421 312Q414 343 396 367Q377 390 352 404Q326 417 295 417Q264 417 238 404Q212 391 194 368Q176 344 168 312Z'],
+  a: [556, 'M220 -9Q164 -9 121 12Q78 32 54 68Q30 104 30 151Q30 226 87 268Q143 309 242 309Q310 309 370 288L370 326Q370 371 342 394Q314 416 260 416Q227 416 189 406Q151 396 101 374L51 475Q113 504 170 518Q226 531 283 531Q389 531 447 481Q505 430 505 338L505 0L370 0L370 37Q338 13 301 2Q264 -9 220 -9ZM160 154Q160 124 186 107Q212 89 256 89Q289 89 318 98Q347 106 370 124L370 199Q345 209 318 214Q291 219 260 219Q213 219 187 202Q160 184 160 154Z'],
+  t: [425, 'M301 -8Q214 -8 170 32Q125 71 125 147L125 406L18 406L18 521L125 521L125 655L262 685L262 521L411 521L411 406L262 406L262 175Q262 139 278 124Q294 108 334 108Q354 108 371 111Q387 113 407 120L407 7Q386 0 355 -4Q324 -8 301 -8Z'],
+  i: [245, 'M54 0L54 521L191 521L191 0ZM122 583Q90 583 67 606Q44 629 44 661Q44 694 67 716Q90 739 122 739Q155 739 177 716Q200 694 200 661Q200 629 177 606Q155 583 122 583Z'],
+  v: [580, 'M223 0L0 521L149 521L292 174L434 521L580 521L357 0Z'],
+}
+
+function letterShapes(outline: string) {
+  const path = new ShapePath()
+  for (const [, command, args] of outline.matchAll(/([MLQZ])([^MLQZ]*)/g)) {
+    const [a, b, c, d] = args.trim().split(' ').map((n) => Number(n) / 1000)
+    if (command === 'M') path.moveTo(a, b)
+    else if (command === 'L') path.lineTo(a, b)
+    else if (command === 'Q') path.quadraticCurveTo(a, b, c, d)
+  }
+  return path.toShapes()
 }
 
 /** The three w's and the dot on the logo's screen, measured from the original artwork (100 pixels to a unit) */
@@ -44,7 +52,7 @@ const w = poly([[0, 0.52], [0.17, 0.52], [0.25, 0.2], [0.34, 0.52], [0.5, 0.52],
 const dot = poly(arc(0.1, 0.1, 0.1, 0, 345, 23))
 
 const bevel = { bevelEnabled: true, bevelSegments: 2, curveSegments: 12 }
-const solid = (shape: Shape, depth: number, edge: number) => new ExtrudeGeometry(shape, { depth, bevelSize: edge, bevelThickness: edge, ...bevel })
+const solid = (shape: Shape | Shape[], depth: number, edge: number) => new ExtrudeGeometry(shape, { depth, bevelSize: edge, bevelThickness: edge, ...bevel })
 
 export const webMark = () => [
   { x: -1.36, geometry: solid(w, 0.12, 0.012) },
@@ -53,20 +61,19 @@ export const webMark = () => [
   { x: 1.15, geometry: solid(dot, 0.12, 0.012) },
 ]
 
-/** A word as separate letters, centred, so each one can move on its own */
-export function word(text: string, size: number, gap: number, depth: number) {
+/** A word as separate letters, centred, so each one can move on its own. `size` is the em. */
+export function word(text: string, size: number, depth: number) {
+  const tracking = -0.012
   let x = 0
   const placed = [...text].map((c) => {
-    const [shape, width] = letters[c]
     const at = x
-    x += width + gap
-    return { shape, at }
+    x += glyphs[c][0] / 1000 + tracking
+    return { c, at }
   })
-  const total = x - gap
-  return placed.filter((p) => p.shape.curves.length).map(({ shape, at }) => {
-    const geometry = solid(shape, depth / size, 0.018)
+  return placed.map(({ c, at }) => {
+    const geometry = solid(letterShapes(glyphs[c][1]), depth / size, 0.008)
     geometry.scale(size, size, size)
-    return { x: (at - total / 2) * size, geometry }
+    return { x: (at - x / 2) * size, geometry }
   })
 }
 
