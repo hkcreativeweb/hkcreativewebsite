@@ -16,7 +16,7 @@
 | Project brand colours and fonts | `src/data/brands.ts` |
 | Concept social artwork and templates | `src/components/Campaigns.tsx` |
 | Robot speech bubbles / still picture | `src/components/RobotHero.tsx`, `node scripts/capture-robot.mjs` |
-| 3D homepage: which projects hang in the hall, the eight services and their wording | `src/data/headquarters.ts`. The scene is in `src/components/hq`. After changing how the opening looks, retake `public/images/hq/*.webp`, the still pictures shown while it loads and when 3D is off |
+| Homepage: which projects it shows, the eight services and their wording | `src/data/home.ts`. The 3D opening is in `src/components/hq`. After changing how it looks, retake `public/images/hq/*.webp`, the still pictures shown while it loads and when 3D is off |
 
 ## Enquiry form
 The form on `/contact` posts to `/api/contact`, which checks every field on the server, limits repeat sends and passes the enquiry to Formspree (`FORMSPREE_ENDPOINT`, or the address in `src/app/api/contact/route.ts`). It shows success only when Formspree accepts the enquiry.

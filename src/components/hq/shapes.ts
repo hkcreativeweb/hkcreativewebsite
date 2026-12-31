@@ -1,6 +1,6 @@
 import { ExtrudeGeometry, Path, Shape, ShapePath } from 'three'
 
-// The HK Creative logo and the building's frames, as real geometry. Nothing is downloaded.
+// The HK Creative logo and the doorway's frames, as real geometry. Nothing is downloaded.
 
 type P = [number, number]
 const poly = (points: P[], holes: P[][] = []) => {
@@ -100,21 +100,6 @@ export function frameShape(width: number, height: number, thickness = 0, radius 
 
 export const frameGeometry = (width: number, height: number, thickness: number, depth: number, radius?: number) => {
   const g = new ExtrudeGeometry(frameShape(width, height, thickness, radius), { depth, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1, curveSegments: 6 })
-  g.translate(0, 0, -depth / 2)
-  return g
-}
-
-export function gearGeometry(radius: number, teeth: number, depth: number) {
-  const points: P[] = []
-  for (let i = 0; i < teeth; i++) {
-    const a = (i / teeth) * 360
-    const step = 360 / teeth
-    for (const [offset, r] of [[0, radius], [0.1, radius * 1.2], [0.4, radius * 1.2], [0.5, radius]] as P[]) {
-      const at = ((a + offset * step) * Math.PI) / 180
-      points.push([r * Math.cos(at), r * Math.sin(at)])
-    }
-  }
-  const g = new ExtrudeGeometry(poly(points, [arc(0, 0, radius * 0.45, 0, 348, 29)]), { depth, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1 })
   g.translate(0, 0, -depth / 2)
   return g
 }

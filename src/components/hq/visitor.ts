@@ -1,2 +1,2 @@
-/** What the visitor is doing, shared by the page and the scene without re-rendering either. Kept apart from the 3D code so the page does not load it. */
-export const visitor = { px: 0, py: 0, service: null as number | null, spin: 0 }
+/** Where the visitor's pointer is and how far they have scrolled out of the opening. Kept apart from React so nothing re-renders. */
+export const visitor = { px: 0, py: 0, away: 0 }
