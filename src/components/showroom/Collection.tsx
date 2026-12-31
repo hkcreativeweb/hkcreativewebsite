@@ -74,9 +74,10 @@ export function Collection({ projects, filters }: { projects: ShowProject[]; fil
                 </h3>
                 <Status kind={p.kind} />
               </div>
+              <p className="mt-2 font-display text-lg leading-snug">{p.story.title}</p>
               <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-(--fog)">{p.description}</p>
               <p className="mt-2 text-sm text-(--fog)">{p.categories.join(', ')}</p>
-              <Link href={`/work/${p.slug}`} className="quiet-link relative z-10">View case study<span className="sr-only">: {p.name}</span></Link>
+              <Link href={`/work/${p.slug}#story`} className="quiet-link relative z-10">{p.story.action}<span className="sr-only">: the {p.name} story</span></Link>
             </div>
           </li>
         ))}

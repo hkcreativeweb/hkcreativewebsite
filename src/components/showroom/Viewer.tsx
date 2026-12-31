@@ -173,7 +173,7 @@ function Viewer({ session, projects, embeds, onClose }: { session: Session; proj
               {p.preview3d && <button type="button" onClick={start3d} className="btn btn-champagne"><Box size={16} aria-hidden="true" /> Walk through in 3D</button>}
               {canEmbed && small && <button type="button" onClick={() => { setShot(null); setFull(true) }} className="btn btn-champagne"><Expand size={16} aria-hidden="true" /> Explore the website here</button>}
               {visit && <a href={p.url} target="_blank" rel="noopener noreferrer" className={`btn ${canEmbed ? 'btn-ghost' : 'btn-champagne'}`}>{visit} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}
-              <Link href={`/work/${p.slug}`} className="btn btn-ghost">View case study</Link>
+              <Link href={`/work/${p.slug}#story`} className="btn btn-ghost">{p.story.action}</Link>
               <Link href={p.enquire} className="quiet-link justify-center">Start a project like this</Link>
             </div>
           </div>

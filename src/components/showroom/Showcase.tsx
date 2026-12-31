@@ -25,7 +25,7 @@ export function Showcase() {
               <p className="mt-3 leading-relaxed text-(--fog)">{why}</p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <OpenButton slug={p.slug} list={list} className="btn btn-champagne">{p.preview3d ? <Box size={16} aria-hidden="true" /> : <Expand size={16} aria-hidden="true" />} Open preview<span className="sr-only"> of {p.name}</span></OpenButton>
-                <Link href={`/work/${p.slug}`} className="quiet-link">View case study<span className="sr-only">: {p.name}</span></Link>
+                <Link href={`/work/${p.slug}#story`} className="quiet-link">{p.story.action}<span className="sr-only">: the {p.name} story</span></Link>
               </div>
             </div>
           </div>

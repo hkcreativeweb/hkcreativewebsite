@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUpRight, Check } from 'lucide-react'
 import { PageShell } from '@/components/PageShell'
 import { CtaBand } from '@/components/blocks'
 import { ProjectCard } from '@/components/ProjectCard'
@@ -10,10 +10,14 @@ import { ProjectCover } from '@/components/Mockups'
 import { DevicePreview } from '@/components/DevicePreview'
 import { FacebookCampaign, InstagramFeed3x3 } from '@/components/Campaigns'
 import { JsonLd } from '@/components/JsonLd'
+import { Story } from '@/components/stories/Story'
 import { AeroNexaStudy } from '@/components/AeroNexaStudy'
 import { allProjects, getProject } from '@/data/projects'
 import { brands, enquiryService } from '@/data/brands'
+import { stories } from '@/data/stories'
 import { BUSINESS_ID, DEFAULT_OG_IMAGE, SITE_URL, pageMetadata } from '@/lib/seo'
+
+import '@/components/stories/stories.css'
 
 export const dynamicParams = false
 
@@ -53,7 +57,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               <h1 className="h1">{p.title}</h1>
               <p className="lead mt-5">{p.overview}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href={start} className="btn btn-primary">Start a Project Like This <ArrowRight size={16} aria-hidden="true" /></Link>
+                {stories[p.slug] && <a href="#story" className="btn btn-primary">{stories[p.slug].action} <ArrowDown size={16} aria-hidden="true" /></a>}
                 {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{p.visitLabel ?? 'Visit website'} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}
               </div>
             </div>
@@ -61,6 +65,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </div>
         </div>
       </header>
+
+      <Story slug={p.slug} />
 
       <div className="wrap section space-y-20">
         {!social && (

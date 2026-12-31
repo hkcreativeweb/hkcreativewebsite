@@ -9,6 +9,7 @@
 | FAQs | `src/data/faqs.ts` |
 | Portfolio projects | `src/data/projects.ts` |
 | Portfolio page: top arc, large displays, filters | `src/data/showroom.ts` (words for the large displays are `showcase` in `src/data/projects.ts`) |
+| Project stories (the interactive part of each project page) | words and colours in `src/data/stories.ts`, scenes in `src/components/stories` |
 | Testimonials (section is hidden while empty) | `src/data/testimonials.ts` |
 | About page text and founder photo | `src/app/about/page.tsx` |
 | Completed courses (section hidden while empty) | `src/data/learning.ts` |

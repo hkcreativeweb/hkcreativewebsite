@@ -1,5 +1,6 @@
 import { allProjects, getProject, type Category, type WebsiteProject } from '@/data/projects'
 import { brands, enquiryService } from '@/data/brands'
+import { stories } from '@/data/stories'
 
 /** What the interactive parts of /portfolio need. Built on the server, so the full case-study text is not sent to the browser. */
 export type ShowProject = Pick<WebsiteProject, 'slug' | 'title' | 'kind' | 'categories' | 'description' | 'technologies' | 'url' | 'visitLabel' | 'image' | 'gallery' | 'preview3d' | 'results' | 'resultsNote'> & {
@@ -8,6 +9,8 @@ export type ShowProject = Pick<WebsiteProject, 'slug' | 'title' | 'kind' | 'cate
   /** The brand colour that lights the room */
   light: string
   enquire: string
+  /** The interactive story on the project's own page */
+  story: { title: string; action: string }
 }
 
 /** The most vivid of a project's brand colours */
@@ -25,6 +28,7 @@ export const showProjects: ShowProject[] = allProjects.map((p) => ({
   name: p.title.split(/\s[–—]\s/)[0],
   light: lightOf(p.slug),
   enquire: `/contact?service=${enquiryService(p.categories)}&project=${p.slug}`,
+  story: { title: stories[p.slug].title, action: stories[p.slug].action },
 }))
 
 const pick = (slugs: string[]) => slugs.map((s) => showProjects.find((p) => p.slug === s)!)

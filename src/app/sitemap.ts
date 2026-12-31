@@ -14,10 +14,7 @@ const updated: Record<string, string> = {
   '/privacy': '2026-12-25',
   '/services': '2026-12-25',
   '/social-media': '2026-12-25',
-  '/work': '2026-12-25', // every case study
-  '/work/aeronexa': '2026-12-28',
-  '/work/great-british-rail': '2026-12-30',
-  '/work/sky-empire': '2026-12-30',
+  '/work': '2026-12-31', // every case study
 }
 
 // Every folder in src/app with its own page.tsx is listed, so new pages appear without editing this file.
