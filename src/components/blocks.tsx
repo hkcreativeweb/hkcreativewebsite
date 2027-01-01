@@ -7,7 +7,7 @@ import { phone } from '@/data/contact'
 
 export function SectionHeading({ eyebrow, title, children, center, id }: { eyebrow: string; title: string; children?: ReactNode; center?: boolean; id?: string }) {
   return (
-    <div className={`mb-12 max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
+    <div className={`mb-8 max-w-2xl lg:mb-10 ${center ? 'mx-auto text-center' : ''}`}>
       <p className="eyebrow">{eyebrow}</p>
       <h2 id={id} className="h2">{title}</h2>
       {children && <p className="lead mt-4">{children}</p>}
@@ -18,7 +18,7 @@ export function SectionHeading({ eyebrow, title, children, center, id }: { eyebr
 export function PageHero({ eyebrow, title, intro, cta = 'Book a Free Consultation', href = '/contact', secondary }: { eyebrow: string; title: ReactNode; intro: string; cta?: ReactNode; href?: string; secondary?: { label: string; href: string } }) {
   return (
     <header className="glow border-b border-line">
-      <div className="wrap py-16 lg:py-24">
+      <div className="wrap py-12 lg:py-16">
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="h1 max-w-4xl">{title}</h1>
         <p className="lead mt-6 max-w-2xl">{intro}</p>
@@ -58,9 +58,9 @@ export function FaqList({ faqs, title = 'Good questions.', schema = true }: { fa
   )
 }
 
-export function CtaBand({ title = 'Tell me what you’re working on.', text = 'Send a few lines about your business. I’ll reply with what I’d do first, and what it would cost.', cta = 'Book a Free Consultation', href = '/contact', id }: { title?: string; text?: string; cta?: ReactNode; href?: string; id?: string }) {
+export function CtaBand({ title = 'Tell me what you’re working on.', text = 'Send a few lines about you or your organisation. I’ll reply with what I’d do first, and what it would cost.', cta = 'Book a Free Consultation', href = '/contact', id }: { title?: string; text?: string; cta?: ReactNode; href?: string; id?: string }) {
   return (
-    <section id={id} className="wrap pb-20 lg:pb-28">
+    <section id={id} className="wrap pb-14 lg:pb-20">
       <div className="on-dark reveal rounded-lg px-4 py-14 min-[360px]:px-6 sm:px-12 lg:py-20">
         <h2 className="h2 max-w-2xl">{title}</h2>
         <p className="mt-4 max-w-xl text-lg text-white/80">{text}</p>

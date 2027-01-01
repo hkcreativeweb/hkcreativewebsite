@@ -1,5 +1,5 @@
 // Receives the enquiry form: checks it on the server, limits repeat sends, then passes it to Formspree.
-import { budgets, email as contactEmail, services, timelines } from '@/data/contact'
+import { audiences, budgets, email as contactEmail, services, timelines } from '@/data/contact'
 
 /** Set FORMSPREE_ENDPOINT on the host to keep the form address out of the code. */
 const ENDPOINT = process.env.FORMSPREE_ENDPOINT || 'https://formspree.io/f/mgodeynl'
@@ -12,6 +12,7 @@ const fields: [name: string, max: number, required: boolean, ok?: (v: string) =>
   ['name', 100, true],
   ['email', 200, true, (v) => emailShape.test(v)],
   ['business', 100, false],
+  ['audience', 60, false, (v) => audiences.some(([, label]) => label === v)],
   ['phone', 20, false, (v) => phoneShape.test(v)],
   ['service', 60, true, (v) => services.some(([, label]) => label === v)],
   ['budget', 40, false, (v) => budgets.includes(v)],
@@ -28,6 +29,8 @@ const recent = new Map<string, number[]>()
 function tooMany(ip: string) {
   const now = Date.now()
   if (recent.size > 5000) recent.clear()
+  // Forget addresses whose 10 minutes have passed
+  for (const [key, sent] of recent) if (sent.every((t) => now - t >= WINDOW)) recent.delete(key)
   const times = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW)
   times.push(now)
   recent.set(ip, times)

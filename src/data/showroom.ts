@@ -34,9 +34,9 @@ export const showProjects: ShowProject[] = allProjects.map((p) => ({
 const pick = (slugs: string[]) => slugs.map((s) => showProjects.find((p) => p.slug === s)!)
 
 /** The arc of screens at the top of the page. The first one starts in the centre. */
-export const heroProjects = pick(['sultan-and-grove', 'ramadan-2027', 'addiesdive-catalogue', 'great-british-rail', 'pakora-restaurant', 'rizqshop', 'noor-and-co'])
+export const heroProjects = pick(['custom-wala', 'sterling-transfers', 'great-british-rail', 'ramadan-2027', 'sultan-and-grove', 'rizqshop', 'renovation-resolution'])
 
 /** The large displays, in walking order. Their words are `showcase` in data/projects.ts. */
-export const showcase = pick(['great-british-rail', 'fuel-crisis-england', 'rizqshop', 'sky-empire', 'aeronexa', 'set-your-watch']).map((p) => ({ p, ...getProject(p.slug)!.showcase! }))
+export const showcase = pick(['custom-wala', 'sterling-transfers', 'renovation-resolution', 'great-british-rail', 'rizqshop', 'aeronexa']).map((p) => ({ p, ...getProject(p.slug)!.showcase! }))
 
-export const filters: ('All Projects' | Category)[] = ['All Projects', 'Web Design', 'E-commerce', 'Branding', 'Landing Pages', 'Social Media', 'Interactive 3D']
+export const filters: ('All Projects' | 'Client Work' | Category)[] = ['All Projects', 'Client Work', 'Web Design', 'E-commerce', 'Branding', 'Landing Pages', 'Social Media', 'Interactive 3D']

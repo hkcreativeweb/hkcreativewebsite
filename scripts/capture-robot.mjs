@@ -28,6 +28,8 @@ try {
 
   await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1100, deviceScaleFactor: 2, mobile: false });
   await send("Page.navigate", { url });
+  await sleep(3000);
+  await run("document.querySelector('[data-robot-stage]')?.dispatchEvent(new PointerEvent('pointerenter'))");
   let ready = false;
   for (let i = 0; i < 90 && !ready; i++) {
     await sleep(1000);

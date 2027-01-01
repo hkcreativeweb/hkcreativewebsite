@@ -120,11 +120,11 @@ function Viewer({ session, projects, embeds, onClose }: { session: Session; proj
   // On phones the live site opens full screen only, so it never traps the visitor's scrolling
   const live = canEmbed && (full || !small)
   const note = social ? 'Published videos, shown as screenshots.'
-    : canEmbed ? (small ? 'This website opens right here, full screen.' : 'This is the real website. Click, scroll and explore it here.')
+    : canEmbed ? (small ? 'This website opens right here, full screen. It may store information in your browser (see the Cookie Policy).' : 'This is the real website. Click, scroll and explore it here. It is run separately and may store information in your browser (see the Cookie Policy).')
     : p.url ? 'This website doesn’t allow other pages to display it, so these are screenshots. Open it in a new tab to use it.'
     : p.preview3d ? 'These are screenshots of the concept. You can walk through its 3D terminal here.'
     : 'A design concept, shown as artwork. There’s no live website to open.'
-  const visit = p.url && (p.visitLabel ?? (p.kind === 'Live website' ? 'Open live website' : p.kind === 'Demo build' ? 'Open demo website' : 'Open concept website'))
+  const visit = p.url && (p.visitLabel ?? (p.kind === 'Client work' || p.kind === 'Personal project' ? 'Open live website' : p.kind === 'Demo build' ? 'Open demo website' : 'Open concept website'))
 
   return (
     <dialog ref={dialog} aria-label={`${p.name} preview`} className="viewer" data-full={full || undefined} style={lit(p)} onKeyDown={onKey} onCancel={(e) => { e.preventDefault(); close() }} onClose={() => { if (!dialog.current?.open) onClose() }} onClick={(e) => { if (e.target === dialog.current) close() }}>

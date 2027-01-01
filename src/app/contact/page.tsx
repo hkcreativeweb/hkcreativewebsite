@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Book a Free Consultation | Contact HKCreative',
-  description: 'Tell me about your website or social media project. Book a free consultation with HKCreative by form, email, phone or WhatsApp.',
+  description: 'Individuals, creators, startups, charities and companies: book a free consultation about your website, branding or social media.',
   path: '/contact',
 })
 
@@ -32,7 +32,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5">
             <p className="eyebrow">Contact</p>
             <h1 className="h1">Book a free consultation.</h1>
-            <p className="lead mt-5">Tell me a little about your business. You do not need to know the technical terms; that part is my job.</p>
+            <p className="lead mt-5">Tell me a little about you or your organisation. You do not need to know the technical terms; that part is my job.</p>
           </div>
           {/* The form comes second on phones, and fills the right column on desktop */}
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1"><h2 className="sr-only">Enquiry form</h2><ContactForm /></div>

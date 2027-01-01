@@ -9,8 +9,8 @@ import { BUSINESS_ID, OG_CARD, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo
 const body = Inter({ variable: '--font-body', subsets: ['latin'], display: 'swap' })
 const heading = Bricolage_Grotesque({ variable: '--font-heading', subsets: ['latin'], display: 'swap' })
 
-const title = 'Web Design, Shopify, WordPress & Social Media | HKCreative'
-const description = 'Web design, Shopify and WordPress websites, branding and social media marketing for small businesses. Founder-led in Surrey, working across the UK.'
+const title = 'Websites, Branding & Social Media Built Around You | HKCreative'
+const description = 'Professional websites, online shops, branding and social media content for individuals, creators, startups, charities and organisations. Based in Surrey.'
 
 export const viewport: Viewport = { themeColor: '#13142b' }
 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description,
     type: 'website',
     url: SITE_URL,
-    siteName: 'HK Creative Web',
+    siteName: 'HKCreative',
     locale: 'en_GB',
     images: [OG_CARD],
   },
@@ -46,10 +46,10 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
+      '@type': ['Organization', 'ProfessionalService'],
       '@id': BUSINESS_ID,
-      name: 'HK Creative Web',
-      alternateName: 'HKCreative',
+      name: 'HKCreative',
+      alternateName: 'HK Creative Web',
       description,
       url: SITE_URL,
       logo: `${SITE_URL}/android-chrome-512x512.png`,
@@ -57,10 +57,11 @@ const jsonLd = {
       sameAs: [instagram.profileUrl],
       email,
       telephone: phone.tel,
+      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' },
       address: { '@type': 'PostalAddress', addressRegion: 'Surrey', addressCountry: 'GB' },
       areaServed: ['United Kingdom', 'Worldwide'],
       founder: { '@id': PERSON_ID },
-      knowsAbout: ['Web design', 'Web development', 'Shopify websites', 'WordPress websites', 'Social media marketing', 'Social media management', 'Branding', 'Digital content creation'],
+      knowsAbout: ['Personal websites', 'Professional portfolios', 'Creator websites', 'Personal branding', 'Online stores', 'Corporate websites', 'Web design', 'Web development', 'Shopify websites', 'WordPress websites', 'Social media marketing', 'Social media management', 'Branding', 'Digital content creation'],
     },
     {
       '@type': 'Person',
@@ -70,7 +71,7 @@ const jsonLd = {
       url: `${SITE_URL}/about`,
       worksFor: { '@id': BUSINESS_ID },
     },
-    { '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE_URL, name: 'HK Creative Web', inLanguage: 'en-GB', publisher: { '@id': BUSINESS_ID } },
+    { '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE_URL, name: 'HKCreative', inLanguage: 'en-GB', publisher: { '@id': BUSINESS_ID } },
   ],
 }
 

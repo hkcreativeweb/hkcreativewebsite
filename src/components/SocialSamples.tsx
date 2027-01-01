@@ -1,13 +1,13 @@
 import { Bookmark, Heart, MessageCircle, Play, Send, ThumbsUp } from 'lucide-react'
 
-// Illustrative layouts only: "Your Business" is a placeholder, not a client.
+// Illustrative layouts only: "Your Brand" is a placeholder, not a client.
 const tile = ['from-violet to-violet-light', 'from-teal-dark to-teal', 'from-ink to-violet', 'from-violet to-teal', 'from-ink-soft to-teal-dark', 'from-violet-dark to-violet']
 
 function Profile({ sub }: { sub: string }) {
   return (
     <div className="flex items-center gap-3 p-3.5">
       <span aria-hidden="true" className="size-9 shrink-0 rounded-full bg-gradient-to-br from-violet to-teal" />
-      <p className="leading-tight"><span className="block text-sm font-bold text-ink">Your Business</span><span className="text-xs text-body">{sub}</span></p>
+      <p className="leading-tight"><span className="block text-sm font-bold text-ink">Your Brand</span><span className="text-xs text-body">{sub}</span></p>
     </div>
   )
 }
@@ -43,7 +43,7 @@ export function TikTokSample() {
       <p className="absolute inset-x-5 top-10 text-center font-display text-2xl font-bold">“Watch this before you buy…”</p>
       <span className="absolute inset-0 m-auto grid size-16 place-items-center rounded-full bg-white/20" aria-hidden="true"><Play size={26} fill="currentColor" /></span>
       <div className="absolute right-3 bottom-24 space-y-4" aria-hidden="true"><Heart /><MessageCircle /><Bookmark /><Send /></div>
-      <p className="absolute right-14 bottom-5 left-4 text-xs"><span className="block font-bold">@yourbusiness</span>Hook in the first two seconds, captions on, one clear ask.</p>
+      <p className="absolute right-14 bottom-5 left-4 text-xs"><span className="block font-bold">@yourbrand</span>Hook in the first two seconds, captions on, one clear ask.</p>
     </div>
   )
 }

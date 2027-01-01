@@ -6,8 +6,8 @@ import Image from 'next/image'
 const SCENE = 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode'
 
 /**
- * The HKCreative robot. A still picture shows straight away; on large screens with motion
- * allowed, the live 3D scene loads afterwards and follows the cursor.
+ * The HKCreative robot. A still picture shows straight away. The live 3D scene is a large
+ * download, so it loads only if someone on a large screen, with motion allowed, moves onto the robot.
  */
 export function Robot({ nod }: { nod: number }) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -32,7 +32,8 @@ export function Robot({ nod }: { nod: number }) {
     const follow = (e: PointerEvent) => {
       if (e.isTrusted) for (const type of ['pointermove', 'mousemove']) el.dispatchEvent(new (type === 'mousemove' ? MouseEvent : PointerEvent)(type, { clientX: e.clientX, clientY: e.clientY, bubbles: true }))
     }
-    const timer = window.setTimeout(async () => {
+    const stage = el.closest('[data-robot-stage]') ?? el
+    const start = async () => {
       try {
         const { Application } = await import('@splinetool/runtime')
         if (gone) return
@@ -45,11 +46,12 @@ export function Robot({ nod }: { nod: number }) {
       } catch {
         // Offline or no WebGL: the still picture stays
       }
-    }, 600)
+    }
+    stage.addEventListener('pointerenter', start, { once: true })
 
     return () => {
       gone = true
-      window.clearTimeout(timer)
+      stage.removeEventListener('pointerenter', start)
       window.removeEventListener('pointermove', follow)
       app?.dispose()
     }

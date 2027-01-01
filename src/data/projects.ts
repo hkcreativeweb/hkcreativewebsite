@@ -42,7 +42,7 @@ export interface WebsiteProject {
   gallery?: { src: string; alt: string }[]
   technologies: string[]
   categories: Category[]
-  kind: 'Live website' | 'Demo build' | 'Concept' | 'Social content'
+  kind: 'Client work' | 'Personal project' | 'Demo build' | 'Concept' | 'Social content'
   /** The design problem the project addresses */
   challenge: string
   /** How the design answers it */
@@ -56,7 +56,7 @@ export const featuredProject: WebsiteProject = {
   slug: 'fuel-crisis-england',
   showcase: { what: 'UK fuel prices, tax and living costs in one place, from official sources.', why: 'An interactive breakdown shows what makes up the cost, and prices are updated every week.' },
   categories: ['Web Design'],
-  kind: 'Live website',
+  kind: 'Personal project',
   challenge: "Fuel prices, tax and cost-of-living figures are scattered across official sources and hard for most people to interpret.",
   approach: "Bring the figures together in plain language, let people explore the cost breakdown themselves and show where the numbers come from.",
   title: 'Fuel Crisis England',
@@ -79,11 +79,10 @@ export const featuredProject: WebsiteProject = {
 
 const ramadan2027: WebsiteProject = {
   slug: 'ramadan-2027',
-  featured: true,
   title: 'Ramadan 2027',
   type: 'Website design & development',
   categories: ['Web Design', 'Branding'],
-  kind: 'Live website',
+  kind: 'Personal project',
   description: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families.',
   overview: 'A premium Islamic educational platform combining elegant design, interactive learning, UK prayer times, Islamic calendars, Sunni Hanafi resources and engaging activities for children and families. It is free to use, with no login and no advertising trackers. This is my own project, built to learn and expand my knowledge and skills.',
   challenge: 'Families preparing for Ramadan often need several different apps and websites for dates, prayer times, learning and children’s activities, many with adverts or sign-ups.',
@@ -118,9 +117,8 @@ const ramadan2027: WebsiteProject = {
 const setYourWatch: WebsiteProject = {
   slug: 'set-your-watch',
   showcase: { what: 'A live UK clock, synced to the National Physical Laboratory.', why: 'Practice watches let new owners learn to set the time, date and moon phase by trying it.' },
-  featured: true,
   categories: ['Web Design'],
-  kind: 'Live website',
+  kind: 'Personal project',
   challenge: "Setting a mechanical watch correctly is confusing for new owners, especially moon phase and chronograph functions.",
   approach: "Pair an accurate live clock with practice watches, so visitors learn by trying rather than reading a manual.",
   title: 'Set Your Watch UK',
@@ -144,8 +142,10 @@ const setYourWatch: WebsiteProject = {
 
 const sterlingTransfers: WebsiteProject = {
   slug: 'sterling-transfers',
+  showcase: { what: 'Pre-booked airport and private transfers for a Surrey business.', why: 'A two-step quote request keeps the form short, with the pre-payment terms shown clearly.' },
+  featured: true,
   categories: ['Web Design','Landing Pages'],
-  kind: 'Live website',
+  kind: 'Client work',
   challenge: "A pre-paid transfer service needs customers to understand the booking terms before they request a journey.",
   approach: "A two-step quote request keeps the form short, while pre-payment terms stay visible throughout.",
   title: 'Sterling Transfers',
@@ -169,8 +169,10 @@ const sterlingTransfers: WebsiteProject = {
 
 const renovationResolutionProject: WebsiteProject = {
   slug: 'renovation-resolution',
+  showcase: { what: 'Services, completed projects and finance options for a renovation company.', why: 'Service pages, a projects gallery and FAQs each lead to a quote enquiry.' },
+  featured: true,
   categories: ['Web Design'],
-  kind: 'Live website',
+  kind: 'Client work',
   challenge: "Renovation is a large, considered purchase, so visitors need to see services and completed work before asking for a quote.",
   approach: "Service-focused pages, a projects gallery and finance information, each leading to an enquiry form.",
   title: 'Renovation Resolution',
@@ -248,7 +250,7 @@ const rizqShop: WebsiteProject = {
   showcase: { what: 'Nikah and wedding invitations, certificates and Islamic gifts.', why: 'Couples see their own names in a live preview, then share a guest page with a countdown, map and RSVP.' },
   featured: true,
   categories: ['E-commerce','Branding'],
-  kind: 'Live website',
+  kind: 'Personal project',
   challenge: "Couples want a personal Nikah invitation they can preview and share without design skills.",
   approach: "A distinctive identity, a live-preview invitation studio and a guest page with countdown, map and RSVP.",
   title: 'RizqShop',
@@ -334,7 +336,6 @@ const addiesdiveCatalogue: WebsiteProject = {
 
 const pakoraRestaurant: WebsiteProject = {
   slug: 'pakora-restaurant',
-  featured: true,
   categories: ['Web Design','Branding'],
   kind: 'Concept',
   challenge: "A multi-branch fine-dining group needs each location to feel special, and bookings to be transparent about deposits and fees.",
@@ -379,7 +380,7 @@ export const tiktokCampaign: WebsiteProject = {
   features: [],
   services: ['Short-form social video', 'Social content'],
   technologies: [],
-  resultsNote: 'Likes, comments, saves and shares are taken directly from the screenshots shown. View counts are as recorded by HK Creative and are not visible in the screenshots.',
+  resultsNote: 'Likes, comments, saves and shares are taken directly from the screenshots shown. View counts are as recorded by HKCreative and are not visible in the screenshots.',
   results: [
     { name: "Pathaan's", note: 'Afghan & Pakistani cuisine', metrics: [
       { label: 'Views', value: '100k+' }, { label: 'Likes', value: '3,627' }, { label: 'Comments', value: '130' }, { label: 'Saves', value: '970' }, { label: 'Shares', value: '1,885' },
@@ -403,7 +404,7 @@ const eidProject: WebsiteProject = {
   title: 'Eid 2026',
   type: 'Informative website',
   categories: ['Web Design'],
-  kind: 'Live website',
+  kind: 'Personal project',
   description: 'Dates, history, traditions and facts for Eid al-Fitr and Eid al-Adha 2026, with a quiz and games.',
   overview: 'An informative site covering the dates, history, traditions and facts of Eid al-Fitr and Eid al-Adha 2026, with a quiz and games.',
   challenge: 'Present religious and historical information in a way that families and younger visitors enjoy.',
@@ -480,14 +481,13 @@ const horizonTravel: WebsiteProject = {
 const skyEmpire: WebsiteProject = {
   slug: 'sky-empire',
   showcase: { what: 'A free airline tycoon game on a map of more than 4,000 real airports.', why: 'Open routes, forecast the profit and compete with fictional rival airlines. There’s no sign-up.' },
-  featured: true,
   categories: ['Web Design'],
-  kind: 'Live website',
+  kind: 'Personal project',
   title: 'Sky Empire',
   type: 'Browser game · Design & development',
   description: 'A free airline tycoon game I created: fly between more than 4,000 real airports, then buy and build airports of your own.',
   overview: 'Sky Empire is a browser game I created. You found an airline, open routes between real airports, fit out your cabins and watch flights cross the world map against fictional rival airlines. You can also buy airports, rename them, build them up in 3D and rent space to companies for adverts and shops. It plays in the browser with no sign-up, installs on a phone and updates itself. This is my own project; money, demand and flights in the game are simulated.',
-  metaDescription: 'Sky Empire: a free airline tycoon game by HKcreative. Fly between real airports, own and build airports in 3D and grow your empire.',
+  metaDescription: 'Sky Empire: a free airline tycoon game by HKCreative. Fly between real airports, own and build airports in 3D and grow your empire.',
   challenge: 'An airline has many moving parts. How can a game show routes, money and competition without feeling like a spreadsheet?',
   approach: 'The world map at the centre, a route planner that forecasts profit before you commit, and one screen for each part of the business.',
   built: 'The whole game and its identity: the flight and money simulation, the world map, airport ownership with 3D views, the logo, the installable app and a legal centre with cookie controls.',
@@ -507,7 +507,6 @@ const skyEmpire: WebsiteProject = {
   technologies: ['React', 'TypeScript', 'Vite', 'MapLibre'],
 }
 
-/** Every project, in portfolio order. Each has a /work/[slug] page. */
 /** Set NEXT_PUBLIC_AERONEXA_URL once AeroNexa is deployed, and the "Visit AeroNexa" buttons appear. */
 export const aeroNexa: WebsiteProject = {
   slug: 'aeronexa',
@@ -520,8 +519,8 @@ export const aeroNexa: WebsiteProject = {
   categories: ['Web Design', 'Interactive 3D'],
   kind: 'Concept',
   description: 'The Future of Flight Starts on the Ground. A concept exploring future airports and air travel, with interactive 3D terminals, drone travel, smart operations and sustainable infrastructure.',
-  overview: 'AeroNexa by HKcreative is an original, speculative design concept exploring how airports and air travel could feel in 20 to 30 years. It brings together futuristic airport architecture, next-generation aircraft, passenger and cargo drones, intelligent operations, robotic services and sustainable infrastructure in one interactive experience. This is my own project; its figures are simulated and illustrative.',
-  metaDescription: 'Explore AeroNexa, an interactive aviation futures concept by HKcreative featuring smart airports, future aircraft, sustainable infrastructure and intelligent airport operations.',
+  overview: 'AeroNexa by HKCreative is an original, speculative design concept exploring how airports and air travel could feel in 20 to 30 years. It brings together futuristic airport architecture, next-generation aircraft, passenger and cargo drones, intelligent operations, robotic services and sustainable infrastructure in one interactive experience. This is my own project; its figures are simulated and illustrative.',
+  metaDescription: 'Explore AeroNexa, an interactive aviation futures concept by HKCreative featuring smart airports, future aircraft, sustainable infrastructure and intelligent airport operations.',
   challenge: 'Ideas about the future of flying are usually a few glossy pictures. How could someone actually explore an airport that does not exist yet?',
   approach: 'Make it something to use: open up a 3D terminal, run a turnaround, try a seat and watch a control centre react, with speculative ideas and simulated figures labelled.',
   built: 'A multi-page site with a 3D airport and terminal, searchable floor plans, drone travel with a cabin and animated cargo loading, a 3D seat, an interactive cabin, runway and turnaround simulators and a 2D airport control centre, drawn with hand-written WebGL and lightweight SVG.',
@@ -553,7 +552,7 @@ const greatBritishRail: WebsiteProject = {
   title: 'Great British Rail\u00a0– A New Vision for British Transport',
   type: 'Digital innovation · Government technology · Transport',
   categories: ['Web Design'],
-  kind: 'Live website',
+  kind: 'Personal project',
   description: 'An ambitious national transport platform concept developed by HKCreative, bringing together railway, bus, coach and other public transport services into one interactive digital experience.',
   overview: 'An ambitious national transport platform concept developed by HKCreative, bringing together railway, bus, coach and other public transport services into one interactive digital experience. Designed to demonstrate how modern web technology and existing transport data infrastructure can deliver a more accessible, transparent and joined-up passenger experience. It is an independent project with no link to the UK Government or National Rail. Station boards, train positions, disruption and London services use live public data. Fares, the full journey planner and coaches are simulated and labelled.',
   metaDescription: 'Great British Rail: an independent HKCreative website that joins up travel for trains, buses, coaches, trams and ferries across Britain.',
@@ -587,10 +586,12 @@ const greatBritishRail: WebsiteProject = {
 
 const customWala: WebsiteProject = {
   slug: 'custom-wala',
+  showcase: { what: 'A car lighting specialist’s website, led by real installation photos and video.', why: 'Visitors choose services from photo cards, and the site writes their WhatsApp enquiry for them.' },
+  featured: true,
   title: 'Custom Wala — Automotive Lighting Website',
   type: 'Website design & development',
   categories: ['Web Design'],
-  kind: 'Live website',
+  kind: 'Client work',
   description: 'A premium, mobile-first website for a Middlesbrough car lighting specialist, with a real installation gallery, a video showcase and WhatsApp enquiries.',
   overview: 'A premium, dark-studio website for Custom Wala, an automotive lighting and interior upgrade specialist in Middlesbrough. Real installation photos and videos lead the way, and every enquiry goes straight to WhatsApp.',
   challenge: 'The work looks its best after dark and in motion, and it was spread across social media posts, with no one place to see it by service and ask for a quote.',
@@ -618,12 +619,11 @@ const customWala: WebsiteProject = {
 }
 
 export const allProjects: WebsiteProject[] = [
-  greatBritishRail,
-  aeroNexa,
-  skyEmpire,
-  customWala,
-  ramadan2027, featuredProject, rizqShop, tiktokCampaign, sterlingTransfers, renovationResolutionProject, sultanAndGrove, pakoraRestaurant,
-  noorAndCo, setYourWatch, templateProject, horizonTravel, modestLuxe, hotFoodHouse, addiesdiveCatalogue, eidProject,
+  // Client work first, then my own projects, then social content, demos and concepts
+  customWala, sterlingTransfers, renovationResolutionProject,
+  greatBritishRail, rizqShop, aeroNexa, skyEmpire, ramadan2027, featuredProject, setYourWatch, eidProject,
+  tiktokCampaign,
+  sultanAndGrove, pakoraRestaurant, noorAndCo, hotFoodHouse, addiesdiveCatalogue, templateProject, horizonTravel, modestLuxe,
 ]
 
 export const getProject = (slug: string) => allProjects.find((p) => p.slug === slug)

@@ -13,7 +13,7 @@ import { BUSINESS_ID, SITE_URL, pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Social Media Marketing & Management in Surrey | HKCreative',
-  description: 'Social media management and content creation: strategy, reels, Instagram, Facebook, TikTok, LinkedIn, paid adverts and reporting for small businesses.',
+  description: 'Social media management and content creation: strategy, reels, Instagram, Facebook, TikTok, LinkedIn, paid adverts and reporting for creators, brands, charities and businesses.',
   path: '/social-media',
 })
 
@@ -21,7 +21,7 @@ const outcomes = [
   { icon: Eye, title: 'Brand awareness', text: 'People need to see you more than once before they remember you. A steady rhythm keeps you in view.' },
   { icon: HeartHandshake, title: 'Trust', text: 'Showing your work, your people and honest answers helps strangers feel they know you.' },
   { icon: MessagesSquare, title: 'Engagement', text: 'Content worth replying to starts conversations, and conversations are where interest grows.' },
-  { icon: Target, title: 'Qualified leads', text: 'Clear offers and calls to action invite the right people to message, call or visit your website.' },
+  { icon: Target, title: 'Action', text: 'Clear calls to action invite the right people to follow, message, support or visit your website.' },
 ]
 
 /* One element, so the button's flex gap doesn't split the words. Phones under 400px drop "Social Media". */

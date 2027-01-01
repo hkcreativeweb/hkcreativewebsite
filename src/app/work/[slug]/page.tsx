@@ -28,7 +28,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProject((await params).slug)
   if (!p) return {}
-  return pageMetadata({ title: p.slug === 'aeronexa' ? 'AeroNexa — Future Aviation by HKcreative' : `${p.title}: ${p.kind === 'Concept' ? 'Design Concept' : 'Case Study'} | HKCreative`, description: p.metaDescription ?? p.overview, path: `/work/${p.slug}`, image: p.image ?? DEFAULT_OG_IMAGE })
+  return pageMetadata({ title: p.slug === 'aeronexa' ? 'AeroNexa — Future Aviation by HKCreative' : `${p.title}: ${p.kind === 'Concept' ? 'Design Concept' : 'Case Study'} | HKCreative`, description: p.metaDescription ?? p.overview, path: `/work/${p.slug}`, image: p.image ?? DEFAULT_OG_IMAGE })
 }
 
 const label = 'text-xs font-bold tracking-widest text-violet uppercase'
@@ -43,6 +43,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const at = allProjects.indexOf(p)
   const others = [1, 2].map((n) => allProjects[(at + n) % allProjects.length])
   const start = `/contact?service=${enquiryService(p.categories)}&project=${p.slug}`
+  // Only say what can be checked: no figures are claimed unless the project records them
+  const outcome = concept
+    ? 'This is a design concept, so there are no business results to report.'
+    : p.kind === 'Demo build'
+      ? 'A working demonstration rather than a trading business, so there are no business results to report.'
+      : 'The website is live and you can visit it. No visitor or enquiry figures are published for this project.'
 
   return (
     <PageShell crumbs={[{ name: 'Work', path: '/portfolio' }, { name: p.title, path: `/work/${p.slug}` }]}>
@@ -55,7 +61,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             <div>
               <p className="eyebrow">{p.kind} · {p.categories.join(' · ')}</p>
               <h1 className="h1">{p.title}</h1>
-              <p className="lead mt-5">{p.overview}</p>
+              <p className="lead mt-5">{p.description}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 {stories[p.slug] && <a href="#story" className="btn btn-primary">{stories[p.slug].action} <ArrowDown size={16} aria-hidden="true" /></a>}
                 {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{p.visitLabel ?? 'Visit website'} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}
@@ -77,14 +83,19 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </section>
         )}
 
-        <section aria-label="Challenge and solution" className="grid gap-5 md:grid-cols-2">
-          <div className="card !p-8"><p className={label}>{concept ? 'The brief' : 'The challenge'}</p><p className="mt-4 font-display text-2xl leading-snug">{p.challenge}</p></div>
-          <div className="on-dark rounded-3xl p-8"><p className="text-xs font-bold tracking-widest text-violet-light uppercase">The creative solution</p><p className="mt-4 font-display text-2xl leading-snug">{p.approach}</p></div>
+        <section aria-labelledby="brief-h" className="grid gap-4 lg:grid-cols-3 lg:gap-8">
+          <h2 id="brief-h" className="h2">The brief</h2>
+          <p className="lead lg:col-span-2">{p.overview}</p>
         </section>
 
-        <section aria-labelledby="services-h" className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
+          <section aria-labelledby="challenge-h" className="card !p-8"><h2 id="challenge-h" className={label}>The challenge</h2><p className="mt-4 font-display text-2xl leading-snug">{p.challenge}</p></section>
+          <section aria-labelledby="solution-h" className="on-dark rounded-2xl p-8"><h2 id="solution-h" className="text-xs font-bold tracking-widest text-violet-light uppercase">The solution</h2><p className="mt-4 font-display text-2xl leading-snug">{p.approach}</p></section>
+        </div>
+
+        <section aria-labelledby="deliverables-h" className="grid gap-8 lg:grid-cols-3">
           <div>
-            <h2 id="services-h" className="h3">Services delivered</h2>
+            <h2 id="deliverables-h" className="h2">Deliverables</h2>
             <ul className="mt-4 flex flex-wrap gap-2">{p.services?.map((s) => <li key={s} className="rounded-full bg-lilac px-4 py-2 text-sm font-semibold text-violet-dark">{s}</li>)}</ul>
             {p.technologies.length > 0 && <p className="mt-4 text-sm text-body">Built with {p.technologies.join(', ')}.</p>}
           </div>
@@ -125,9 +136,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </section>
         )}
 
-        {p.results && (
-          <section aria-labelledby="results-h">
-            <h2 id="results-h" className="h2 mb-8">Verified results</h2>
+        <section aria-labelledby="results-h">
+          <h2 id="results-h" className="h2 mb-5">{p.results ? 'Outcome: verified results' : 'Outcome'}</h2>
+          {!p.results && <p className="lead max-w-3xl">{outcome}</p>}
+          {p.results && (
             <div className="space-y-8">
               {p.results.map((r) => (
                 <div key={r.name}>
@@ -137,8 +149,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               ))}
               {p.resultsNote && <p className="text-sm text-body">{p.resultsNote}</p>}
             </div>
-          </section>
-        )}
+          )}
+        </section>
 
         <nav aria-label="More projects" className="border-t border-line pt-10">
           <h2 className="h3 mb-5">More projects</h2>

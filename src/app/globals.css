@@ -31,7 +31,7 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
-  .section { @apply py-20 lg:py-28; }
+  .section { @apply py-14 lg:py-20; }
   .eyebrow { @apply mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-violet; }
   .eyebrow::before { content: ''; width: 2rem; height: 2px; background: currentColor; }
   .h1 { @apply text-[2.5rem] leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-6xl; }
@@ -47,7 +47,7 @@
   @media (max-width: 359px) { .btn { @apply px-3; } }
   /* 12px text is too thin at regular weight; bold and semibold utilities still win */
   .text-xs { font-weight: 500; }
-  .card { @apply rounded-lg border border-line bg-white p-7; }
+  .card { @apply rounded-2xl border border-line bg-white p-7; }
   .card-hover { @apply transition-colors duration-200 hover:border-ink/40; }
   .text-link { @apply font-semibold text-violet underline underline-offset-4 hover:text-violet-dark; }
   .field { @apply mt-2 w-full rounded-md border border-ink/25 bg-white px-4 py-3 text-base text-ink placeholder:text-body/70 focus:border-violet; }

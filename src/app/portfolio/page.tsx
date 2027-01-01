@@ -18,7 +18,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Web Design, E-commerce & Social Media Portfolio | HKCreative',
-  description: 'Websites, online shops, landing pages, branding and social media content by HKCreative, with demo builds and concepts clearly labelled.',
+  description: 'Websites, online shops, branding and social content by HKCreative. Client work, personal projects, demos and concepts are clearly labelled.',
   path: '/portfolio',
 })
 
@@ -32,7 +32,7 @@ export default async function PortfolioPage() {
             <div className="wrap relative z-10">
               <h1 className="lobby-title">Ideas brought to life.</h1>
               <div className="mt-5 flex flex-col gap-6 lg:mt-6 lg:flex-row lg:items-center lg:justify-between">
-                <p className="max-w-xl leading-relaxed text-white/80 sm:text-lg">Explore websites, digital experiences, online shops and creative projects designed and developed by HK Creative.</p>
+                <p className="max-w-xl leading-relaxed text-white/80 sm:text-lg">Explore websites, digital experiences, online shops and creative projects designed and developed by HKCreative. Client work comes first, and there are ideas here for people and organisations of all kinds.</p>
                 <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
                   <a href="#projects" className="btn btn-champagne">Explore My Work <ArrowDown size={16} aria-hidden="true" /></a>
                   <Link href="/contact" className="btn btn-ghost">Book a Free Consultation</Link>
@@ -53,9 +53,10 @@ export default async function PortfolioPage() {
           <section id="projects" aria-labelledby="projects-h" className="-scroll-mt-2 pt-24 pb-24 lg:-scroll-mt-10 lg:pt-32">
             <div className="wrap pb-8">
               <h2 id="projects-h" className="h2">Every project</h2>
-              <p className="mt-3 max-w-xl text-lg text-(--fog)">Choose any screen to open it here. Each one says whether it’s live, a demo, a concept or social content.</p>
+              <p className="mt-3 max-w-xl text-lg text-(--fog)">Choose any screen to open it here. Each one says whether it’s client work, a personal project, a demo, a concept or social content.</p>
             </div>
             <Collection projects={showProjects} filters={filters} />
+            <p className="wrap mt-12 text-center"><Link href="/contact" className="btn btn-champagne">Book a Free Consultation</Link></p>
           </section>
 
           <section id="social" aria-labelledby="social-h" className="screening-room">

@@ -6,15 +6,16 @@ import { SITE_URL } from '@/lib/seo'
 
 // Change a date when that page's content changes. A page without one is listed without a date.
 const updated: Record<string, string> = {
-  '/': '2026-12-29',
-  '/about': '2026-12-25',
-  '/contact': '2026-12-25',
+  '/': '2027-01-01',
+  '/about': '2027-01-01',
+  '/contact': '2027-01-01',
+  '/cookies': '2027-01-01',
   '/portfolio': '2027-01-01',
-  '/pricing': '2026-12-25',
-  '/privacy': '2026-12-25',
-  '/services': '2026-12-25',
-  '/social-media': '2026-12-25',
-  '/work': '2026-12-31', // every case study
+  '/pricing': '2027-01-01',
+  '/privacy': '2027-01-01',
+  '/services': '2027-01-01',
+  '/social-media': '2027-01-01',
+  '/work': '2027-01-01', // every case study
   '/work/custom-wala': '2027-01-01',
 }
 

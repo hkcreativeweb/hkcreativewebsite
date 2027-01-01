@@ -11,6 +11,7 @@
 | Portfolio page: top arc, large displays, filters | `src/data/showroom.ts` (words for the large displays are `showcase` in `src/data/projects.ts`) |
 | Project stories (the interactive part of each project page) | words and colours in `src/data/stories.ts`, scenes in `src/components/stories` |
 | Testimonials (section is hidden while empty) | `src/data/testimonials.ts` |
+| Privacy and cookie pages; open data protection decisions | `src/app/privacy`, `src/app/cookies`, `docs/data-protection.md` |
 | About page text and founder photo | `src/app/about/page.tsx` |
 | Completed courses (section hidden while empty) | `src/data/learning.ts` |
 | Project brand colours and fonts | `src/data/brands.ts` |

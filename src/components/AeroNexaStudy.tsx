@@ -75,7 +75,7 @@ export function AeroNexaStudy() {
 
       <section aria-labelledby="visit-h" className="on-dark rounded-3xl bg-[#10141b] p-8 lg:p-12">
         <h2 id="visit-h" className="h2">A speculative design concept</h2>
-        <p className="mt-4 max-w-2xl text-white/80">AeroNexa is an original HKcreative concept. It is not a real airport, aircraft or product, is not affiliated with any airport or airline, and its figures are illustrative. Pictures are computer-rendered concept art and screens from the concept site.</p>
+        <p className="mt-4 max-w-2xl text-white/80">AeroNexa is an original HKCreative concept. It is not a real airport, aircraft or product, is not affiliated with any airport or airline, and its figures are illustrative. Pictures are computer-rendered concept art and screens from the concept site.</p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           {aeroNexa.url && <a href={aeroNexa.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Visit AeroNexa <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}
           {aeroNexaRepo && <a href={aeroNexaRepo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">View GitHub Repository <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}

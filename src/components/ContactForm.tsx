@@ -3,21 +3,26 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
-import { budgets, email, phone, services, timelines } from '@/data/contact'
+import { audiences, budgets, email, phone, services, timelines } from '@/data/contact'
 import { getProject } from '@/data/projects'
+import { monthlyPlans, oneOffs, packages } from '@/data/packages'
 
 const messages: Record<string, string> = {
   name: 'Please enter your name.',
   email: 'Please enter a valid email address, such as name@example.com.',
-  business: 'Please enter your business name, or “Not yet named”.',
+  audience: 'Please check who you are enquiring as.',
+  business: 'Please check the name.',
   phone: 'Please use numbers only, with optional +, spaces or brackets.',
   service: 'Please choose the service you need.',
-  budget: 'Please choose a budget, or “Not sure yet”.',
-  timeline: 'Please choose a timeline.',
+  budget: 'Please check the budget.',
+  timeline: 'Please check the timeline.',
   message: 'Please tell me a little more (at least 20 characters).',
 }
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+
+// Only names from our own price list are ever shown, never text taken from the address
+const plans = [...packages, ...monthlyPlans, ...oneOffs]
 
 /** compact keeps only name, email, service and message (home page). */
 export function ContactForm({ compact }: { compact?: boolean }) {
@@ -26,17 +31,22 @@ export function ContactForm({ compact }: { compact?: boolean }) {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
 
-  // Set when the visitor arrives from a “Start a Project Like This” button
-  const [inspiredBy, setInspiredBy] = useState('')
+  // Set when the visitor arrives from a project or a package
+  const [about, setAbout] = useState<{ lead: string; name: string }>()
 
   // /contact?service=social preselects the dropdown
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get('service')
+    const query = new URLSearchParams(window.location.search)
+    const wanted = query.get('service')
     const select = form.current?.elements.namedItem('service') as HTMLSelectElement | null
     if (select && wanted) select.value = services.find(([v]) => v === wanted)?.[1] ?? ''
-    const project = getProject(new URLSearchParams(window.location.search).get('project') ?? '')
+    const who = form.current?.elements.namedItem('audience') as HTMLSelectElement | null
+    if (who) who.value = audiences.find(([v]) => v === query.get('for'))?.[1] ?? ''
+    const project = getProject(query.get('project') ?? '')
+    const plan = plans.find((p) => p.id === query.get('plan'))
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable in the browser
-    if (project) setInspiredBy(project.title)
+    if (project) setAbout({ lead: 'Enquiring about a project like', name: project.title })
+    else if (plan) setAbout({ lead: 'Enquiring about', name: plan.name })
   }, [])
 
   useEffect(() => {
@@ -64,7 +74,10 @@ export function ContactForm({ compact }: { compact?: boolean }) {
     const found = Object.fromEntries(controls.map((c) => [c.name, check(c)]).filter(([, m]) => m))
     setErrors(found)
     const first = controls.find((c) => found[c.name])
-    if (first) return first.focus()
+    if (first) {
+      first.closest('details')?.setAttribute('open', '')
+      return first.focus()
+    }
 
     setStatus('sending')
     try {
@@ -105,23 +118,31 @@ export function ContactForm({ compact }: { compact?: boolean }) {
 
   return (
     <form ref={form} action="/api/contact" method="POST" encType="multipart/form-data" noValidate onSubmit={submit} onInput={revalidate} className="card space-y-5 !p-6 sm:!p-8">
-      {inspiredBy && (
-        <p className="rounded-xl bg-lilac p-4 text-sm text-violet-dark">Enquiring about a project like <strong>{inspiredBy}</strong>.<input type="hidden" name="inspired_by" value={inspiredBy} /></p>
+      {about && (
+        <p className="rounded-xl bg-lilac p-4 text-sm text-violet-dark">{about.lead} <strong>{about.name}</strong>.<input type="hidden" name="inspired_by" value={about.name} /></p>
+      )}
+      {Object.values(errors).some(Boolean) && (
+        <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">Please check the highlighted {Object.values(errors).filter(Boolean).length === 1 ? 'field' : 'fields'} below.</p>
       )}
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="grid gap-5 sm:grid-cols-2">
         {field('name', 'Name', <input {...props('name')} autoComplete="name" maxLength={100} />)}
         {field('email', 'Email', <input {...props('email')} type="email" autoComplete="email" maxLength={200} />)}
-        {!compact && <>
-        {field('business', 'Business name', <input {...props('business')} autoComplete="organization" maxLength={100} />)}
-        {field('phone', 'Phone number', <input {...props('phone', false)} type="tel" autoComplete="tel" maxLength={20} />, true)}
-        {field('service', 'Service required', <select {...props('service')}>{options(services.map(([, l]) => l))}</select>)}
-        {field('budget', 'Estimated budget', <select {...props('budget')}>{options(budgets)}</select>)}
-        </>}
-        {compact && field('service', 'What do you need?', <select {...props('service')}>{options(services.map(([, l]) => l))}</select>)}
+        {field('service', 'What do you need?', <select {...props('service')}>{options(services.map(([, l]) => l))}</select>)}
+        {!compact && field('audience', 'I’m enquiring as', <select {...props('audience', false)}>{options(audiences.map(([, l]) => l))}</select>, true)}
+        {!compact && field('business', 'Business, brand or organisation', <input {...props('business', false)} autoComplete="organization" maxLength={100} />, true)}
       </div>
-      {!compact && field('timeline', 'Preferred timeline', <select {...props('timeline')}>{options(timelines)}</select>)}
-      {field('message', compact ? 'Tell me about your project' : 'Project description', <textarea {...props('message')} rows={5} maxLength={5000} placeholder="What does your business do, and what would you like to achieve?" />)}
+      {!compact && (
+        <details className="rounded-xl border border-line bg-cream px-4">
+          <summary className="cursor-pointer py-3 text-sm font-semibold">Add a phone number, budget or timeline (optional)</summary>
+          <div className="grid gap-5 pb-4 sm:grid-cols-3">
+            {field('phone', 'Phone number', <input {...props('phone', false)} type="tel" autoComplete="tel" maxLength={20} />)}
+            {field('budget', 'Estimated budget', <select {...props('budget', false)}>{options(budgets)}</select>)}
+            {field('timeline', 'Preferred timeline', <select {...props('timeline', false)}>{options(timelines)}</select>)}
+          </div>
+        </details>
+      )}
+      {field('message', 'Tell me about your project', <textarea {...props('message')} rows={5} maxLength={5000} placeholder="Tell me about you or your organisation, and what you would like to achieve." />)}
 
       {status === 'failed' && (
         <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
@@ -132,7 +153,7 @@ export function ContactForm({ compact }: { compact?: boolean }) {
       <button type="submit" disabled={status === 'sending'} className="btn btn-primary w-full disabled:opacity-60">
         <Send size={16} aria-hidden="true" /> {status === 'sending' ? 'Sending…' : 'Send my enquiry'}
       </button>
-      <p className="text-center text-xs text-body">I use your details only to reply to you. <Link href="/privacy" className="underline">How I handle them</Link>.</p>
+      <p className="text-center text-xs leading-relaxed text-body">I use these details to reply to you and prepare a quote, not for marketing. They are delivered to me by Formspree. Please leave out sensitive information. Read the <Link href="/privacy" className="font-semibold underline">Privacy Policy</Link>.</p>
     </form>
   )
 }

@@ -7,10 +7,10 @@ import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
 const links = [
-  { label: 'Web Development', href: '/services' },
-  { label: 'Social Media', href: '/social-media' },
-  { label: 'My Work', href: '/portfolio' },
-  { label: 'Packages', href: '/pricing' },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -37,11 +37,11 @@ export function Navbar() {
       </a>
       <nav aria-label="Main" className="wrap flex h-18 items-center justify-between gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="HKCreative, home">
-          <Image src="/images/logo-icon.png" alt="" width={105} height={36} priority className="h-8 w-auto" />
+          <Image src="/images/logo-icon.png" alt="" width={105} height={36} priority className="h-8 w-auto max-[359px]:hidden" />
           <span className="font-display text-lg font-bold tracking-tight">HK<span className="text-violet">Creative</span></span>
         </Link>
 
-        <ul className="hidden items-center gap-6 xl:flex">
+        <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
           {links.map((l) => (
             <li key={l.href}>
               <Link href={l.href} aria-current={current(l.href)} className="py-2 text-sm font-medium text-body transition-colors hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-violet">
@@ -52,15 +52,18 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className="btn btn-primary hidden sm:inline-flex">Book a Free Consultation</Link>
-          <button type="button" className="grid size-12 place-items-center rounded-full border border-line bg-white xl:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpenOn(open ? null : pathname)}>
+          <Link href="/contact" className="btn btn-primary !px-4 sm:!px-5">
+            <span className="sm:hidden lg:inline xl:hidden">Book<span className="sr-only"> a Free Consultation</span></span>
+            <span className="hidden sm:inline lg:hidden xl:inline">Book a Free Consultation</span>
+          </Link>
+          <button type="button" className="grid size-12 place-items-center rounded-full border border-line bg-white lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpenOn(open ? null : pathname)}>
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-cream xl:hidden">
+        <div id="mobile-menu" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-cream lg:hidden">
           <ul className="wrap py-3">
             {links.map((l) => (
               <li key={l.href}>

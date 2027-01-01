@@ -12,7 +12,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Hamza Khalid, Founder of HKCreative | Surrey',
-  description: 'Meet Hamza Khalid, founder of HKCreative in Surrey, bringing business management and customer service experience to websites, branding and social media.',
+  description: 'Meet Hamza Khalid, founder of HKCreative in Surrey, creating websites, branding and social media for individuals and organisations.',
   path: '/about',
 })
 
@@ -25,8 +25,8 @@ const journey = [
   { title: 'Customer service and systems support', where: 'Utility Warehouse and SAFE I.S.', did: ['Subject Matter Expert and Floorwalker at Utility Warehouse: supporting and coaching contact-centre agents', 'Helping resolve complex queries and improve processes', 'Remedial Sales Consultant at SAFE I.S.: assessing needs and resolving queries', 'Keeping accurate CRM records'], learned: 'Listen properly, explain clearly, and follow things through.' },
   { title: 'Financial services', where: 'Financial Support Advisor at Santander Consumer Finance', did: ['Supporting customers in complex and vulnerable financial circumstances', 'Keeping accurate case records and handling confidential information', 'Escalating sensitive cases appropriately', 'Supporting customers in line with FCA Consumer Duty and Treating Customers Fairly principles', 'Providing systems support and expertise'], learned: 'People deserve patience and plain answers, and their information deserves care.' },
   { title: 'Technology education at Le Wagon', when: 'July to October 2024', where: 'Nine-week intensive Web Development Bootcamp, London', did: ['HTML and CSS', 'JavaScript', 'Ruby and Ruby on Rails', 'SQL and databases', 'Git and GitHub'], learned: 'The technical grounding to build what I could previously only describe.' },
-  { title: 'Freelance web development', when: 'Since March 2024', where: 'Freelance digital designer and web developer', did: ['Building responsive Shopify and WordPress websites for small businesses', 'This began before my bootcamp and continued alongside it'], learned: 'Small businesses need a website they understand and can keep up to date.' },
-  { title: 'The HKCreative journey', when: 'Today', where: 'Founder of HKCreative', did: ['Website design and development', 'Branding and visual design', 'Social media marketing and content'], learned: 'Everything above, brought to one aim: helping businesses connect with their audience.' },
+  { title: 'Freelance web development', when: 'Since March 2024', where: 'Freelance digital designer and web developer', did: ['Building responsive Shopify and WordPress websites for small businesses', 'This began before my bootcamp and continued alongside it'], learned: 'People need a website they understand and can keep up to date.' },
+  { title: 'The HKCreative journey', when: 'Today', where: 'Founder of HKCreative', did: ['Website design and development', 'Branding and visual design', 'Social media marketing and content'], learned: 'Everything above, brought to one aim: helping people and organisations connect with their audience.' },
 ]
 
 const education = [
@@ -38,17 +38,17 @@ const education = [
 ]
 
 const differences = [
-  ['Business Understanding', 'I consider your goals, your customers and your day-to-day challenges.'],
+  ['Understanding You', 'I consider your goals, your audience and your day-to-day challenges.'],
   ['Human Communication', 'I listen carefully and explain things clearly.'],
-  ['Creative Design', 'I create distinctive digital experiences that reflect your business.'],
+  ['Creative Design', 'I create distinctive digital experiences that reflect you.'],
   ['Practical Technology', 'I build responsive websites and digital content with usability in mind.'],
 ]
 
 const services = [
-  { title: 'Web Development', enquiry: 'website', image: '/images/portfolio/ramadan-2027-desktop-1200.webp', alt: 'Ramadan 2027, a website built by HKCreative', intro: 'A place online that explains what you offer and makes it easy to get in touch.', items: [['Website design and development', 'planned around what your customers need to do'], ['Shopify websites', 'sell online and manage products and orders yourself'], ['WordPress websites', 'edit your own pages and posts'], ['Responsive websites', 'comfortable to use on phone, tablet and desktop'], ['Updates and ongoing support', 'keep it accurate and working']] },
+  { title: 'Web Development', enquiry: 'website', image: '/images/portfolio/ramadan-2027-desktop-1200.webp', alt: 'Ramadan 2027, a website built by HKCreative', intro: 'Personal, creator, portfolio and corporate websites, and online stores, that explain who you are and make it easy to get in touch.', items: [['Website design and development', 'planned around what your customers need to do'], ['Shopify websites', 'sell online and manage products and orders yourself'], ['WordPress websites', 'edit your own pages and posts'], ['Responsive websites', 'comfortable to use on phone, tablet and desktop'], ['Updates and ongoing support', 'keep it accurate and working']] },
   { title: 'Social Media Marketing', enquiry: 'social', image: '', alt: '', intro: 'A plan for what you post and why, so your pages have direction.', items: [['Social media marketing', 'stay visible to the people you want to reach and invite them to enquire']] },
-  { title: 'Branding', enquiry: 'branding', image: '/images/portfolio/rizqshop-desktop-1200.webp', alt: 'RizqShop brand and online shop', intro: 'A look that reflects the quality of your work.', items: [['Branding and visual design', 'colours, type and graphics that look like you everywhere'], ['Digital brand development', 'the same voice across your website and social pages']] },
-  { title: 'Digital Content', enquiry: 'social', image: '', alt: '', intro: 'Words, pictures and short video that show what you actually do.', items: [['Social media content creation', 'posts and videos made for your business, so you are not starting from a blank screen']] },
+  { title: 'Branding', enquiry: 'branding', image: '/images/portfolio/rizqshop-desktop-1200.webp', alt: 'RizqShop brand and online shop', intro: 'Personal or organisation branding that reflects the quality of your work.', items: [['Branding and visual design', 'colours, type and graphics that look like you everywhere'], ['Digital brand development', 'the same voice across your website and social pages']] },
+  { title: 'Digital Content', enquiry: 'social', image: '', alt: '', intro: 'Words, pictures and short video that show what you actually do.', items: [['Social media content creation', 'posts and videos made for you, so you are not starting from a blank screen']] },
 ]
 
 const steps = [
@@ -86,9 +86,9 @@ export default function AboutPage() {
           <p>My journey into web development began with a background in business management, customer service and financial services. Over almost a decade in customer-facing and operational roles, I learned how important communication, trust and understanding people are to the success of a business.</p>
           <p>Working in management taught me the value of leadership and understanding business needs. My experience in financial services strengthened my attention to detail and professional responsibility, while my studies in law and customer service shaped how I approach problems and relationships.</p>
           <p>I later developed my technical skills through Le Wagon’s intensive Web Development Bootcamp in London, bringing together my business experience and a growing passion for digital creativity.</p>
-          <p className="border-l-2 border-violet pl-5 font-display text-2xl leading-snug font-bold sm:text-3xl">I founded HKCreative around a simple belief. Businesses need to connect with their audience to grow.</p>
-          <p>Today, I bring that understanding into website development, branding and social media marketing. My aim is to help businesses communicate their value, present themselves confidently and build meaningful relationships with their customers.</p>
-          <p>At HKCreative, I believe good digital work starts with listening. I take the time to understand your business, your audience and your goals so that the work reflects who you are and where you want to go.</p>
+          <p className="border-l-2 border-violet pl-5 font-display text-2xl leading-snug font-bold sm:text-3xl">I founded HKCreative around a simple belief. People and organisations need to connect with their audience to grow.</p>
+          <p>Today, I bring that understanding into website development, branding and social media marketing. My aim is to help individuals, creators, startups, charities and companies of any size communicate their value, present themselves confidently and build meaningful relationships with their audience.</p>
+          <p>At HKCreative, I believe good digital work starts with listening. I take the time to understand you, your audience and your goals so that the work reflects who you are and where you want to go.</p>
           <Signature />
         </div>
       </section>
@@ -139,9 +139,9 @@ export default function AboutPage() {
         <div className="wrap grid gap-10 lg:grid-cols-12">
           <h2 id="why-h" className="h1 lg:col-span-5">Why I created HKCreative.</h2>
           <div className="space-y-5 text-lg leading-relaxed text-white/85 lg:col-span-6 lg:col-start-7">
-            <p>A business can have excellent products, talented people and valuable services, yet still struggle to grow if it cannot communicate with its audience.</p>
-            <p>Too often, one company builds the website, another handles social media and someone else makes the graphics, leaving the owner to piece it together. I see it in other ordinary ways too. A website that doesn’t say what the business offers. Social pages that post now and then with no direction. A brand that looks far less capable than the people behind it.</p>
-            <p>Marketing isn’t the only reason a business finds things hard; price, timing, cash flow and staffing all matter. But being clearly understood is something you can work on. A website explains what you do, a brand shows the standard you work to, and social media lets people get to know you.</p>
+            <p>A person or an organisation can have real talent, good work and something valuable to offer, yet still struggle if they cannot communicate it.</p>
+            <p>Too often, one company builds the website, another handles social media and someone else makes the graphics, leaving you to piece it together. I see it in other ordinary ways too. A website that doesn’t say what is on offer. Social pages that post now and then with no direction. A brand that looks far less capable than the people behind it.</p>
+            <p>Marketing isn’t the only reason things are hard; price, timing, cash flow and staffing all matter. But being clearly understood is something you can work on. A website explains what you do, a brand shows the standard you work to, and social media lets people get to know you.</p>
             <p>Management, financial services, customer service, law and technology have each taught me something about trust, clear communication and understanding people. HKCreative is where I put those lessons to work.</p>
             <p>I can’t promise guaranteed growth or sales, and nobody honestly can. What I can do is help you build the foundations of a stronger online presence, and tell you what you don’t need before you spend any money.</p>
           </div>
@@ -192,7 +192,7 @@ export default function AboutPage() {
         <div className="wrap grid items-end gap-8 pt-16 lg:grid-cols-12 lg:pt-24">
           <div className="pb-16 lg:col-span-8 lg:pb-24">
             <h2 id="work-h" className="h1">Let’s Build Something That Connects.</h2>
-            <p className="lead mt-5 max-w-2xl">Whether you need a new website, a stronger brand or a clearer social media strategy, I’d love to hear about your business and what you’re working towards.</p>
+            <p className="lead mt-5 max-w-2xl">Whether you need a new website, a stronger brand or a clearer social media strategy, I’d love to hear about you and what you’re working towards.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className="btn btn-primary">Discuss Your Project <ArrowRight size={16} aria-hidden="true" /></Link>
               <a href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Message on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const SITE_URL = 'https://www.hkcreativeweb.com'
-export const SITE_NAME = 'HK Creative Web'
+export const SITE_NAME = 'HKCreative'
 export const DEFAULT_OG_IMAGE = '/og-image.png'
 export const OG_CARD = { url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'HKCreative: websites, social media and branding' }
 

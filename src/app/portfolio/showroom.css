@@ -23,6 +23,7 @@
 
   .status { @apply inline-flex items-center gap-2 text-sm font-medium whitespace-nowrap text-white/90; }
   .status::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 99px; background: #79d69b; box-shadow: 0 0 0 3px rgb(121 214 155 / 0.2); }
+  .status[data-kind='Personal project']::before { background: #9ec5ff; box-shadow: none; transform: rotate(45deg); }
   .status[data-kind='Demo build']::before { border-radius: 2px; background: var(--champagne); box-shadow: none; }
   .status[data-kind='Concept']::before { background: transparent; border: 2px solid #fff; box-shadow: none; }
   .status[data-kind='Social content']::before { border-radius: 0; background: #ff8fa6; clip-path: polygon(0 0, 100% 50%, 0 100%); box-shadow: none; }

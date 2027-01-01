@@ -4,7 +4,7 @@ import { instagram } from '@/data/instagram'
 
 const columns = [
   { title: 'Services', links: [['Web development', '/services'], ['Social media marketing', '/social-media'], ['Packages and pricing', '/pricing']] },
-  { title: 'Company', links: [['My work', '/portfolio'], ['About', '/about'], ['Contact', '/contact'], ['Privacy', '/privacy']] },
+  { title: 'Company', links: [['My work', '/portfolio'], ['About', '/about'], ['Contact', '/contact'], ['Privacy Policy', '/privacy'], ['Cookie Policy', '/cookies']] },
 ]
 
 const linkClass = 'inline-block py-1.5 text-sm text-white/80 underline-offset-4 hover:text-white hover:underline'
@@ -16,7 +16,7 @@ export function Footer() {
         <div className="md:col-span-4">
           <p className="font-display text-2xl font-bold">HKCreative</p>
           <p className="mt-1 text-sm font-semibold tracking-[0.2em] text-violet-light uppercase">Design · Build · Grow</p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">Websites, branding and social media for small businesses, run from Surrey by the person doing the work.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">Websites, online shops, branding and social media for individuals, creators and organisations, run from Surrey by the person doing the work.</p>
         </div>
         {columns.map((c) => (
           <nav key={c.title} aria-label={c.title} className="md:col-span-2">
@@ -35,7 +35,7 @@ export function Footer() {
           <p className="mt-3 text-sm text-white/65">{location}<br />{hours}</p>
         </div>
       </div>
-      <div className="wrap border-t border-white/15 pt-6 pb-24 sm:pb-6 text-xs text-white/65">© {new Date().getFullYear()} HK Creative Web. All rights reserved.</div>
+      <div className="wrap border-t border-white/15 pt-6 pb-24 sm:pb-6 text-xs text-white/65">© {new Date().getFullYear()} HKCreative. All rights reserved.</div>
     </footer>
   )
 }

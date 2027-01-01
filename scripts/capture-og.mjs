@@ -14,7 +14,7 @@ const card = `<div style="width:1200px;height:630px;display:flex;overflow:hidden
 <div style="width:640px;padding:64px 0 56px 72px;display:flex;flex-direction:column;box-sizing:border-box">
 <div style="font:700 34px var(--font-heading)">HK<span style="color:#c99be8">Creative</span></div>
 <div style="font:700 70px/1.08 var(--font-heading);margin-top:64px">Websites.<br>Social media.<br>Branding.</div>
-<div style="font-size:25px;line-height:1.5;margin-top:28px;color:#d9d9e3">For small businesses. Based in Surrey,<br>working across the UK.</div>
+<div style="font-size:25px;line-height:1.5;margin-top:28px;color:#d9d9e3">Built around you. Based in Surrey,<br>working across the UK.</div>
 <div style="font-size:23px;font-weight:600;margin-top:auto">hkcreativeweb.com</div></div>
 <div style="position:relative;flex:1;background:#7b22c3">
 <img src="/images/portfolio/ramadan-2027-desktop-1200.webp" style="position:absolute;left:48px;top:70px;width:620px;border-radius:12px;box-shadow:0 24px 50px #0007">

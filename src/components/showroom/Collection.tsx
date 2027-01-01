@@ -11,14 +11,14 @@ import { useViewer } from './Viewer'
 const slugOf = (c: string) => c.toLowerCase().replace(/ /g, '-')
 const subscribe = () => () => {}
 
-/** Every project, filtered by category. The filter is kept in the address, so links and the Back button return to it. */
+/** Every project, filtered by category or to client work. The filter is kept in the address, so links and the Back button return to it. */
 export function Collection({ projects, filters }: { projects: ShowProject[]; filters: string[] }) {
   const open = useViewer()
   const fromUrl = useSyncExternalStore(subscribe, () => new URLSearchParams(window.location.search).get('filter'), () => null)
   const [chosen, setChosen] = useState<string | null>(null)
   const [all] = filters
   const filter = chosen ?? filters.find((f) => slugOf(f) === fromUrl) ?? all
-  const inFilter = (f: string) => (f === all ? projects : projects.filter((p) => (p.categories as string[]).includes(f)))
+  const inFilter = (f: string) => (f === all ? projects : projects.filter((p) => (f === 'Client Work' ? p.kind === 'Client work' : (p.categories as string[]).includes(f))))
   const shown = inFilter(filter)
   const grid = useRef<HTMLUListElement>(null)
   const top = useRef<HTMLDivElement>(null)
