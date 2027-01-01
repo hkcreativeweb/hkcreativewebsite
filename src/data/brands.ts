@@ -20,6 +20,7 @@ export const brands: Record<string, Brand> = {
   'hot-food-house': { colours: ['#0d0d0d', '#e87524', '#4caf50', '#f7f3ea'], heading: 'Bricolage Grotesque', body: 'DM Sans' },
   'noor-and-co': { colours: ['#1f3b2d', '#b08d57', '#23211e', '#f7f3ec'], heading: 'Cormorant Garamond', body: 'Manrope' },
   rizqshop: { colours: ['#1f3a2c', '#8a6d2f', '#e4ebdd', '#faf6ee'], heading: 'Cormorant Garamond', body: 'Manrope' },
+  'custom-wala': { colours: ['#070608', '#f2cf4a', '#ff4d76', '#f4f1ec'], heading: 'Archivo, expanded', body: 'Barlow' },
   'sultan-and-grove': { colours: ['#17263d', '#8f4a2e', '#e8d9c5', '#f7f2ea'], heading: 'DM Serif Display', body: 'Manrope' },
   'addiesdive-catalogue': { colours: ['#101214', '#f07832', '#252b30', '#f4f5f3'], heading: 'Barlow Condensed', body: 'Manrope' },
   'pakora-restaurant': { colours: ['#0b1813', '#cbb383', '#1b1d1a', '#f4efe5'], heading: 'Cormorant Garamond', body: 'Manrope' },

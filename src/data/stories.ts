@@ -117,6 +117,13 @@ export const stories: Record<string, Story> = {
     note: 'Horizon Travel is a fictional company. This is concept artwork.',
     colours: ['#08122a', '#ffffff', '#93c5fd'],
   },
+  'custom-wala': {
+    title: 'Same car, after dark',
+    text: 'Car lighting is hard to describe and easy to show. That is why the website leads with real installs. Choose a colour and put some stars in the roof.',
+    action: 'Light up the cabin',
+    note: 'A drawing to show the idea, not one of Custom Wala’s installs. Those are on the website.',
+    colours: ['#070608', '#f4f1ec', '#f2cf4a'],
+  },
   'modest-luxe': {
     title: 'Keep taking things away',
     text: 'Online shops shout. This design brief asked for the opposite: a small label that feels premium without hiding the clothes. Clear the noise and see what was there all along.',

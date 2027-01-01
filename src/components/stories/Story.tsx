@@ -18,6 +18,7 @@ const scenes: Record<string, ComponentType> = {
   rizqshop: dynamic(() => import('./shops').then((m) => m.TwoNames)),
   'sultan-and-grove': dynamic(() => import('./shops').then((m) => m.GiftBox)),
   'noor-and-co': dynamic(() => import('./shops').then((m) => m.GiftSentence)),
+  'custom-wala': dynamic(() => import('./auto').then((m) => m.CabinGlow)),
   'modest-luxe': dynamic(() => import('./shops').then((m) => m.ClearNoise)),
   'pakora-restaurant': dynamic(() => import('./food').then((m) => m.LaidTable)),
   'hot-food-house': dynamic(() => import('./food').then((m) => m.BurgerStack)),

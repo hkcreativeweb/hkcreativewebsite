@@ -585,10 +585,42 @@ const greatBritishRail: WebsiteProject = {
   technologies: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'MapLibre'],
 }
 
+const customWala: WebsiteProject = {
+  slug: 'custom-wala',
+  title: 'Custom Wala — Automotive Lighting Website',
+  type: 'Website design & development',
+  categories: ['Web Design'],
+  kind: 'Live website',
+  description: 'A premium, mobile-first website for a Middlesbrough car lighting specialist, with a real installation gallery, a video showcase and WhatsApp enquiries.',
+  overview: 'A premium, dark-studio website for Custom Wala, an automotive lighting and interior upgrade specialist in Middlesbrough. Real installation photos and videos lead the way, and every enquiry goes straight to WhatsApp.',
+  challenge: 'The work looks its best after dark and in motion, and it was spread across social media posts, with no one place to see it by service and ask for a quote.',
+  approach: 'Let the cars supply the colour: a black showroom design, galleries for each service that open inside the site, and a short form that writes the WhatsApp message for the visitor.',
+  built: 'The full website: a photo-led homepage, an autoplaying video showcase, filterable work, a gallery for each service with swipe and enlarge, a before-and-after slider and a WhatsApp quote form.',
+  features: [
+    'Premium dark design, built for phones first',
+    'Real installation gallery, organised by service',
+    'Video showcase of the work in motion',
+    'WhatsApp enquiries with the car details filled in',
+    'Before-and-after slider',
+  ],
+  url: 'https://custom-wala-website.vercel.app/',
+  visitLabel: 'View Live Project',
+  image: '/images/portfolio/custom-wala-desktop-1600.webp',
+  alt: 'Custom Wala website homepage with a starlight car roof beside the words Your car. Reimagined.',
+  gallery: [
+    { src: '/images/portfolio/custom-wala-gallery-1440.webp', alt: 'Custom Wala underglow gallery showing photos of real installations' },
+    { src: '/images/portfolio/custom-wala-video-1440.webp', alt: 'Custom Wala video showcase section with the 2026 recap film' },
+    { src: '/images/portfolio/custom-wala-quote-1440.webp', alt: 'Custom Wala quote form that sends an enquiry on WhatsApp' },
+  ],
+  services: ['Website design', 'Web development'],
+  technologies: ['HTML', 'CSS', 'JavaScript'],
+}
+
 export const allProjects: WebsiteProject[] = [
   greatBritishRail,
   aeroNexa,
   skyEmpire,
+  customWala,
   ramadan2027, featuredProject, rizqShop, tiktokCampaign, sterlingTransfers, renovationResolutionProject, sultanAndGrove, pakoraRestaurant,
   noorAndCo, setYourWatch, templateProject, horizonTravel, modestLuxe, hotFoodHouse, addiesdiveCatalogue, eidProject,
 ]

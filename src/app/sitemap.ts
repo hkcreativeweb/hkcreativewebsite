@@ -9,12 +9,13 @@ const updated: Record<string, string> = {
   '/': '2026-12-29',
   '/about': '2026-12-25',
   '/contact': '2026-12-25',
-  '/portfolio': '2026-12-31',
+  '/portfolio': '2027-01-01',
   '/pricing': '2026-12-25',
   '/privacy': '2026-12-25',
   '/services': '2026-12-25',
   '/social-media': '2026-12-25',
   '/work': '2026-12-31', // every case study
+  '/work/custom-wala': '2027-01-01',
 }
 
 // Every folder in src/app with its own page.tsx is listed, so new pages appear without editing this file.

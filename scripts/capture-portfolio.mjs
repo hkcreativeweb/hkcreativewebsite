@@ -21,6 +21,7 @@ export const SITES = {
   "fuel-crisis-england": "https://www.fuelcrisisengland.co.uk/",
   "set-your-watch": "https://setyourwatch.co.uk/",
   "sterling-transfers": "https://sterling-transfers.vercel.app/",
+  "custom-wala": "https://custom-wala-website.vercel.app/",
   "renovation-resolution": "https://renovation-resolution1.vercel.app/",
   "eid-2026": "https://eid-website-2026.vercel.app/",
   "hot-food-house": "https://hot-food-house.vercel.app/",
