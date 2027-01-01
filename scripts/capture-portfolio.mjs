@@ -91,7 +91,10 @@ function connect(wsUrl) {
   return new Promise((r) => (ws.onopen = () => r({ send, once, close: () => ws.close() })));
 }
 
-async function capture(port, url, vp) {
+// Put a page in a known state just before its screenshot, e.g. a rotating hero back on its first photo.
+const BEFORE = { "custom-wala": "document.querySelector(\x27#dots button\x27)?.click()" };
+
+async function capture(port, url, vp, before) {
   const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
   const page = await connect(target.webSocketDebuggerUrl);
   await page.send("Page.enable");
@@ -115,7 +118,8 @@ async function capture(port, url, vp) {
       await Promise.all(inView.map((i) => i.decode ? i.decode().catch(() => 0) : 0));
     })()`,
   });
-  await sleep(800);
+  if (before) await page.send("Runtime.evaluate", { expression: before });
+  await sleep(before ? 2200 : 800);
   const { data } = await page.send("Page.captureScreenshot", { format: "png" });
   page.close();
   await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`);
@@ -129,7 +133,7 @@ try {
     const url = SITES[slug];
     if (!url) throw new Error(`Unknown slug ${slug}`);
     for (const [kind, vp] of Object.entries(VIEWPORTS)) {
-      const png = await capture(port, url, vp);
+      const png = await capture(port, url, vp, BEFORE[slug]);
       const sizes = [];
       for (const w of vp.widths) {
         const file = `${OUT}/${slug}-${kind}-${w}.webp`;

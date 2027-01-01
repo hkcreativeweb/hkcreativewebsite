@@ -12,6 +12,22 @@ import sharp from "sharp";
 // `run` is JavaScript evaluated in the page before the capture (fill in a form, advance a step, scroll to a section).
 const BASE = process.env.GALLERY_BASE || "https://rizqshop.co.uk"; // set GALLERY_BASE to capture a local build instead
 const SHOTS = {
+  "custom-wala-gallery": {
+    url: "https://custom-wala-website.vercel.app/",
+    run: "(async () => { document.documentElement.style.scrollBehavior='auto'; document.head.insertAdjacentHTML('beforeend','<style>.rv{opacity:1!important;translate:none!important}</style>'); const wait=(ms)=>new Promise((r)=>setTimeout(r,ms)); document.querySelector('[data-view=under]').click(); await wait(2500); })()",
+  },
+  "custom-wala-video": {
+    url: "https://custom-wala-website.vercel.app/",
+    run: "(async () => { document.documentElement.style.scrollBehavior='auto'; document.head.insertAdjacentHTML('beforeend','<style>.rv{opacity:1!important;translate:none!important}</style>'); const wait=(ms)=>new Promise((r)=>setTimeout(r,ms)); document.querySelector('#reel').scrollIntoView(); await wait(3000); await wait(2500); })()",
+  },
+  "custom-wala-compare": {
+    url: "https://custom-wala-website.vercel.app/",
+    run: "(async () => { document.documentElement.style.scrollBehavior='auto'; document.head.insertAdjacentHTML('beforeend','<style>.rv{opacity:1!important;translate:none!important}</style>'); const wait=(ms)=>new Promise((r)=>setTimeout(r,ms)); document.querySelector('#xStage').scrollIntoView(); scrollBy(0,-110); await wait(2500); })()",
+  },
+  "custom-wala-quote": {
+    url: "https://custom-wala-website.vercel.app/",
+    run: "(async () => { document.documentElement.style.scrollBehavior='auto'; document.head.insertAdjacentHTML('beforeend','<style>.rv{opacity:1!important;translate:none!important}</style>'); const wait=(ms)=>new Promise((r)=>setTimeout(r,ms)); document.querySelector('#svc-amb').click(); document.querySelector('#svc-stars').click(); document.querySelector('#quote').scrollIntoView(); scrollBy(0,-20); document.querySelectorAll('#facts .todo').forEach((t)=>{const d=t.closest('dd'); d.previousElementSibling.style.display=d.style.display='none';}); await wait(2500); })()",
+  },
   "rizqshop-nikah-studio": {
     url: BASE + "/pages/nikah-collection",
     run: `document.head.insertAdjacentHTML('beforeend','<style>[class*=chat i],button[aria-label*=chat i]{display:none!important}</style>'); [...document.querySelectorAll('button')].filter((b)=>/chat with us/i.test(b.textContent)).forEach((b)=>b.style.display='none'); (async () => { const imgs = [...document.querySelectorAll('main img, main canvas')].filter((e) => e.getBoundingClientRect().height > 200); imgs[0]?.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -200); await new Promise((r) => setTimeout(r, 2500)); })()`,
