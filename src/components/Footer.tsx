@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { email, hours, location, phone } from '@/data/contact'
 import { instagram } from '@/data/instagram'
+import { socials } from '@/data/founder'
 
 const columns = [
   { title: 'Services', links: [['Web development', '/services'], ['Social media marketing', '/social-media'], ['Packages and pricing', '/pricing']] },
@@ -31,6 +32,7 @@ export function Footer() {
             <li><a href={phone.href} className={linkClass}>{phone.display}</a></li>
             <li><a href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></li>
             <li><a href={instagram.profileUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>Instagram @{instagram.handle}<span className="sr-only"> (opens in a new tab)</span></a></li>
+            {socials.filter((s) => s.label === 'TikTok').map((s) => <li key={s.label}><a href={s.url} target="_blank" rel="noopener noreferrer" className={linkClass}>TikTok<span className="sr-only"> (opens in a new tab)</span></a></li>)}
           </ul>
           <p className="mt-3 text-sm text-white/65">{location}<br />{hours}</p>
         </div>

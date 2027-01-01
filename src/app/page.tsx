@@ -16,6 +16,8 @@ import { testimonials } from '@/data/testimonials'
 import { tiktokCampaign } from '@/data/projects'
 import { email, phone } from '@/data/contact'
 import { pageMetadata } from '@/lib/seo'
+import { founder } from '@/data/founder'
+import { FounderSocials } from '@/components/FounderSocials'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Websites, Branding & Social Media Built Around You | HKCreative',
@@ -132,9 +134,13 @@ export default function Home() {
 
       <section className="on-dark section" aria-labelledby="founder-h">
         <div className="wrap grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="mb-4 text-xs font-bold tracking-[0.18em] text-violet-light uppercase">Your creative partner</p>
-            <h2 id="founder-h" className="h2">I’m Hamza Khalid, founder of HKCreative.</h2>
+          <div className="lg:col-span-3">
+            <Image src={founder.photo} alt={founder.photoAlt} width={1000} height={1000} sizes="(min-width: 1024px) 300px, 240px" className="h-auto w-60 rounded-2xl lg:w-full" />
+            <FounderSocials className="font-semibold text-white underline underline-offset-4" />
+          </div>
+          <div className="lg:col-span-5">
+            <p className="mb-4 text-xs font-bold tracking-[0.18em] text-violet-light uppercase">Meet the creator and founder</p>
+            <h2 id="founder-h" className="h2">I’m Hamza Khalid, creator and founder of HKCreative.</h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/85">Before building websites I spent years in business management, customer service and financial services, then trained in web development at Le Wagon in London. You know your own story better than anyone: I ask, listen, then build the website and content that show it off.</p>
             <p className="mt-4 text-lg font-semibold">You deal with me directly, from first message to launch.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -142,7 +148,7 @@ export default function Home() {
               <Link href="/about" className="btn btn-ghost">Read my story</Link>
             </div>
           </div>
-          <dl className="lg:col-span-5 lg:col-start-8">
+          <dl className="lg:col-span-4">
             {worries.map(([q, a]) => <div key={q} className="border-t border-white/20 py-5"><dt className="font-display text-lg font-bold">{q}</dt><dd className="mt-1.5 text-white/75">{a}</dd></div>)}
           </dl>
         </div>

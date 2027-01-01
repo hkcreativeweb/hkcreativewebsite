@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Inter } from 'next/font/google'
 import './globals.css'
 import { email, phone } from '@/data/contact'
-import { instagram } from '@/data/instagram'
 import { JsonLd } from '@/components/JsonLd'
+import { founder, socials } from '@/data/founder'
 import { BUSINESS_ID, OG_CARD, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo'
 
 const body = Inter({ variable: '--font-body', subsets: ['latin'], display: 'swap' })
@@ -54,7 +54,7 @@ const jsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/android-chrome-512x512.png`,
       image: `${SITE_URL}/og-image.png`,
-      sameAs: [instagram.profileUrl],
+      sameAs: socials.map((s) => s.url),
       email,
       telephone: phone.tel,
       openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' },
@@ -68,6 +68,7 @@ const jsonLd = {
       '@id': PERSON_ID,
       name: 'Hamza Khalid',
       jobTitle: 'Web Developer',
+      image: `${SITE_URL}${founder.photo}`,
       url: `${SITE_URL}/about`,
       worksFor: { '@id': BUSINESS_ID },
     },

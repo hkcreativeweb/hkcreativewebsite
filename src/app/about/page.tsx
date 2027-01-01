@@ -8,6 +8,8 @@ import { Tabs } from '@/components/Tabs'
 import { Signature } from '@/components/Signature'
 import { completedCourses } from '@/data/learning'
 import { phone } from '@/data/contact'
+import { founder } from '@/data/founder'
+import { FounderSocials } from '@/components/FounderSocials'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
@@ -15,9 +17,6 @@ export const metadata: Metadata = pageMetadata({
   description: 'Meet Hamza Khalid, founder of HKCreative in Surrey, creating websites, branding and social media for individuals and organisations.',
   path: '/about',
 })
-
-// Put a real photograph in /public/images and set its path here, e.g. '/images/founder.jpg'
-const founderPhoto = ''
 
 // Only dates confirmed by the founder are shown
 const journey = [
@@ -67,7 +66,7 @@ export default function AboutPage() {
           <h1 className="max-w-5xl font-display text-[2.75rem] leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-7xl">Built on Business Experience. Driven by Human Connection.</h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/80">HKCreative is a digital creative business that brings together technology, business understanding and customer-focused thinking.</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#founder" className="btn btn-light">Meet the Founder</a>
+            <a href="#founder" className="btn btn-light">Meet the Creator and Founder</a>
             <a href="#services" className="btn btn-ghost">Explore My Services</a>
             <Link href="/contact" className="btn btn-ghost">Start Your Project <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
@@ -77,9 +76,10 @@ export default function AboutPage() {
       <section id="founder" className="wrap section grid gap-10 lg:grid-cols-12" aria-labelledby="hello-h">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            {founderPhoto && <Image src={founderPhoto} alt="Hamza Khalid, founder of HKCreative" width={800} height={1000} sizes="(min-width: 1024px) 400px, 92vw" className="mb-6 h-auto w-full rounded-lg" />}
-            <p className="eyebrow">Meet the founder</p>
+            <Image src={founder.photo} alt={founder.photoAlt} width={1000} height={1000} sizes="(min-width: 1024px) 400px, 92vw" className="mb-6 h-auto w-full max-w-md rounded-2xl" />
+            <p className="eyebrow">Meet the creator and founder</p>
             <h2 id="hello-h" className="h2">I’m Hamza Khalid, the founder of HKCreative.</h2>
+            <FounderSocials />
           </div>
         </div>
         <div className="space-y-5 text-lg leading-relaxed lg:col-span-7 lg:col-start-6">
