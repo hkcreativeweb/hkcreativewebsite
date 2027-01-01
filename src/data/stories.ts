@@ -119,9 +119,9 @@ export const stories: Record<string, Story> = {
   },
   'custom-wala': {
     title: 'Same car, after dark',
-    text: 'Car lighting is hard to describe and easy to show. That is why the website leads with real installs. Choose a colour and put some stars in the roof.',
-    action: 'Light up the cabin',
-    note: 'A drawing to show the idea, not one of Custom Wala’s installs. Those are on the website.',
+    text: 'Car lighting is hard to describe and easy to show. That is why the website leads with real installs. Drag the diamond to see the difference.',
+    action: 'See before and after',
+    note: 'Real Custom Wala work, from their own posts.',
     colours: ['#070608', '#f4f1ec', '#f2cf4a'],
   },
   'modest-luxe': {

@@ -1,37 +1,48 @@
 'use client'
 
 import { useState } from 'react'
-import { Pick, Result, Slide } from './controls'
+import { Pick, Result } from './controls'
 
-const GLOW = { Red: '#ff3b5c', Blue: '#3f8cff', Purple: '#9b5cff', Green: '#2cff8a' } as const
-const NAMES = ['Red', 'Blue', 'Purple', 'Green'] as const
+const PAIRS = {
+  'Ambient lighting': {
+    file: 'ambient',
+    before: 'BMW 1 Series cabin before the work',
+    after: 'The same BMW 1 Series cabin with blue and red ambient lighting',
+    says: 'BMW 1 Series, 2020. The old, faulty lighting came out and the new package went in.',
+  },
+  Starlights: {
+    file: 'stars',
+    before: 'Seat Ibiza headliner out of the car, before the starlights',
+    after: 'The headliner lit with starlights and shooting stars',
+    says: 'Seat Ibiza. The plain headliner, then the same one with starlights and shooting stars.',
+  },
+} as const
+const NAMES = ['Ambient lighting', 'Starlights'] as const
 
-/** A repeatable scatter: no two visits move the stars */
-const scatter = (n: number) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v) }
-const STARS = Array.from({ length: 140 }, (_, i) => ({ x: 12 + scatter(i + 1) * 296, y: 8 + scatter(i + 301) * 82, r: i % 7 ? 0.9 : 1.8 }))
-
-/** Custom Wala: pick an ambient colour and add a starlight roof */
-export function CabinGlow() {
-  const [colour, setColour] = useState<(typeof NAMES)[number]>('Red')
-  const [stars, setStars] = useState(0)
-  const line = { stroke: GLOW[colour], fill: 'none', strokeWidth: 3.5, strokeLinecap: 'round' as const, style: { filter: `drop-shadow(0 0 5px ${GLOW[colour]})` } }
+/** Custom Wala: drag between real before and after photos */
+export function CabinReveal() {
+  const [name, setName] = useState<(typeof NAMES)[number]>('Ambient lighting')
+  const [x, setX] = useState(50)
+  const pair = PAIRS[name]
+  const src = (side: 'before' | 'after') => `/images/portfolio/custom-wala-story-${pair.file}-${side}.webp`
+  const tag = 'pointer-events-none absolute bottom-3 rounded bg-black/75 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white'
   return (
     <div className="grid gap-5">
-      <svg viewBox="0 0 320 220" className="w-full rounded-2xl" role="img" aria-label={`Drawing of a car cabin with ${colour.toLowerCase()} ambient lighting and ${stars} roof stars`}>
-        <rect width="320" height="220" fill="#0d0c11" />
-        {STARS.slice(0, stars).map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#fff" />)}
-        <path d="M0 132 Q160 96 320 132 L320 220 L0 220Z" fill="#17151d" />
-        <path d="M8 134 Q160 100 312 134" {...line} />
-        <path d="M6 168 L44 182 L62 220" {...line} />
-        <path d="M314 168 L276 182 L258 220" {...line} />
-        <path d="M134 168 L124 220 M186 168 L196 220" {...line} />
-        <circle cx="86" cy="164" r="40" fill="none" stroke="#3a3744" strokeWidth="9" />
-        <circle cx="86" cy="164" r="11" fill="#3a3744" />
-        <rect x="134" y="126" width="52" height="30" rx="4" fill="#241f2e" stroke="#4a4458" />
-      </svg>
-      <Pick label="Ambient colour" options={NAMES} value={colour} onChange={setColour} />
-      <Slide label="Stars in the roof" max={140} step={10} value={stars} says={String(stars)} onChange={setStars} />
-      <Result>{stars === 0 ? `${colour} lines along the dash and doors. Now add some stars.` : `${colour} ambient with ${stars} stars overhead.`}</Result>
+      <div className="relative mx-auto aspect-[3/4] w-full max-w-sm select-none overflow-hidden rounded-2xl bg-black has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-[#f2cf4a]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src('after')} alt={pair.after} width={1080} height={1440} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src('before')} alt={pair.before} width={1080} height={1440} loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} />
+        <span className={`${tag} left-3`}>Before</span>
+        <span className={`${tag} right-3`}>After</span>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-linear-to-b from-[#9b5cff] via-[#ff4d76] to-[#f2cf4a] shadow-[0_0_14px_#ff4d76]" style={{ left: `${x}%` }}>
+          <span className="absolute left-1/2 top-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rotate-45 border-2 border-[#f2cf4a] bg-[#070608]/90 shadow-[0_0_18px_#ff4d76]" />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-sm font-bold text-white">‹›</span>
+        </div>
+        <input type="range" min={0} max={100} value={x} onChange={(e) => setX(Number(e.target.value))} aria-label="Slide between before and after" aria-valuetext={`${x}% before`} className="absolute inset-0 m-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0" />
+      </div>
+      <Pick label="Upgrade" options={NAMES} value={name} onChange={(n) => { setName(n); setX(50) }} />
+      <Result>{pair.says}</Result>
     </div>
   )
 }
