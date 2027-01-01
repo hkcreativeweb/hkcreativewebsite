@@ -36,10 +36,12 @@ export function Navbar() {
         Skip to content
       </a>
       <nav aria-label="Main" className="wrap flex h-18 items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="HKCreative, home">
+        {/* A plain link, so the logo loads the homepage afresh, even when already on it */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load is wanted here */}
+        <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="HKCreative, home">
           <Image src="/images/logo-icon.png" alt="" width={105} height={36} priority className="h-8 w-auto max-[359px]:hidden" />
           <span className="font-display text-lg font-bold tracking-tight">HK<span className="text-violet">Creative</span></span>
-        </Link>
+        </a>
 
         <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
           {links.map((l) => (
