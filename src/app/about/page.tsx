@@ -139,11 +139,24 @@ export default function AboutPage() {
         <div className="wrap grid gap-10 lg:grid-cols-12">
           <h2 id="why-h" className="h1 lg:col-span-5">Why I created HKCreative.</h2>
           <div className="space-y-5 text-lg leading-relaxed text-white/85 lg:col-span-6 lg:col-start-7">
-            <p>A person or an organisation can have real talent, good work and something valuable to offer, yet still struggle if they cannot communicate it.</p>
-            <p>Too often, one company builds the website, another handles social media and someone else makes the graphics, leaving you to piece it together. I see it in other ordinary ways too. A website that doesn’t say what is on offer. Social pages that post now and then with no direction. A brand that looks far less capable than the people behind it.</p>
-            <p>Marketing isn’t the only reason things are hard; price, timing, cash flow and staffing all matter. But being clearly understood is something you can work on. A website explains what you do, a brand shows the standard you work to, and social media lets people get to know you.</p>
-            <p>Management, financial services, customer service, law and technology have each taught me something about trust, clear communication and understanding people. HKCreative is where I put those lessons to work.</p>
-            <p>I can’t promise guaranteed growth or sales, and nobody honestly can. What I can do is help you build the foundations of a stronger online presence, and tell you what you don’t need before you spend any money.</p>
+            <p className="font-display text-2xl leading-snug font-bold text-white sm:text-3xl">Your online presence should open doors.</p>
+            <p>Whether you’re building a personal brand, launching a business, showcasing your talent or representing an established organisation, how you present yourself online matters.</p>
+            <p>I created HKCreative to bring websites, branding and social media together under one creative vision, giving you the tools to stand out, connect with your audience and build a stronger digital presence.</p>
+            <p>Too often, people find themselves working with separate designers, developers and marketing teams. The result can be inconsistent branding, unclear direction and unnecessary expense.</p>
+            <p>HKCreative brings everything together.</p>
+            <p>From a professional portfolio or bespoke website to a complete brand identity and social media content, every project is designed around your goals, your audience and the impression you want to make.</p>
+            <h3 className="h3 pt-6 text-white">Built to make an impression</h3>
+            <p>A great website can do more than look good. It can showcase your expertise, attract enquiries, introduce your services and give people a reason to choose you.</p>
+            <p>A distinctive brand helps people recognise and remember you. Well-planned social content gives you more opportunities to connect with the people who matter to you.</p>
+            <p>Together, these create a digital presence that looks professional, communicates clearly and gives you room to grow.</p>
+            <h3 className="h3 pt-6 text-white">A personal approach</h3>
+            <p>My background in management, financial services, customer service, law and technology has shaped the way I work. I understand the importance of trust, clear communication and delivering a service that genuinely meets people’s needs.</p>
+            <p>As the founder of HKCreative, I work directly with you from the first conversation through to launch. You’ll have a clear understanding of what we’re building, why it matters and how it supports your goals.</p>
+            <h3 className="h3 pt-6 text-white">Your next chapter starts here</h3>
+            <p>Whether you’re an individual with an ambitious idea, a creator ready to elevate your brand or an organisation looking to strengthen its online presence, HKCreative is ready to help.</p>
+            <p><strong className="text-white">Let’s create a digital presence that puts you in the best position to succeed.</strong></p>
+            <p>Book your free consultation and let’s bring your vision to life.</p>
+            <Link href="/contact" className="btn btn-light">Book a Free Consultation <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
